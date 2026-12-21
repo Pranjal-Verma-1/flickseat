@@ -11,6 +11,7 @@ import {
 import { Link, useParams } from 'react-router-dom';
 import { BookingBreadcrumbs } from '../components/booking/BookingBreadcrumbs';
 import { BookingProgress } from '../components/booking/BookingProgress';
+import { MoviePoster } from '../components/movies/MoviePoster';
 import { PaperTexture } from '../components/brand/PaperTexture';
 import { DetailPageSkeleton } from '../components/discovery/DiscoverySkeletons';
 import { Button } from '../components/ui/Button';
@@ -514,19 +515,15 @@ export function BookingConfirmationPage() {
                 </div>
 
                 <div className="flex flex-col sm:flex-row items-start gap-4 sm:gap-5">
-                  {ticket.posterUrl ? (
-                    <img
-                      src={ticket.posterUrl}
+                  <div className="w-20 sm:w-24 shrink-0 overflow-hidden rounded-xl border border-[#202020]/15 bg-[#202020]">
+                    <MoviePoster
+                      slug={ticket.movieSlug}
+                      src={ticket.posterUrl ?? ''}
                       alt={`${ticket.movieTitle} poster`}
-                      width={96}
-                      height={128}
-                      className="w-20 sm:w-24 aspect-[3/4] rounded-xl object-cover border border-[#202020]/15 bg-[#E5DDCF] shrink-0"
+                      title={ticket.movieTitle}
+                      compact
                     />
-                  ) : (
-                    <div className="w-20 sm:w-24 aspect-[3/4] rounded-xl border border-[#202020]/15 bg-[#E5DDCF] flex items-center justify-center shrink-0">
-                      <Film className="w-6 h-6 text-[#202020]/50" aria-hidden="true" />
-                    </div>
-                  )}
+                  </div>
 
                   <div className="min-w-0 flex-1 space-y-2.5">
                     <div>

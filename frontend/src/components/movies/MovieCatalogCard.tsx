@@ -31,6 +31,7 @@ export function MovieCatalogCard({ movie, eagerImage = false }: MovieCatalogCard
           className="relative block overflow-hidden rounded-[10px] bg-[var(--color-ink-black)]"
         >
           <MoviePoster
+            slug={movie.slug}
             src={movie.posterUrl}
             alt={movie.posterAlt}
             title={movie.title}

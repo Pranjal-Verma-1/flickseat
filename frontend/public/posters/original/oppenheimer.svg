@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" role="img" aria-label="Oppenheimer — Original FlickSeat poster artwork">
+  <defs>
+    <radialGradient id="fission" cx="50%" cy="42%" r="48%">
+      <stop offset="0%" stop-color="#FFFDF5"/>
+      <stop offset="22%" stop-color="#FFBB33"/>
+      <stop offset="55%" stop-color="#C83E1B" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#111013" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="900" fill="#111013"/>
+  <circle cx="300" cy="378" r="280" fill="url(#fission)"/>
+  <!-- Concentric atomic shell rings -->
+  <circle cx="300" cy="378" r="215" fill="none" stroke="#F8D482" stroke-width="1.5" stroke-opacity="0.35"/>
+  <circle cx="300" cy="378" r="160" fill="none" stroke="#F8D482" stroke-width="1.5" stroke-opacity="0.5"/>
+  <circle cx="300" cy="378" r="105" fill="none" stroke="#FFF4D2" stroke-width="2" stroke-opacity="0.72"/>
+  <ellipse cx="300" cy="378" rx="240" ry="72" transform="rotate(-28 300 378)" fill="none" stroke="#FFFDF5" stroke-width="1.5" stroke-opacity="0.45"/>
+  <ellipse cx="300" cy="378" rx="240" ry="72" transform="rotate(28 300 378)" fill="none" stroke="#FF8A3D" stroke-width="1.5" stroke-opacity="0.5"/>
+  <circle cx="300" cy="378" r="22" fill="#FFFDF8"/>
+  <!-- Crosshair tick grid -->
+  <line x1="300" y1="90" x2="300" y2="660" stroke="#FFF4D2" stroke-opacity="0.18" stroke-width="1.5"/>
+  <line x1="60" y1="378" x2="540" y2="378" stroke="#FFF4D2" stroke-opacity="0.18" stroke-width="1.5"/>
+  <rect x="22" y="22" width="556" height="856" rx="12" fill="none" stroke="#F8D482" stroke-opacity="0.22" stroke-width="2"/>
+  <!-- Scrim footer -->
+  <rect x="0" y="690" width="600" height="210" fill="#0B0A0D" fill-opacity="0.88"/>
+  <text x="300" y="88" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="700" letter-spacing="5" fill="#F8D482">BIOGRAPHICAL DRAMA</text>
+  <text x="300" y="772" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="50" font-weight="900" letter-spacing="4" fill="#FFFDF8">OPPENHEIMER</text>
+  <line x1="160" y1="798" x2="440" y2="798" stroke="#FF7A2F" stroke-width="3"/>
+  <text x="300" y="836" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="20" fill="#E8DFC8">Light, theory, and the weight of creation</text>
+</svg>

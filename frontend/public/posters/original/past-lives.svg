@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" role="img" aria-label="Past Lives — Original FlickSeat poster artwork">
+  <defs>
+    <linearGradient id="twilight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1E2042"/>
+      <stop offset="52%" stop-color="#6E5A9E"/>
+      <stop offset="100%" stop-color="#C89EC4"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#twilight)"/>
+  <!-- Distant skyline & glowing window bokeh -->
+  <g fill="#191936">
+    <rect x="40" y="310" width="52" height="175"/><rect x="108" y="265" width="66" height="220"/>
+    <rect x="192" y="340" width="50" height="145"/><rect x="358" y="290" width="62" height="195"/>
+    <rect x="438" y="245" width="76" height="240"/><rect x="526" y="330" width="44" height="155"/>
+  </g>
+  <!-- Warm distant city lights -->
+  <g fill="#FFE8A3">
+    <circle cx="130" cy="300" r="3"/><circle cx="152" cy="322" r="2.5"/><circle cx="62" cy="350" r="2.5"/>
+    <circle cx="385" cy="330" r="3"/><circle cx="465" cy="285" r="3.5"/><circle cx="490" cy="315" r="2.5"/>
+    <circle cx="300" cy="210" r="14" opacity="0.5"/>
+  </g>
+  <!-- Bridge arc connecting two shores across water -->
+  <path d="M40 485 Q300 375 560 485" fill="none" stroke="#FFF4D2" stroke-width="4" opacity="0.88"/>
+  <rect x="0" y="485" width="600" height="415" fill="#17172F" opacity="0.92"/>
+  <g stroke="#FFE8A3" stroke-width="2" opacity="0.32">
+    <line x1="120" y1="515" x2="170" y2="515"/><line x1="370" y1="530" x2="430" y2="530"/>
+    <line x1="250" y1="555" x2="340" y2="555"/>
+  </g>
+  <rect x="22" y="22" width="556" height="856" rx="12" fill="none" stroke="#FFF4D2" stroke-opacity="0.22" stroke-width="2"/>
+  <text x="300" y="748" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="68" font-weight="800" letter-spacing="3" fill="#FFFDF8">PAST LIVES</text>
+  <text x="300" y="802" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="22" fill="#E3D2F4">Across oceans and quiet hours</text>
+</svg>

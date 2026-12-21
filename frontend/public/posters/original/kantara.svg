@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" role="img" aria-label="Kantara — Original FlickSeat poster artwork">
+  <defs>
+    <radialGradient id="torch" cx="50%" cy="44%" r="44%">
+      <stop offset="0%" stop-color="#FFE46E"/>
+      <stop offset="35%" stop-color="#E84A24" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#0B1914" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="900" fill="#0B1914"/>
+  <!-- Deep coastal forest silhouettes -->
+  <path d="M0 0 L150 0 L95 620 L0 620 Z" fill="#060F0C"/>
+  <path d="M600 0 L450 0 L505 620 L600 620 Z" fill="#060F0C"/>
+  <g fill="#163328" opacity="0.78">
+    <polygon points="85,620 140,210 195,620"/>
+    <polygon points="405,620 460,180 515,620"/>
+  </g>
+  <!-- Sacred torch ring in misty clearing -->
+  <circle cx="300" cy="390" r="220" fill="url(#torch)"/>
+  <circle cx="300" cy="378" r="96" fill="none" stroke="#FFE46E" stroke-width="5"/>
+  <circle cx="300" cy="378" r="64" fill="none" stroke="#E84A24" stroke-width="3" stroke-dasharray="10 8"/>
+  <path d="M300 285 Q332 340 300 398 Q268 340 300 285 Z" fill="#FFF43B"/>
+  <rect x="22" y="22" width="556" height="856" rx="12" fill="none" stroke="#9BE0B0" stroke-opacity="0.22" stroke-width="2"/>
+  <rect x="0" y="640" width="600" height="260" fill="#07110E"/>
+  <text x="300" y="756" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="68" font-weight="900" letter-spacing="8" fill="#FFE46E">KANTARA</text>
+  <text x="300" y="810" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="21" fill="#C7DEC9">Whispers of the ancient forest</text>
+</svg>

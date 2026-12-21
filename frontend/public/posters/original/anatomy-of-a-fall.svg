@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" role="img" aria-label="Anatomy of a Fall — Original FlickSeat poster artwork">
+  <rect width="600" height="900" fill="#DDE6EC"/>
+  <!-- High alpine snow sky & sharp mountain peaks -->
+  <rect width="600" height="580" fill="#5D748A"/>
+  <polygon points="-20,560 175,210 340,560" fill="#F2F6F9"/>
+  <polygon points="175,210 245,355 190,410 175,560 340,560" fill="#B5C7D6"/>
+  <polygon points="230,560 445,155 620,560" fill="#FFFFFF"/>
+  <polygon points="445,155 520,315 475,405 445,560 620,560" fill="#9BB1C4"/>
+  <!-- Stark dark alpine chalet roof silhouette & diagonal red accent -->
+  <polygon points="215,560 300,458 385,560" fill="#182028"/>
+  <rect x="242" y="512" width="16" height="22" fill="#FFF43B"/>
+  <line x1="80" y1="130" x2="520" y2="570" stroke="#C4332B" stroke-width="4" opacity="0.72"/>
+  <rect x="0" y="560" width="600" height="340" fill="#182028"/>
+  <rect x="22" y="22" width="556" height="856" rx="12" fill="none" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="2"/>
+  <text x="48" y="692" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="56" font-weight="900" letter-spacing="-1.5" fill="#FFFFFF">ANATOMY</text>
+  <text x="48" y="754" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="56" font-weight="900" letter-spacing="-1" fill="#C4D6E4">OF A FALL</text>
+  <text x="48" y="810" font-family="Georgia, serif" font-style="italic" font-size="21" fill="#FFF43B">Truth beneath Alpine silence</text>
+</svg>

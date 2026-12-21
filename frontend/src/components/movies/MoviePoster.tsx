@@ -1,34 +1,53 @@
 import { Film } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { resolveMoviePosterUrl } from '../../lib/moviePosters';
 
 interface MoviePosterProps {
-  src: string;
+  src?: string | null;
+  slug?: string;
   alt: string;
   title: string;
   eager?: boolean;
+  compact?: boolean;
   className?: string;
 }
 
 /**
- * Consistent 2:3 movie poster with graceful editorial fallback on network/CDN errors.
- * Prevents layout shift (CLS) by reserving the exact 2:3 aspect ratio box before load.
+ * Consistent 2:3 movie poster with deterministic local original artwork resolution
+ * and graceful editorial fallback on unknown films or image load errors.
+ * Prevents layout shift (CLS) by reserving the 2:3 aspect box before load.
  */
 export function MoviePoster({
   src,
+  slug,
   alt,
   title,
   eager = false,
+  compact = false,
   className = '',
 }: MoviePosterProps) {
+  const resolvedSrc = resolveMoviePosterUrl(slug, src);
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     setFailed(false);
-  }, [src]);
+  }, [resolvedSrc]);
 
-  const showFallback = failed || !src.trim();
+  const showFallback = failed || !resolvedSrc;
 
   if (showFallback) {
+    if (compact) {
+      return (
+        <div
+          role="img"
+          aria-label={alt || `${title} poster`}
+          className={`flex w-full aspect-[2/3] items-center justify-center bg-[#202020] text-[#FFF43B] ${className}`}
+        >
+          <Film className="h-5 w-5" aria-hidden="true" />
+        </div>
+      );
+    }
+
     return (
       <div
         role="img"
@@ -50,10 +69,10 @@ export function MoviePoster({
 
   return (
     <img
-      src={src}
-      alt={alt}
-      width={500}
-      height={750}
+      src={resolvedSrc}
+      alt={alt || `${title} poster`}
+      width={600}
+      height={900}
       loading={eager ? 'eager' : 'lazy'}
       decoding={eager ? 'sync' : 'async'}
       fetchPriority={eager ? 'high' : undefined}

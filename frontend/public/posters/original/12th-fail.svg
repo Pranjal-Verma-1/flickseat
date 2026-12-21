@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" role="img" aria-label="12th Fail — Original FlickSeat poster artwork">
+  <defs>
+    <radialGradient id="lampcone" cx="50%" cy="28%" r="52%">
+      <stop offset="0%" stop-color="#FFF5B8" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#EBA33D" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#19212E" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="900" fill="#19212E"/>
+  <!-- Warm study lamp glow -->
+  <polygon points="300,190 95,620 505,620" fill="url(#lampcone)"/>
+  <circle cx="300" cy="195" r="24" fill="#FFF43B"/>
+  <path d="M250 190 L350 190 L328 148 L272 148 Z" fill="#2B3648" stroke="#FFF4D2" stroke-width="2"/>
+  <line x1="300" y1="148" x2="300" y2="44" stroke="#FFF4D2" stroke-width="3" opacity="0.5"/>
+  <!-- Stack of study books & desk plane -->
+  <rect x="60" y="595" width="480" height="16" rx="4" fill="#6F4C33"/>
+  <rect x="175" y="555" width="250" height="40" rx="4" fill="#C94A38"/>
+  <rect x="195" y="520" width="210" height="35" rx="4" fill="#F2E7D0"/>
+  <rect x="215" y="488" width="170" height="32" rx="4" fill="#3D6B5E"/>
+  <rect x="22" y="22" width="556" height="856" rx="12" fill="none" stroke="#FFF5B8" stroke-opacity="0.22" stroke-width="2"/>
+  <!-- Title -->
+  <rect x="0" y="655" width="600" height="245" fill="#121822"/>
+  <text x="300" y="756" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="76" font-weight="900" letter-spacing="-1" fill="#FFF43B">12TH FAIL</text>
+  <text x="300" y="806" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="22" fill="#F5F1E9">Restart with every dawn</text>
+</svg>

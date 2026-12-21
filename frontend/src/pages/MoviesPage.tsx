@@ -201,6 +201,13 @@ export function MoviesPage() {
     selectedLanguage !== 'all' ||
     sortBy !== 'title-asc';
 
+  const initialNowShowingCount = allCatalogData
+    ? allCatalogData.movies.filter((m) => m.releaseStatus === 'now-showing').length
+    : null;
+  const initialComingSoonCount = allCatalogData
+    ? allCatalogData.movies.filter((m) => m.releaseStatus === 'coming-soon').length
+    : null;
+
   const handleRetry = () => {
     retry();
     if (allCatalogError) {
@@ -222,8 +229,8 @@ export function MoviesPage() {
         <Container className="space-y-8">
           <MoviesToolbar
             activeTab={activeTab}
-            nowShowingCount={tabTotals['now-showing']}
-            comingSoonCount={tabTotals['coming-soon']}
+            nowShowingCount={tabTotals['now-showing'] ?? initialNowShowingCount}
+            comingSoonCount={tabTotals['coming-soon'] ?? initialComingSoonCount}
             searchQuery={searchInput}
             selectedGenre={safeGenreValue}
             selectedLanguage={safeLangValue}

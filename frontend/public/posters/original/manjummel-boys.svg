@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" role="img" aria-label="Manjummel Boys — Original FlickSeat poster artwork">
+  <defs>
+    <linearGradient id="shaft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D2F2FF"/>
+      <stop offset="45%" stop-color="#4D9BBF" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#111C21" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="900" fill="#111C21"/>
+  <!-- Daylight opening at cave roof & descending beam -->
+  <ellipse cx="300" cy="86" rx="120" ry="34" fill="#E3F7FF"/>
+  <polygon points="180,86 420,86 485,620 115,620" fill="url(#shaft)"/>
+  <!-- Jagged cavern walls left and right -->
+  <polygon points="0,0 205,0 160,185 190,340 120,470 155,640 0,640" fill="#0B1216"/>
+  <polygon points="600,0 395,0 440,175 410,360 480,490 445,640 600,640" fill="#0B1216"/>
+  <!-- Rescue rope line descending vertically -->
+  <line x1="300" y1="86" x2="300" y2="575" stroke="#FFF43B" stroke-width="4" stroke-dasharray="14 6"/>
+  <circle cx="300" cy="575" r="14" fill="#FFF43B"/>
+  <rect x="22" y="22" width="556" height="856" rx="12" fill="none" stroke="#9AD9F5" stroke-opacity="0.22" stroke-width="2"/>
+  <rect x="0" y="640" width="600" height="260" fill="#0B1216"/>
+  <text x="48" y="726" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="56" font-weight="900" letter-spacing="-1" fill="#FFFDF8">MANJUMMEL</text>
+  <text x="48" y="790" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="60" font-weight="900" letter-spacing="4" fill="#FFF43B">BOYS</text>
+  <text x="48" y="836" font-family="Georgia, serif" font-style="italic" font-size="20" fill="#9AD9F5">A descent held together by grit</text>
+</svg>

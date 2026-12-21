@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" role="img" aria-label="Spider-Man: Across the Spider-Verse — Original FlickSeat poster artwork">
+  <defs>
+    <pattern id="halftone" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="2.2" fill="#FFF43B" opacity="0.24"/>
+      <circle cx="12" cy="12" r="1.6" fill="#00E5FF" opacity="0.2"/>
+    </pattern>
+  </defs>
+  <rect width="600" height="900" fill="#141024"/>
+  <rect width="600" height="900" fill="url(#halftone)"/>
+  <!-- Fractured multiverse portal shards -->
+  <polygon points="300,70 550,240 465,610 110,550 55,220" fill="#FF2A7A" opacity="0.22"/>
+  <polygon points="310,120 510,275 430,545 145,495 100,235" fill="none" stroke="#00E5FF" stroke-width="5"/>
+  <polygon points="270,155 470,305 385,530 165,445" fill="none" stroke="#FFF43B" stroke-width="4" stroke-dasharray="16 8"/>
+  <circle cx="300" cy="340" r="118" fill="#FF2A7A" opacity="0.88"/>
+  <circle cx="322" cy="340" r="102" fill="#141024"/>
+  <!-- Dynamic comic rays -->
+  <g stroke="#00E5FF" stroke-width="3" opacity="0.7">
+    <line x1="300" y1="340" x2="40" y2="90"/><line x1="300" y1="340" x2="560" y2="110"/>
+    <line x1="300" y1="340" x2="565" y2="540"/><line x1="300" y1="340" x2="35" y2="560"/>
+  </g>
+  <!-- Title plate -->
+  <rect x="34" y="610" width="532" height="238" rx="14" fill="#202020" stroke="#FFF43B" stroke-width="4"/>
+  <text x="58" y="654" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="900" letter-spacing="3" fill="#00E5FF">SPIDER-MAN:</text>
+  <text x="58" y="718" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="52" font-weight="900" letter-spacing="-1.5" fill="#FFF43B">ACROSS THE</text>
+  <text x="58" y="778" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="52" font-weight="900" letter-spacing="-1.5" fill="#FF2A7A">SPIDER-VERSE</text>
+  <text x="58" y="820" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="800" letter-spacing="3" fill="#FFFDF8">MULTIVERSE EDITION</text>
+</svg>

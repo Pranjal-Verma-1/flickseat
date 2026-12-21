@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" role="img" aria-label="Inception — Original FlickSeat poster artwork">
+  <rect width="600" height="900" fill="#18222F"/>
+  <!-- Upper & inverted architectural grid planes -->
+  <rect x="0" y="0" width="600" height="425" fill="#233245"/>
+  <g fill="#101822">
+    <rect x="70" y="135" width="76" height="290"/><rect x="164" y="190" width="64" height="235"/>
+    <rect x="248" y="95" width="98" height="330"/><rect x="364" y="165" width="72" height="260"/>
+    <rect x="454" y="210" width="76" height="215"/>
+  </g>
+  <!-- Inverted mirror skyline -->
+  <g fill="#DCE3EC" opacity="0.16">
+    <rect x="70" y="425" width="76" height="220"/><rect x="164" y="425" width="64" height="175"/>
+    <rect x="248" y="425" width="98" height="250"/><rect x="364" y="425" width="72" height="190"/>
+    <rect x="454" y="425" width="76" height="150"/>
+  </g>
+  <!-- Crimson corridor horizon line & balanced spinning top silhouette -->
+  <line x1="0" y1="425" x2="600" y2="425" stroke="#E04F3E" stroke-width="5"/>
+  <polygon points="300,320 330,378 308,378 300,418 292,378 270,378" fill="#FFFDF8"/>
+  <rect x="22" y="22" width="556" height="856" rx="12" fill="none" stroke="#DCE3EC" stroke-opacity="0.22" stroke-width="2"/>
+  <rect x="0" y="680" width="600" height="220" fill="#101720" fill-opacity="0.95"/>
+  <text x="52" y="84" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="800" letter-spacing="4" fill="#E04F3E">ARCHITECTURAL THRILLER</text>
+  <text x="300" y="772" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="60" font-weight="900" letter-spacing="8" fill="#FFFDF8">INCEPTION</text>
+  <text x="300" y="818" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="20" fill="#A9BCD0">A city folded inside memory</text>
+</svg>

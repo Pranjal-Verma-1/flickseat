@@ -101,7 +101,7 @@ const DEMO_SAFEGUARDS = [
 ] as const;
 
 export function HowItWorksPage() {
-  usePageTitle('How It Works — FlickSeat');
+  usePageTitle('How It Works');
 
   return (
     <div className="relative pt-6 pb-16 sm:pt-8 sm:pb-20 overflow-hidden">

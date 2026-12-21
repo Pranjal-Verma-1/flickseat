@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" role="img" aria-label="RRR — Original FlickSeat poster artwork">
+  <rect width="600" height="900" fill="#17171B"/>
+  <!-- Fire diagonal left -->
+  <polygon points="0,0 410,0 185,620 0,620" fill="#C92E1C"/>
+  <path d="M40 520 Q120 350 95 220 Q180 310 190 460 Q235 340 245 240 Q290 380 220 560 Z" fill="#FFAA2B" opacity="0.9"/>
+  <!-- Water diagonal right -->
+  <polygon points="410,0 600,0 600,620 185,620" fill="#114C78"/>
+  <path d="M220 470 Q340 390 440 465 T600 450 L600 620 L185 620 Z" fill="#2A93C9" opacity="0.88"/>
+  <path d="M210 530 Q350 475 470 540 T600 525" fill="none" stroke="#BBE7FF" stroke-width="5" opacity="0.72"/>
+  <!-- Central tension ring -->
+  <circle cx="300" cy="340" r="108" fill="#17171B" stroke="#FFF43B" stroke-width="7"/>
+  <circle cx="300" cy="340" r="78" fill="none" stroke="#FFF4D2" stroke-width="2" stroke-dasharray="12 10"/>
+  <rect x="22" y="22" width="556" height="856" rx="12" fill="none" stroke="#FFF4D2" stroke-opacity="0.24" stroke-width="2"/>
+  <rect x="0" y="620" width="600" height="280" fill="#121216"/>
+  <text x="300" y="758" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="136" font-weight="900" letter-spacing="10" fill="#FFF43B">RRR</text>
+  <text x="300" y="814" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="800" letter-spacing="6" fill="#F5F1E9">FIRE AND WATER</text>
+</svg>

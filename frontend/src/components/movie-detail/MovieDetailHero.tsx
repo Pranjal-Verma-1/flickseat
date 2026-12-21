@@ -26,6 +26,7 @@ export function MovieDetailHero({ movie }: MovieDetailHeroProps) {
         <div className="relative">
           <div className="ticket-shadow-wrap--elevated overflow-hidden rounded-[16px] border-2 border-[var(--color-ink-black)] bg-[var(--color-ink-black)]">
             <MoviePoster
+              slug={movie.slug}
               src={movie.posterUrl}
               alt={movie.posterAlt}
               title={movie.title}

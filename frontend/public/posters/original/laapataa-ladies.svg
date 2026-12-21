@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" role="img" aria-label="Laapataa Ladies — Original FlickSeat poster artwork">
+  <defs>
+    <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#293856"/>
+      <stop offset="55%" stop-color="#C85F47"/>
+      <stop offset="100%" stop-color="#F2B45C"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#dusk)"/>
+  <!-- Floating sunset sphere -->
+  <circle cx="430" cy="210" r="78" fill="#FFF4D2" opacity="0.82"/>
+  <!-- Stylised passenger train carriage silhouette -->
+  <rect x="-10" y="340" width="495" height="175" rx="14" fill="#23374D" stroke="#FFF4D2" stroke-width="3"/>
+  <rect x="0" y="425" width="485" height="18" fill="#F2B45C"/>
+  <!-- Warm illuminated compartment windows -->
+  <g fill="#FFF43B">
+    <rect x="42" y="366" width="54" height="44" rx="6"/>
+    <rect x="122" y="366" width="54" height="44" rx="6"/>
+    <rect x="202" y="366" width="54" height="44" rx="6"/>
+    <rect x="282" y="366" width="54" height="44" rx="6"/>
+    <rect x="362" y="366" width="54" height="44" rx="6"/>
+  </g>
+  <!-- Railway tracks curving toward bottom -->
+  <line x1="0" y1="538" x2="600" y2="538" stroke="#1E1820" stroke-width="8"/>
+  <path d="M0 572 Q300 545 600 610" fill="none" stroke="#1E1820" stroke-width="5"/>
+  <!-- Flowing crimson veil arc -->
+  <path d="M100 590 Q310 475 565 565" fill="none" stroke="#D12F47" stroke-width="14" stroke-linecap="round" opacity="0.9"/>
+  <rect x="0" y="640" width="600" height="260" fill="#1F1926"/>
+  <rect x="22" y="22" width="556" height="856" rx="12" fill="none" stroke="#FFF4D2" stroke-opacity="0.24" stroke-width="2"/>
+  <text x="50" y="726" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="56" font-weight="900" letter-spacing="-1" fill="#FFF43B">LAAPATAA</text>
+  <text x="50" y="790" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="60" font-weight="900" letter-spacing="1" fill="#FFFDF8">LADIES</text>
+  <text x="50" y="838" font-family="Georgia, serif" font-style="italic" font-size="21" fill="#F2B45C">A missed station, a newfound journey</text>
+</svg>

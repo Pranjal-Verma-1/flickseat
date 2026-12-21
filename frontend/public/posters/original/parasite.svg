@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" role="img" aria-label="Parasite — Original FlickSeat poster artwork">
+  <rect width="600" height="900" fill="#F2ECE1"/>
+  <!-- Upper modernist lawn & glass frame -->
+  <rect x="44" y="44" width="512" height="390" fill="#1F2D24"/>
+  <rect x="78" y="92" width="444" height="240" fill="#3B5943"/>
+  <polygon points="78,332 522,332 450,434 78,434" fill="#141C16"/>
+  <!-- Crisp angular staircase shadow leading underground -->
+  <polygon points="0,434 600,434 600,900 0,900" fill="#1A1A1A"/>
+  <g fill="#E6DEC8">
+    <rect x="190" y="454" width="220" height="16" opacity="0.88"/>
+    <rect x="175" y="486" width="250" height="18" opacity="0.68"/>
+    <rect x="155" y="522" width="290" height="20" opacity="0.48"/>
+    <rect x="135" y="560" width="330" height="22" opacity="0.28"/>
+  </g>
+  <!-- Horizontal architectural black bar across frame -->
+  <rect x="148" y="210" width="304" height="28" fill="#111111"/>
+  <text x="300" y="756" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="72" font-weight="900" letter-spacing="6" fill="#F5F1E9">PARASITE</text>
+  <line x1="90" y1="786" x2="510" y2="786" stroke="#85B86E" stroke-width="3"/>
+  <text x="300" y="830" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="21" fill="#C9D8C5">Above the lawn, beneath the stairs</text>
+</svg>

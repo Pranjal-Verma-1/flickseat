@@ -5,7 +5,6 @@ import {
   Calendar,
   Check,
   Clock,
-  Film,
   MapPin,
   RefreshCw,
   ShieldCheck,
@@ -15,6 +14,7 @@ import {
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { BookingBreadcrumbs } from '../components/booking/BookingBreadcrumbs';
 import { BookingProgress } from '../components/booking/BookingProgress';
+import { MoviePoster } from '../components/movies/MoviePoster';
 import { PaperTexture } from '../components/brand/PaperTexture';
 import { DetailPageSkeleton } from '../components/discovery/DiscoverySkeletons';
 import { Button } from '../components/ui/Button';
@@ -709,19 +709,15 @@ export function BookingReviewPage() {
                 className="border border-[#202020]/15"
               >
                 <div className="flex flex-col sm:flex-row items-start gap-4">
-                  {posterUrl ? (
-                    <img
-                      src={posterUrl}
+                  <div className="w-20 sm:w-[88px] shrink-0 overflow-hidden rounded-xl border border-[#202020]/15 bg-[#202020]">
+                    <MoviePoster
+                      slug={hold.movieSlug}
+                      src={posterUrl ?? ''}
                       alt={`${hold.movieTitle} poster`}
-                      width={88}
-                      height={118}
-                      className="w-20 sm:w-[88px] aspect-[3/4] rounded-xl object-cover border border-[#202020]/15 bg-[#E5DDCF] shrink-0"
+                      title={hold.movieTitle}
+                      compact
                     />
-                  ) : (
-                    <div className="w-20 sm:w-[88px] aspect-[3/4] rounded-xl border border-[#202020]/15 bg-[#E5DDCF] flex items-center justify-center shrink-0">
-                      <Film className="w-6 h-6 text-[#202020]/50" aria-hidden="true" />
-                    </div>
-                  )}
+                  </div>
 
                   <div className="min-w-0 flex-1 space-y-2">
                     <h2 className="text-2xl font-bold tracking-tight text-[#202020]">

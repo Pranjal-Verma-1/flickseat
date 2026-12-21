@@ -13,6 +13,7 @@ import {
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PaperTexture } from '../components/brand/PaperTexture';
+import { MoviePoster } from '../components/movies/MoviePoster';
 import { Button } from '../components/ui/Button';
 import { Container } from '../components/ui/Container';
 import { Sticker } from '../components/ui/Sticker';
@@ -312,8 +313,9 @@ export function MyBookingsPage() {
                       state={{ from: '/my-bookings' }}
                       variant="yellow"
                       size="md"
+                      leftIcon={<LogIn className="w-4 h-4" aria-hidden="true" />}
+                      className="whitespace-nowrap"
                     >
-                      <LogIn className="w-4 h-4" aria-hidden="true" />
                       Sign in
                     </Button>
                     {status === 'error' ? (
@@ -322,8 +324,9 @@ export function MyBookingsPage() {
                         variant="outline"
                         size="md"
                         onClick={() => void refreshSession()}
+                        leftIcon={<RefreshCw className="w-4 h-4" aria-hidden="true" />}
+                        className="whitespace-nowrap"
                       >
-                        <RefreshCw className="w-4 h-4" aria-hidden="true" />
                         Retry session check
                       </Button>
                     ) : (
@@ -332,6 +335,7 @@ export function MyBookingsPage() {
                         state={{ from: '/my-bookings' }}
                         variant="outline"
                         size="md"
+                        className="whitespace-nowrap"
                       >
                         Create account
                       </Button>
@@ -709,15 +713,14 @@ export function MyBookingsPage() {
                         <div className="flex items-start gap-4">
                           <Link
                             to={`/movies/${record.movieSlug}`}
-                            className="shrink-0 w-16 sm:w-20 aspect-[3/4] rounded-xl overflow-hidden border border-[#202020]/15 bg-[#E5DDCF]"
+                            className="shrink-0 w-16 sm:w-20 rounded-xl overflow-hidden border border-[#202020]/15 bg-[#202020]"
                           >
-                            <img
+                            <MoviePoster
+                              slug={record.movieSlug}
                               src={record.posterUrl}
                               alt={`${record.movieTitle} poster`}
-                              width={80}
-                              height={107}
-                              loading="lazy"
-                              className="w-full h-full object-cover"
+                              title={record.movieTitle}
+                              compact
                             />
                           </Link>
 

@@ -2,6 +2,7 @@ import { ArrowLeftRight, Calendar, Clock, Film, MapPin } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Button } from '../ui/Button';
 import { Sticker } from '../ui/Sticker';
+import { MoviePoster } from '../movies/MoviePoster';
 import type { IstDateOption } from '../../types/discovery';
 import type { DemoCinema } from '../../data/cinemas';
 import type { MovieListing } from '../../data/movies';
@@ -50,14 +51,15 @@ export function BookingScreeningHeader({
           <div className="flex items-start gap-3.5 sm:gap-4 min-w-0">
             <Link
               to={`/movies/${movie.slug}`}
-              className="shrink-0 block w-14 sm:w-16 aspect-[3/4] rounded-lg overflow-hidden border border-[#202020]/15 bg-[#E5DDCF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#202020]"
+              className="shrink-0 block w-14 sm:w-16 aspect-[2/3] rounded-lg overflow-hidden border border-[#202020]/15 bg-[#202020] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#202020]"
             >
-              <img
+              <MoviePoster
+                slug={movie.slug}
                 src={movie.posterUrl}
                 alt={`${movie.title} poster`}
-                width={64}
-                height={85}
-                className="w-full h-full object-cover"
+                title={movie.title}
+                eager
+                compact
               />
             </Link>
 

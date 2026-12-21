@@ -8,6 +8,7 @@ import { discoveryClient } from '../../lib/discoveryClient';
 import { DiscoveryErrorCard } from '../discovery/DiscoveryStatusCard';
 import { ShowtimesSkeleton } from '../discovery/DiscoverySkeletons';
 import { ShowtimeSlotButton } from '../showtimes/ShowtimeSlotButton';
+import { MoviePoster } from '../movies/MoviePoster';
 import { TicketCard } from '../ui/TicketCard';
 import { Sticker } from '../ui/Sticker';
 import { Button } from '../ui/Button';
@@ -358,13 +359,12 @@ export function CinemaScreeningsSection({ cinema }: CinemaScreeningsSectionProps
                   to={`/movies/${group.movieSlug}`}
                   className="shrink-0 w-20 sm:w-24 overflow-hidden rounded-[10px] border border-[var(--color-ink-black)]/20 bg-[var(--color-ink-black)] self-start"
                 >
-                  <img
+                  <MoviePoster
+                    slug={group.movieSlug}
                     src={group.posterUrl}
                     alt={group.posterAlt}
-                    width={600}
-                    height={840}
-                    loading="lazy"
-                    className="block w-full aspect-[5/7] object-cover"
+                    title={group.movieTitle}
+                    compact
                   />
                 </Link>
 

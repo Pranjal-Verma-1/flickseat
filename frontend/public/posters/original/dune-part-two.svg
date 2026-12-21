@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" role="img" aria-label="Dune: Part Two — Original FlickSeat poster artwork">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1E1824"/>
+      <stop offset="48%" stop-color="#8A4518"/>
+      <stop offset="100%" stop-color="#E6A142"/>
+    </linearGradient>
+    <linearGradient id="dune1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F2B857"/>
+      <stop offset="100%" stop-color="#A8521B"/>
+    </linearGradient>
+    <linearGradient id="dune2" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C86D24"/>
+      <stop offset="100%" stop-color="#4A2110"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#sky)"/>
+  <!-- Twin eclipsing desert suns -->
+  <circle cx="385" cy="245" r="108" fill="#FFF1B8" opacity="0.92"/>
+  <circle cx="362" cy="238" r="90" fill="#2A1D24"/>
+  <circle cx="195" cy="180" r="34" fill="#FFD37A" opacity="0.72"/>
+  <!-- Spice horizon shimmer -->
+  <line x1="60" y1="382" x2="540" y2="382" stroke="#FFE7A0" stroke-width="2" opacity="0.35" stroke-dasharray="6 10"/>
+  <!-- Layered sweeping desert dunes -->
+  <path d="M-20 510 Q160 390 360 475 T620 445 L620 900 L-20 900 Z" fill="url(#dune1)"/>
+  <path d="M-20 560 Q220 470 430 570 T620 535 L620 900 L-20 900 Z" fill="url(#dune2)" opacity="0.92"/>
+  <path d="M-20 675 Q170 600 350 670 T620 645 L620 900 L-20 900 Z" fill="#1C1210"/>
+  <!-- Lone ridge geometry -->
+  <circle cx="300" cy="524" r="6" fill="#1C1210"/>
+  <!-- Subtle poster border -->
+  <rect x="22" y="22" width="556" height="856" rx="12" fill="none" stroke="#FFF4D2" stroke-opacity="0.22" stroke-width="2"/>
+  <!-- Title lockup -->
+  <text x="48" y="88" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="800" letter-spacing="4" fill="#FFE7A0" opacity="0.88">SCI-FI EPIC</text>
+  <text x="48" y="758" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="68" font-weight="900" letter-spacing="-2" fill="#FFF43B">DUNE:</text>
+  <text x="48" y="820" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="56" font-weight="800" letter-spacing="1" fill="#FFFDF8">PART TWO</text>
+  <text x="48" y="856" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="700" letter-spacing="3" fill="#F2B857">GOLDEN HORIZON SERIES</text>
+</svg>

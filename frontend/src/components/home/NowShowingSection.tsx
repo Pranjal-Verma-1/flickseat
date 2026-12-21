@@ -3,6 +3,7 @@ import { ArrowRight, Clock } from 'lucide-react';
 import { motion } from 'motion/react';
 import { Container } from '../ui/Container';
 import { Button } from '../ui/Button';
+import { MoviePoster } from '../movies/MoviePoster';
 import { DiscoveryErrorCard } from '../discovery/DiscoveryStatusCard';
 import { MovieGridSkeleton } from '../discovery/DiscoverySkeletons';
 import { EDITORIAL_EASE } from '../../lib/motion';
@@ -89,13 +90,12 @@ export function NowShowingSection({
                         to={`/movies/${movie.slug}`}
                         className="block overflow-hidden rounded-[10px] bg-[var(--color-ink-black)]"
                       >
-                        <img
+                        <MoviePoster
+                          slug={movie.slug}
                           src={movie.posterUrl}
                           alt={movie.posterAlt}
-                          width={600}
-                          height={840}
-                          loading="lazy"
-                          className="block w-full aspect-[5/7] object-cover transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+                          title={movie.title}
+                          className="transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
                         />
                       </Link>
 

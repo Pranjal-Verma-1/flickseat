@@ -14,6 +14,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { AdminAccessGate } from '../components/admin/AdminAccessGate';
 import { PaperTexture } from '../components/brand/PaperTexture';
+import { MoviePoster } from '../components/movies/MoviePoster';
 import { Button } from '../components/ui/Button';
 import { Container } from '../components/ui/Container';
 import { Sticker } from '../components/ui/Sticker';
@@ -26,23 +27,20 @@ import {
 } from '../lib/adminMoviesClient';
 import { usePageTitle } from '../lib/usePageTitle';
 
-function MoviePosterThumb({ src, alt }: { src: string; alt: string }) {
-  const [failed, setFailed] = useState(false);
+function MoviePosterThumb({
+  slug,
+  src,
+  alt,
+  title,
+}: {
+  slug: string;
+  src: string;
+  alt: string;
+  title: string;
+}) {
   return (
-    <div className="shrink-0 w-14 aspect-[3/4] rounded-lg border border-[#202020]/15 bg-[#E5DDCF] overflow-hidden flex items-center justify-center">
-      {!failed && src ? (
-        <img
-          src={src}
-          alt={alt}
-          width={56}
-          height={75}
-          loading="lazy"
-          onError={() => setFailed(true)}
-          className="w-full h-full object-cover"
-        />
-      ) : (
-        <Film className="w-5 h-5 text-[#202020]/45" aria-hidden="true" />
-      )}
+    <div className="shrink-0 w-14 rounded-lg border border-[#202020]/15 bg-[#202020] overflow-hidden">
+      <MoviePoster slug={slug} src={src} alt={alt} title={title} compact />
     </div>
   );
 }
@@ -314,8 +312,10 @@ function AdminMoviesContent({ adminUserId }: AdminMoviesContentProps) {
               >
                 <div className="flex items-start gap-3.5 flex-1 min-w-0">
                   <MoviePosterThumb
+                    slug={movie.slug}
                     src={movie.posterPath}
                     alt={movie.posterAlt || `${movie.title} poster`}
+                    title={movie.title}
                   />
                   <div className="min-w-0 flex-1 space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2">

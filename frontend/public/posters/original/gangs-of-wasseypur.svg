@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" role="img" aria-label="Gangs of Wasseypur — Original FlickSeat poster artwork">
+  <defs>
+    <linearGradient id="smog" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3B2318"/>
+      <stop offset="55%" stop-color="#B04B22"/>
+      <stop offset="100%" stop-color="#E89A3C"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#smog)"/>
+  <!-- Dust sun disk -->
+  <circle cx="295" cy="240" r="95" fill="#F7C568" opacity="0.72"/>
+  <!-- Industrial coal-town chimney & truss silhouettes -->
+  <g fill="#191311">
+    <rect x="75" y="210" width="26" height="400"/>
+    <rect x="135" y="270" width="34" height="340"/>
+    <polygon points="210,610 250,310 315,310 355,610"/>
+    <rect x="395" y="340" width="80" height="270"/>
+    <rect x="495" y="245" width="30" height="365"/>
+    <polygon points="0,500 600,470 600,625 0,625"/>
+  </g>
+  <!-- Overhead iron gantry beam -->
+  <line x1="0" y1="370" x2="600" y2="335" stroke="#191311" stroke-width="8"/>
+  <rect x="22" y="22" width="556" height="856" rx="12" fill="none" stroke="#FFF4D2" stroke-opacity="0.22" stroke-width="2"/>
+  <rect x="0" y="615" width="600" height="285" fill="#140F0E"/>
+  <text x="48" y="694" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="44" font-weight="900" letter-spacing="2" fill="#F7C568">GANGS OF</text>
+  <text x="48" y="762" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="56" font-weight="900" letter-spacing="-1" fill="#FFFDF8">WASSEYPUR</text>
+  <text x="48" y="816" font-family="Georgia, serif" font-style="italic" font-size="20" fill="#E89A3C">Coal smoke, iron rails, generational blood</text>
+</svg>

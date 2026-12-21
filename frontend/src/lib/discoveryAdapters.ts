@@ -1,3 +1,4 @@
+import { resolveMoviePosterUrl } from './moviePosters.ts';
 import {
   DiscoveryApiError,
   type AuditoriumInfo,
@@ -151,7 +152,7 @@ export function adaptMovieSummary(raw: BackendMovieSummaryDto): MovieSummary {
     durationMinutes: raw.durationMinutes,
     language: raw.language,
     ageRating: raw.ageRating,
-    posterUrl: raw.posterPath,
+    posterUrl: resolveMoviePosterUrl(raw.slug, raw.posterPath),
     posterAlt: raw.posterAlt?.trim() || `${raw.title} poster`,
     formats: normalizeFormatsList(raw.formats),
     releaseLabel:
@@ -525,7 +526,7 @@ export function adaptShowtime(raw: unknown): PublicShowtime {
         ? raw.movie.durationMinutes
         : 120,
     movieLanguage: raw.movie.language || raw.language,
-    moviePosterUrl: raw.movie.posterPath,
+    moviePosterUrl: resolveMoviePosterUrl(raw.movie.slug, raw.movie.posterPath),
     movieReleaseStatus: releaseStatus,
     cinemaId: raw.cinema.id,
     cinemaShortCode: raw.cinema.shortCode || '',
