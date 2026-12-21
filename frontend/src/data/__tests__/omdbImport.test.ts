@@ -38,6 +38,7 @@ test('mapOmdbToMoviePayload parses complete mocked OMDb response cleanly', () =>
   });
 
   assert.deepEqual(validateOmdbPayload(payload), []);
+  assert.equal(payload.posterPath, null);
   assert.equal(payload.durationMinutes, 166);
   assert.equal(payload.genre, 'Action');
   assert.equal(payload.ageRating, 'PG-13');
@@ -45,7 +46,21 @@ test('mapOmdbToMoviePayload parses complete mocked OMDb response cleanly', () =>
   assert.deepEqual(payload.castMembers, ['Timothée Chalamet', 'Zendaya', 'Rebecca Ferguson']);
 });
 
-test('handles N/A fields, missing poster, invalid runtime, duplicates, and remote guard', () => {
+test('preserves Laapataa Ladies display title, allows null poster, rejects invalid fields', () => {
+  const laapataaSpec = APPROVED_OMDB_CATALOG.find((m) => m.slug === 'laapataa-ladies');
+  assert.ok(laapataaSpec);
+  const laapataa = mapOmdbToMoviePayload(laapataaSpec, {
+    Response: 'True',
+    Title: 'Lost Ladies',
+    Runtime: '122 min',
+    Genre: 'Comedy, Drama',
+    Plot: 'Two brides accidentally swap places on a train.',
+    Poster: 'https://m.media-amazon.com/images/M/should-not-import.jpg',
+  });
+  assert.equal(laapataa.title, 'Laapataa Ladies');
+  assert.equal(laapataa.posterPath, null);
+  assert.deepEqual(validateOmdbPayload(laapataa), []);
+
   assert.equal(parseRuntimeMinutes('N/A'), null);
   assert.equal(parseRuntimeMinutes('124 min'), 124);
 
@@ -61,7 +76,7 @@ test('handles N/A fields, missing poster, invalid runtime, duplicates, and remot
   assert.ok(errors.includes('missing synopsis'));
   assert.ok(errors.includes('missing genre'));
   assert.ok(errors.includes('missing or invalid durationMinutes'));
-  assert.ok(errors.includes('missing or invalid posterPath'));
+  assert.equal(errors.includes('invalid posterPath'), false);
 
   assert.throws(() => mapOmdbToMoviePayload(APPROVED_OMDB_CATALOG[1], { Response: 'False', Error: 'Movie not found!' }));
 

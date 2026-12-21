@@ -397,7 +397,10 @@ public class AdminMovieService {
     }
 
     private String validateAndNormalizePosterPath(String rawPath) {
-        String trimmed = requireNonBlank(rawPath, "posterPath");
+        if (rawPath == null || rawPath.isBlank()) {
+            return "";
+        }
+        String trimmed = rawPath.trim();
         if (trimmed.startsWith("/")) {
             if (trimmed.startsWith("//") || trimmed.contains("..")) {
                 throw new InvalidQueryParameterException(

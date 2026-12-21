@@ -129,7 +129,7 @@ function assertValidMovieSummary(raw: unknown): asserts raw is BackendMovieSumma
     !isNonEmptyString(raw.ageRating) ||
     typeof raw.releaseStatus !== 'string' ||
     !VALID_RELEASE_STATUS.has(raw.releaseStatus as BackendReleaseStatus) ||
-    !isNonEmptyString(raw.posterPath) ||
+    typeof raw.posterPath !== 'string' ||
     !isNullableNonNegativeInt(raw.startingPriceInr) ||
     !isNonNegativeInt(raw.bookableShowtimeCount) ||
     !isNullableString(raw.firstBookableShowtimeId)
@@ -339,7 +339,7 @@ function assertValidShowtime(raw: unknown): asserts raw is BackendShowtimeDto {
     !isNonEmptyString(raw.movie.id) ||
     !isNonEmptyString(raw.movie.slug) ||
     !isNonEmptyString(raw.movie.title) ||
-    !isNonEmptyString(raw.movie.posterPath) ||
+    typeof raw.movie.posterPath !== 'string' ||
     !VALID_RELEASE_STATUS.has(raw.movie.releaseStatus as BackendReleaseStatus) ||
     !isObject(raw.cinema) ||
     !isNonEmptyString(raw.cinema.id) ||
@@ -672,7 +672,7 @@ export function adaptSeatMap(raw: unknown): ShowtimeSeatMap {
     !isNonEmptyString(dto.movie.id) ||
     !isNonEmptyString(dto.movie.slug) ||
     !isNonEmptyString(dto.movie.title) ||
-    !isNonEmptyString(dto.movie.posterPath) ||
+    typeof dto.movie.posterPath !== 'string' ||
     !VALID_RELEASE_STATUS.has(dto.movie.releaseStatus as BackendReleaseStatus) ||
     !isObject(dto.cinema) ||
     !isNonEmptyString(dto.cinema.id) ||

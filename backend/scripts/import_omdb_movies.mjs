@@ -71,7 +71,7 @@ export function mapOmdbToMoviePayload(spec, omdb) {
     throw new Error(omdb?.Error ? String(omdb.Error) : `OMDb returned no record for ${spec.imdbId}`);
   }
 
-  const title = cleanOmdbField(omdb.Title) || spec.title;
+  const title = spec.title || cleanOmdbField(omdb.Title);
   const plot = cleanOmdbField(omdb.Plot) || '';
   const genreRaw = cleanOmdbField(omdb.Genre);
   const genre = genreRaw ? genreRaw.split(',')[0].trim() : null;
@@ -84,11 +84,8 @@ export function mapOmdbToMoviePayload(spec, omdb) {
   const language = languageRaw ? languageRaw.split(',')[0].trim().slice(0, 100) : spec.language;
   const rated = cleanOmdbField(omdb.Rated)?.slice(0, 20) || 'NR';
   const released = cleanOmdbField(omdb.Released) || cleanOmdbField(omdb.Year) || `${spec.year}`;
-  const rawPoster = cleanOmdbField(omdb.Poster);
-  const posterPath =
-    rawPoster && rawPoster.startsWith('https://') && rawPoster.length <= MAX_POSTER_URL_LENGTH
-      ? rawPoster
-      : null;
+  // Never automatically import OMDb's third-party Poster URL; default to null until permitted art is approved.
+  const posterPath = null;
 
   return {
     slug: spec.slug,
@@ -120,8 +117,13 @@ export function validateOmdbPayload(payload) {
   if (!Number.isInteger(payload.durationMinutes) || payload.durationMinutes < 1 || payload.durationMinutes > 600) {
     errors.push('missing or invalid durationMinutes');
   }
-  if (!payload.posterPath || payload.posterPath.length > MAX_POSTER_URL_LENGTH || !payload.posterPath.startsWith('https://')) {
-    errors.push('missing or invalid posterPath');
+  if (
+    payload.posterPath !== null &&
+    (typeof payload.posterPath !== 'string' ||
+      payload.posterPath.length > MAX_POSTER_URL_LENGTH ||
+      !payload.posterPath.startsWith('https://'))
+  ) {
+    errors.push('invalid posterPath');
   }
   if (!Array.isArray(payload.supportedFormats) || payload.supportedFormats.length === 0) {
     errors.push('missing supportedFormats');

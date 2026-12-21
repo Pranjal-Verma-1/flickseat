@@ -70,7 +70,6 @@ public final class AdminMovieDtos {
         @NotNull(message = "Release status is required.")
         ReleaseStatus releaseStatus,
 
-        @NotBlank(message = "Poster path is required.")
         @Size(max = 255, message = "Poster path must be at most 255 characters.")
         String posterPath,
 

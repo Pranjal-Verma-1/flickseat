@@ -154,7 +154,7 @@ export function validateAdminMovie(raw: unknown): AdminMovieDto {
     !isNonEmptyString(m.language) ||
     !isNonEmptyString(m.ageRating) ||
     (m.releaseStatus !== 'NOW_SHOWING' && m.releaseStatus !== 'COMING_SOON') ||
-    !isNonEmptyString(m.posterPath) ||
+    typeof m.posterPath !== 'string' ||
     !Array.isArray(m.supportedFormats) ||
     !Array.isArray(m.castMembers)
   ) {
@@ -502,14 +502,14 @@ export function validateMovieFormValues(
   }
 
   const poster = values.posterPath.trim();
-  if (!poster) {
-    errors.posterPath = 'Poster path or HTTPS URL is required.';
-  } else if (poster.startsWith('/')) {
-    if (poster.startsWith('//') || poster.includes('..')) {
-      errors.posterPath = "Relative path must start with a single '/' and cannot contain '..'.";
+  if (poster) {
+    if (poster.startsWith('/')) {
+      if (poster.startsWith('//') || poster.includes('..')) {
+        errors.posterPath = "Relative path must start with a single '/' and cannot contain '..'.";
+      }
+    } else if (!/^https?:\/\/\S+$/i.test(poster)) {
+      errors.posterPath = "Poster must be a relative '/...' path or an http(s) URL.";
     }
-  } else if (!/^https?:\/\/\S+$/i.test(poster)) {
-    errors.posterPath = "Poster must be a relative '/...' path or an http(s) URL.";
   }
 
   if (values.supportedFormats.length === 0) {
