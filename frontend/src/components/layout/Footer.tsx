@@ -90,20 +90,28 @@ export function Footer() {
               <span className="font-serif italic">Your seat. Your story.</span>
             </div>
 
-            {/* Official TMDB Attribution (non-commercial portfolio requirement) */}
+            {/* OMDb API Attribution (CC BY-NC 4.0 non-commercial portfolio use) */}
             <div className="mt-4 pt-3 border-t border-[var(--border-subtle)] flex flex-col sm:flex-row items-start sm:items-center gap-3 text-xs text-[var(--text-muted)]">
               <a
-                href="https://www.themoviedb.org/"
+                href="https://www.omdbapi.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="The Movie Database (TMDB)"
-                className="inline-flex shrink-0 items-center rounded bg-[#0D253F] px-2.5 py-1 text-[10px] font-extrabold tracking-[0.12em] text-[#90CEA1] hover:opacity-90 transition-opacity"
+                aria-label="OMDb API — The Open Movie Database"
+                className="inline-flex shrink-0 items-center rounded bg-[#202020] px-2.5 py-1 text-[10px] font-extrabold tracking-[0.12em] text-[#FFF43B] hover:opacity-90 transition-opacity"
               >
-                TMDB
+                OMDb
               </a>
               <p className="leading-relaxed">
-                This website uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise
-                approved by TMDB.
+                Movie metadata sourced via the OMDb API under{' '}
+                <a
+                  href="https://creativecommons.org/licenses/by-nc/4.0/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-2 hover:text-[var(--color-ink-black)]"
+                >
+                  CC BY-NC 4.0
+                </a>
+                . Not endorsed by or affiliated with IMDb.
               </p>
             </div>
 
