@@ -1,5 +1,6 @@
-import { AlertCircle, Film, Loader2, Lock, Save } from 'lucide-react';
+import { Film, Loader2, Lock, Save } from 'lucide-react';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { AdminErrorAlert } from './AdminErrorAlert';
 import {
   ADMIN_MOVIE_FORMATS,
   canMoveMovieToComingSoon,
@@ -24,7 +25,7 @@ interface AdminMovieFormProps {
 }
 
 const INPUT_CLASS =
-  'w-full rounded-[10px] border border-[#202020]/25 bg-white px-3.5 py-2.5 text-sm text-[#202020] placeholder:text-[#202020]/40 focus:border-[#202020] focus:outline-none focus:ring-2 focus:ring-[#FFF43B] disabled:bg-[#F5F1E9] disabled:text-[#202020]/70';
+  'min-h-11 w-full rounded-[10px] border border-[#202020]/25 bg-white px-3.5 py-2.5 text-sm text-[#202020] placeholder:text-[#202020]/40 focus:border-[#202020] focus:outline-none focus:ring-2 focus:ring-[#FFF43B] disabled:bg-[#F5F1E9] disabled:text-[#202020]/70';
 
 const LABEL_CLASS = 'block text-xs font-extrabold uppercase tracking-[0.08em] text-[#202020] mb-1.5';
 
@@ -143,16 +144,7 @@ export function AdminMovieForm({
   return (
     <form onSubmit={(e) => void handleSubmit(e)} noValidate className="space-y-6">
       {serverError ? (
-        <div
-          role="alert"
-          className="rounded-xl border-2 border-[#202020] bg-[#FFF43B]/45 px-4 py-3.5 flex items-start gap-2.5 text-sm text-[#202020]"
-        >
-          <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
-          <div className="space-y-1">
-            <p className="font-bold">Could not save movie</p>
-            <p>{serverError}</p>
-          </div>
-        </div>
+        <AdminErrorAlert compact title="Could not save movie" message={serverError} />
       ) : null}
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -456,7 +448,7 @@ export function AdminMovieForm({
                     return (
                       <label
                         key={fmt}
-                        className={`inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-xs font-bold cursor-pointer transition-colors ${
+                        className={`inline-flex min-h-11 items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-bold cursor-pointer transition-colors ${
                           checked
                             ? 'bg-[#FFF43B] border-[#202020] text-[#202020]'
                             : 'bg-white border-[#202020]/25 text-[var(--text-secondary)] hover:bg-[#F5F1E9]'

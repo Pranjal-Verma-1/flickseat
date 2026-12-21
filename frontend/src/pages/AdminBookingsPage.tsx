@@ -1,16 +1,15 @@
 import {
-  AlertCircle,
   ArrowLeft,
   ChevronLeft,
   ChevronRight,
   Eye,
   Info,
-  RefreshCw,
   Ticket,
 } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { AdminAccessGate } from '../components/admin/AdminAccessGate';
+import { AdminErrorAlert } from '../components/admin/AdminErrorAlert';
 import { PaperTexture } from '../components/brand/PaperTexture';
 import { Button } from '../components/ui/Button';
 import { Container } from '../components/ui/Container';
@@ -206,7 +205,7 @@ function AdminBookingsContent({ adminUserId }: { adminUserId: string }) {
         <div className="space-y-2 max-w-3xl">
           <Link
             to="/admin"
-            className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.1em] text-[var(--text-secondary)] hover:text-[#202020]"
+            className="inline-flex min-h-11 items-center gap-1.5 text-xs font-bold uppercase tracking-[0.1em] text-[var(--text-secondary)] hover:text-[#202020]"
           >
             <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
             Back to Admin Overview
@@ -260,7 +259,7 @@ function AdminBookingsContent({ adminUserId }: { adminUserId: string }) {
               value={bookingIdDraft}
               onChange={(e) => setBookingIdDraft(e.target.value)}
               placeholder="e.g. bkg-..."
-              className="w-full rounded-[10px] border border-[#202020]/25 bg-white px-2.5 py-2 text-xs text-[#202020] placeholder:text-[#202020]/40"
+              className="min-h-11 w-full rounded-[10px] border border-[#202020]/25 bg-white px-3 py-2 text-xs sm:text-sm text-[#202020] placeholder:text-[#202020]/40"
             />
           </div>
 
@@ -275,7 +274,7 @@ function AdminBookingsContent({ adminUserId }: { adminUserId: string }) {
               id="bk-filter-movie"
               value={movieIdFilter}
               onChange={(e) => updateFilter('movieId', e.target.value)}
-              className="w-full rounded-[10px] border border-[#202020]/25 bg-white px-2.5 py-2 text-xs text-[#202020]"
+              className="min-h-11 w-full rounded-[10px] border border-[#202020]/25 bg-white px-3 py-2 text-xs sm:text-sm text-[#202020]"
             >
               <option value="">All movies</option>
               {movies.map((m) => (
@@ -297,7 +296,7 @@ function AdminBookingsContent({ adminUserId }: { adminUserId: string }) {
               id="bk-filter-cinema"
               value={cinemaIdFilter}
               onChange={(e) => updateFilter('cinemaId', e.target.value)}
-              className="w-full rounded-[10px] border border-[#202020]/25 bg-white px-2.5 py-2 text-xs text-[#202020]"
+              className="min-h-11 w-full rounded-[10px] border border-[#202020]/25 bg-white px-3 py-2 text-xs sm:text-sm text-[#202020]"
             >
               <option value="">All cinemas</option>
               {cinemas.map((c) => (
@@ -321,7 +320,7 @@ function AdminBookingsContent({ adminUserId }: { adminUserId: string }) {
               value={showtimeIdDraft}
               onChange={(e) => setShowtimeIdDraft(e.target.value)}
               placeholder="e.g. fs-..."
-              className="w-full rounded-[10px] border border-[#202020]/25 bg-white px-2.5 py-2 text-xs text-[#202020] placeholder:text-[#202020]/40"
+              className="min-h-11 w-full rounded-[10px] border border-[#202020]/25 bg-white px-3 py-2 text-xs sm:text-sm text-[#202020] placeholder:text-[#202020]/40"
             />
           </div>
         </div>
@@ -338,7 +337,7 @@ function AdminBookingsContent({ adminUserId }: { adminUserId: string }) {
               id="bk-filter-status"
               value={statusFilter}
               onChange={(e) => updateFilter('status', e.target.value)}
-              className="w-full rounded-[10px] border border-[#202020]/25 bg-white px-2.5 py-2 text-xs text-[#202020]"
+              className="min-h-11 w-full rounded-[10px] border border-[#202020]/25 bg-white px-3 py-2 text-xs sm:text-sm text-[#202020]"
             >
               <option value="">All statuses</option>
               {SUPPORTED_ADMIN_BOOKING_STATUSES.map((st) => (
@@ -361,7 +360,7 @@ function AdminBookingsContent({ adminUserId }: { adminUserId: string }) {
               type="date"
               value={fromDateFilter}
               onChange={(e) => updateFilter('fromDate', e.target.value)}
-              className="w-full rounded-[10px] border border-[#202020]/25 bg-white px-2.5 py-2 text-xs text-[#202020]"
+              className="min-h-11 w-full rounded-[10px] border border-[#202020]/25 bg-white px-3 py-2 text-xs sm:text-sm text-[#202020]"
             />
           </div>
 
@@ -377,12 +376,12 @@ function AdminBookingsContent({ adminUserId }: { adminUserId: string }) {
               type="date"
               value={toDateFilter}
               onChange={(e) => updateFilter('toDate', e.target.value)}
-              className="w-full rounded-[10px] border border-[#202020]/25 bg-white px-2.5 py-2 text-xs text-[#202020]"
+              className="min-h-11 w-full rounded-[10px] border border-[#202020]/25 bg-white px-3 py-2 text-xs sm:text-sm text-[#202020]"
             />
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-2 pb-0.5">
-            <Button type="submit" variant="primary" size="sm">
+            <Button type="submit" variant="primary" size="sm" className="min-h-11">
               Apply
             </Button>
             <div className="flex items-center gap-3">
@@ -396,7 +395,7 @@ function AdminBookingsContent({ adminUserId }: { adminUserId: string }) {
                 <button
                   type="button"
                   onClick={clearAllFilters}
-                  className="text-xs font-bold underline underline-offset-2 text-[#202020] cursor-pointer"
+                  className="inline-flex min-h-11 items-center rounded-[8px] border border-[#202020]/25 bg-[#F5F1E9] px-3 py-1.5 text-xs font-bold text-[#202020] hover:bg-[#EAE1D0] transition-colors cursor-pointer"
                 >
                   Clear
                 </button>
@@ -424,28 +423,17 @@ function AdminBookingsContent({ adminUserId }: { adminUserId: string }) {
 
       {/* Error */}
       {!isLoading && errorMessage ? (
-        <div
-          role="alert"
-          className="rounded-2xl border-2 border-[#202020] bg-[#FFF43B]/45 p-5 space-y-3"
-        >
-          <div className="flex items-start gap-2.5 text-sm text-[#202020]">
-            <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
-            <div className="space-y-1">
-              <p className="font-bold">
-                {errorStatus === 403
-                  ? 'Access denied by server'
-                  : errorStatus === 400
-                    ? 'Invalid booking filter'
-                    : 'Could not load bookings'}
-              </p>
-              <p>{errorMessage}</p>
-            </div>
-          </div>
-          <Button type="button" variant="primary" size="sm" onClick={() => void fetchBookings()}>
-            <RefreshCw className="w-4 h-4" aria-hidden="true" />
-            Retry
-          </Button>
-        </div>
+        <AdminErrorAlert
+          title={
+            errorStatus === 403
+              ? 'Access denied by server'
+              : errorStatus === 400
+                ? 'Invalid booking filter'
+                : 'Could not load bookings'
+          }
+          message={errorMessage}
+          onRetry={() => void fetchBookings()}
+        />
       ) : null}
 
       {/* Empty */}
@@ -459,7 +447,7 @@ function AdminBookingsContent({ adminUserId }: { adminUserId: string }) {
               : 'No confirmed DEMO bookings have been recorded yet.'}
           </p>
           {hasFilters ? (
-            <Button type="button" variant="outline" size="sm" onClick={clearAllFilters}>
+            <Button type="button" variant="outline" size="sm" className="min-h-11" onClick={clearAllFilters}>
               Clear filters
             </Button>
           ) : null}
@@ -527,7 +515,7 @@ function AdminBookingsContent({ adminUserId }: { adminUserId: string }) {
                   to={`/admin/bookings/${encodeURIComponent(b.bookingId)}`}
                   variant="primary"
                   size="sm"
-                  className="shrink-0 self-start lg:self-center"
+                  className="min-h-11 shrink-0 self-start lg:self-center"
                   leftIcon={<Eye className="w-3.5 h-3.5" aria-hidden="true" />}
                 >
                   View details
@@ -550,6 +538,7 @@ function AdminBookingsContent({ adminUserId }: { adminUserId: string }) {
                   type="button"
                   variant="outline"
                   size="sm"
+                  className="min-h-11"
                   disabled={!hasPrevious}
                   onClick={() => goToPage(currentPage - 1)}
                   leftIcon={<ChevronLeft className="w-4 h-4" aria-hidden="true" />}
@@ -560,6 +549,7 @@ function AdminBookingsContent({ adminUserId }: { adminUserId: string }) {
                   type="button"
                   variant="outline"
                   size="sm"
+                  className="min-h-11"
                   disabled={!hasNext}
                   onClick={() => goToPage(currentPage + 1)}
                   rightIcon={<ChevronRight className="w-4 h-4" aria-hidden="true" />}

@@ -1,9 +1,11 @@
-import { AlertCircle, Loader2, RefreshCw, ShieldAlert } from 'lucide-react';
+import { Loader2, ShieldAlert } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Navigate } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 import { resolveAdminViewMode } from '../../lib/adminClient';
 import type { AuthUser } from '../../lib/authClient';
+import { AdminErrorAlert } from './AdminErrorAlert';
+import { ColdStartNotice } from '../discovery/ColdStartNotice';
 import { PaperTexture } from '../brand/PaperTexture';
 import { Button } from '../ui/Button';
 import { Container } from '../ui/Container';
@@ -31,7 +33,7 @@ export function AdminAccessGate({ returnPath, children }: AdminAccessGateProps) 
     return (
       <div className="relative pt-10 pb-20">
         <PaperTexture variant="cream" />
-        <Container className="relative z-10">
+        <Container className="relative z-10 space-y-4">
           <div
             role="status"
             aria-live="polite"
@@ -40,6 +42,7 @@ export function AdminAccessGate({ returnPath, children }: AdminAccessGateProps) 
             <Loader2 className="w-4 h-4 animate-spin text-[#202020]" aria-hidden="true" />
             Verifying administrator session…
           </div>
+          <ColdStartNotice active className="max-w-2xl" />
         </Container>
       </div>
     );
@@ -50,24 +53,13 @@ export function AdminAccessGate({ returnPath, children }: AdminAccessGateProps) 
       <div className="relative pt-10 pb-20">
         <PaperTexture variant="cream" />
         <Container className="relative z-10">
-          <div
-            role="alert"
-            className="max-w-2xl rounded-2xl border-2 border-[#202020] bg-[#FFF43B]/45 px-5 py-5 space-y-4"
-          >
-            <div className="flex items-start gap-3">
-              <AlertCircle className="w-5 h-5 text-[#202020] shrink-0 mt-0.5" aria-hidden="true" />
-              <div className="space-y-1">
-                <h1 className="text-base font-bold text-[#202020]">Could not verify your session</h1>
-                <p className="text-sm text-[#202020]/85">
-                  {sessionError ?? 'Unable to reach the FlickSeat backend right now.'}
-                </p>
-              </div>
-            </div>
-            <Button type="button" variant="primary" size="sm" onClick={() => void refreshSession()}>
-              <RefreshCw className="w-4 h-4" aria-hidden="true" />
-              Retry session check
-            </Button>
-          </div>
+          <AdminErrorAlert
+            className="max-w-2xl"
+            title="Could not verify your session"
+            message={sessionError ?? 'Unable to reach the FlickSeat backend right now.'}
+            onRetry={() => void refreshSession()}
+            retryLabel="Retry session check"
+          />
         </Container>
       </div>
     );

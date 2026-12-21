@@ -1,5 +1,6 @@
-import { AlertCircle, Building2, Loader2, Lock, Save } from 'lucide-react';
+import { Building2, Loader2, Lock, Save } from 'lucide-react';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { AdminErrorAlert } from './AdminErrorAlert';
 import {
   buildUpdateCinemaPayload,
   slugifyCinemaName,
@@ -21,7 +22,7 @@ interface AdminCinemaFormProps {
 }
 
 const INPUT_CLASS =
-  'w-full rounded-[10px] border border-[#202020]/25 bg-white px-3.5 py-2.5 text-sm text-[#202020] placeholder:text-[#202020]/40 focus:border-[#202020] focus:outline-none focus:ring-2 focus:ring-[#FFF43B] disabled:bg-[#F5F1E9]';
+  'min-h-11 w-full rounded-[10px] border border-[#202020]/25 bg-white px-3.5 py-2.5 text-sm text-[#202020] placeholder:text-[#202020]/40 focus:border-[#202020] focus:outline-none focus:ring-2 focus:ring-[#FFF43B] disabled:bg-[#F5F1E9]';
 
 const LABEL_CLASS = 'block text-xs font-extrabold uppercase tracking-[0.08em] text-[#202020] mb-1.5';
 
@@ -106,16 +107,7 @@ export function AdminCinemaForm({
   return (
     <form onSubmit={(e) => void handleSubmit(e)} noValidate className="space-y-6">
       {serverError ? (
-        <div
-          role="alert"
-          className="rounded-xl border-2 border-[#202020] bg-[#FFF43B]/45 px-4 py-3.5 flex items-start gap-2.5 text-sm text-[#202020]"
-        >
-          <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
-          <div>
-            <p className="font-bold">Could not save cinema</p>
-            <p>{serverError}</p>
-          </div>
-        </div>
+        <AdminErrorAlert compact title="Could not save cinema" message={serverError} />
       ) : null}
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">

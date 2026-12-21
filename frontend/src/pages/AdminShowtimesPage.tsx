@@ -1,16 +1,15 @@
 import {
-  AlertCircle,
   ArrowLeft,
   CalendarClock,
   ChevronLeft,
   ChevronRight,
   Pencil,
   Plus,
-  RefreshCw,
 } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { AdminAccessGate } from '../components/admin/AdminAccessGate';
+import { AdminErrorAlert } from '../components/admin/AdminErrorAlert';
 import { PaperTexture } from '../components/brand/PaperTexture';
 import { Button } from '../components/ui/Button';
 import { Container } from '../components/ui/Container';
@@ -166,7 +165,7 @@ function AdminShowtimesContent({ adminUserId }: { adminUserId: string }) {
         <div className="space-y-2">
           <Link
             to="/admin"
-            className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.1em] text-[var(--text-secondary)] hover:text-[#202020]"
+            className="inline-flex min-h-11 items-center gap-1.5 text-xs font-bold uppercase tracking-[0.1em] text-[var(--text-secondary)] hover:text-[#202020]"
           >
             <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
             Back to Admin Overview
@@ -198,7 +197,7 @@ function AdminShowtimesContent({ adminUserId }: { adminUserId: string }) {
             id="st-filter-movie"
             value={movieId}
             onChange={(e) => updateFilter('movieId', e.target.value)}
-            className="w-full rounded-[10px] border border-[#202020]/25 bg-white px-2.5 py-2 text-xs text-[#202020]"
+            className="min-h-11 w-full rounded-[10px] border border-[#202020]/25 bg-white px-2.5 py-2 text-xs sm:text-sm text-[#202020]"
           >
             <option value="">All movies</option>
             {movies.map((m) => (
@@ -215,7 +214,7 @@ function AdminShowtimesContent({ adminUserId }: { adminUserId: string }) {
             id="st-filter-cinema"
             value={cinemaId}
             onChange={(e) => updateFilter('cinemaId', e.target.value)}
-            className="w-full rounded-[10px] border border-[#202020]/25 bg-white px-2.5 py-2 text-xs text-[#202020]"
+            className="min-h-11 w-full rounded-[10px] border border-[#202020]/25 bg-white px-2.5 py-2 text-xs sm:text-sm text-[#202020]"
           >
             <option value="">All cinemas</option>
             {cinemas.map((c) => (
@@ -233,7 +232,7 @@ function AdminShowtimesContent({ adminUserId }: { adminUserId: string }) {
             value={auditoriumCode}
             disabled={!cinemaId}
             onChange={(e) => updateFilter('auditoriumCode', e.target.value)}
-            className="w-full rounded-[10px] border border-[#202020]/25 bg-white px-2.5 py-2 text-xs text-[#202020] disabled:bg-[#F5F1E9]"
+            className="min-h-11 w-full rounded-[10px] border border-[#202020]/25 bg-white px-2.5 py-2 text-xs sm:text-sm text-[#202020] disabled:bg-[#F5F1E9]"
           >
             <option value="">All halls</option>
             {auditoriums.map((a) => (
@@ -251,7 +250,7 @@ function AdminShowtimesContent({ adminUserId }: { adminUserId: string }) {
             type="date"
             value={dateFilter}
             onChange={(e) => updateFilter('date', e.target.value)}
-            className="w-full rounded-[10px] border border-[#202020]/25 bg-white px-2.5 py-2 text-xs text-[#202020]"
+            className="min-h-11 w-full rounded-[10px] border border-[#202020]/25 bg-white px-2.5 py-2 text-xs sm:text-sm text-[#202020]"
           />
         </div>
 
@@ -263,7 +262,7 @@ function AdminShowtimesContent({ adminUserId }: { adminUserId: string }) {
             id="st-filter-timing"
             value={timingFilter}
             onChange={(e) => updateFilter('timing', e.target.value)}
-            className="w-full rounded-[10px] border border-[#202020]/25 bg-white px-2.5 py-2 text-xs text-[#202020]"
+            className="min-h-11 w-full rounded-[10px] border border-[#202020]/25 bg-white px-2.5 py-2 text-xs sm:text-sm text-[#202020]"
           >
             <option value="">All screenings</option>
             <option value="UPCOMING">Upcoming</option>
@@ -279,7 +278,7 @@ function AdminShowtimesContent({ adminUserId }: { adminUserId: string }) {
             <button
               type="button"
               onClick={() => setSearchParams(new URLSearchParams())}
-              className="text-xs font-bold underline underline-offset-2 text-[#202020] cursor-pointer"
+              className="inline-flex min-h-11 items-center rounded-[8px] border border-[#202020]/25 bg-[#F5F1E9] px-3 py-1.5 text-xs font-bold text-[#202020] hover:bg-[#EAE1D0] transition-colors cursor-pointer"
             >
               Clear
             </button>
@@ -299,16 +298,11 @@ function AdminShowtimesContent({ adminUserId }: { adminUserId: string }) {
       ) : null}
 
       {!isLoading && errorMessage ? (
-        <div role="alert" className="rounded-2xl border-2 border-[#202020] bg-[#FFF43B]/45 p-5 space-y-3">
-          <div className="flex items-start gap-2.5 text-sm text-[#202020]">
-            <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
-            <p>{errorMessage}</p>
-          </div>
-          <Button type="button" variant="primary" size="sm" onClick={() => void fetchShowtimes()}>
-            <RefreshCw className="w-4 h-4" aria-hidden="true" />
-            Retry
-          </Button>
-        </div>
+        <AdminErrorAlert
+          title="Could not load showtimes"
+          message={errorMessage}
+          onRetry={() => void fetchShowtimes()}
+        />
       ) : null}
 
       {!isLoading && !errorMessage && visible.length === 0 ? (
@@ -353,7 +347,7 @@ function AdminShowtimesContent({ adminUserId }: { adminUserId: string }) {
                   to={`/admin/showtimes/${encodeURIComponent(s.showtimeId)}/edit`}
                   variant="primary"
                   size="sm"
-                  className="shrink-0 self-start lg:self-center"
+                  className="min-h-11 shrink-0 self-start lg:self-center"
                   leftIcon={<Pencil className="w-3.5 h-3.5" aria-hidden="true" />}
                 >
                   Edit
@@ -373,6 +367,7 @@ function AdminShowtimesContent({ adminUserId }: { adminUserId: string }) {
                   type="button"
                   variant="outline"
                   size="sm"
+                  className="min-h-11"
                   disabled={!hasPrevious}
                   onClick={() => goToPage(currentPage - 1)}
                   leftIcon={<ChevronLeft className="w-4 h-4" aria-hidden="true" />}
@@ -383,6 +378,7 @@ function AdminShowtimesContent({ adminUserId }: { adminUserId: string }) {
                   type="button"
                   variant="outline"
                   size="sm"
+                  className="min-h-11"
                   disabled={!hasNext}
                   onClick={() => goToPage(currentPage + 1)}
                   rightIcon={<ChevronRight className="w-4 h-4" aria-hidden="true" />}

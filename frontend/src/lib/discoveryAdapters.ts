@@ -195,6 +195,31 @@ export function adaptMovieList(raw: unknown): MovieCatalogResult {
   };
 }
 
+/**
+ * Derives an unfiltered release-status tab view from the full sorted catalog response
+ * without firing a duplicate `/api/v1/movies?status=...` request on initial `/movies` load.
+ */
+export function deriveTabCatalogFromFullList(
+  fullCatalog: MovieCatalogResult,
+  releaseStatus: ReleaseStatus,
+): MovieCatalogResult {
+  const tabMovies = fullCatalog.movies.filter((movie) => movie.releaseStatus === releaseStatus);
+  const genres = Array.from(new Set(tabMovies.map((m) => m.genre.trim()).filter(Boolean))).sort(
+    (a, b) => a.localeCompare(b),
+  );
+  const languages = Array.from(
+    new Set(tabMovies.map((m) => m.language.trim()).filter(Boolean)),
+  ).sort((a, b) => a.localeCompare(b));
+
+  return {
+    movies: tabMovies,
+    count: tabMovies.length,
+    sort: 'title-asc',
+    genres,
+    languages,
+  };
+}
+
 export function adaptMovieDetail(raw: unknown): MovieDetail {
   assertValidMovieSummary(raw);
   const dto = raw as BackendMovieDetailDto;

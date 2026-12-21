@@ -1,5 +1,4 @@
 import {
-  AlertCircle,
   Building2,
   CalendarClock,
   Film,
@@ -12,6 +11,7 @@ import {
 } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Navigate } from 'react-router-dom';
+import { AdminErrorAlert } from '../components/admin/AdminErrorAlert';
 import { PaperTexture } from '../components/brand/PaperTexture';
 import { Button } from '../components/ui/Button';
 import { Container } from '../components/ui/Container';
@@ -199,26 +199,13 @@ export function AdminDashboardPage() {
         ) : null}
 
         {viewMode === 'session-error' ? (
-          <div
-            role="alert"
-            className="max-w-2xl rounded-2xl border-2 border-[#202020] bg-[#FFF43B]/45 px-5 py-5 space-y-4"
-          >
-            <div className="flex items-start gap-3">
-              <AlertCircle className="w-5 h-5 text-[#202020] shrink-0 mt-0.5" aria-hidden="true" />
-              <div className="space-y-1">
-                <h2 className="text-base font-bold text-[#202020]">
-                  Could not verify your session
-                </h2>
-                <p className="text-sm text-[#202020]/85">
-                  {sessionError ?? 'Unable to reach the FlickSeat backend right now.'}
-                </p>
-              </div>
-            </div>
-            <Button type="button" variant="primary" size="sm" onClick={() => void refreshSession()}>
-              <RefreshCw className="w-4 h-4" aria-hidden="true" />
-              Retry session check
-            </Button>
-          </div>
+          <AdminErrorAlert
+            className="max-w-2xl"
+            title="Could not verify your session"
+            message={sessionError ?? 'Unable to reach the FlickSeat backend right now.'}
+            onRetry={() => void refreshSession()}
+            retryLabel="Retry session check"
+          />
         ) : null}
 
         {viewMode === 'forbidden' ? (
@@ -326,31 +313,16 @@ export function AdminDashboardPage() {
             ) : null}
 
             {!visibleState.isLoading && visibleState.errorMessage ? (
-              <div
-                role="alert"
-                className="max-w-2xl rounded-2xl border-2 border-[#202020] bg-[#FFF43B]/45 px-5 py-5 space-y-4"
-              >
-                <div className="flex items-start gap-3">
-                  <AlertCircle className="w-5 h-5 text-[#202020] shrink-0 mt-0.5" aria-hidden="true" />
-                  <div className="space-y-1">
-                    <h2 className="text-base font-bold text-[#202020]">
-                      {visibleState.errorStatus === 403
-                        ? 'Access denied by server'
-                        : 'Could not load overview metrics'}
-                    </h2>
-                    <p className="text-sm text-[#202020]/85">{visibleState.errorMessage}</p>
-                  </div>
-                </div>
-                <Button
-                  type="button"
-                  variant="primary"
-                  size="sm"
-                  onClick={() => activeAdminId && void fetchOverview(activeAdminId)}
-                >
-                  <RefreshCw className="w-4 h-4" aria-hidden="true" />
-                  Retry
-                </Button>
-              </div>
+              <AdminErrorAlert
+                className="max-w-2xl"
+                title={
+                  visibleState.errorStatus === 403
+                    ? 'Access denied by server'
+                    : 'Could not load overview metrics'
+                }
+                message={visibleState.errorMessage}
+                onRetry={() => activeAdminId && void fetchOverview(activeAdminId)}
+              />
             ) : null}
 
             {!visibleState.isLoading && visibleState.overview ? (

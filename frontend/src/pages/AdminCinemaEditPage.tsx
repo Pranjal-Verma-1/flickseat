@@ -1,7 +1,8 @@
-import { AlertCircle, ArrowLeft, CheckCircle2, ExternalLink, LayoutGrid, Loader2, RefreshCw } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, ExternalLink, LayoutGrid, Loader2 } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { AdminAccessGate } from '../components/admin/AdminAccessGate';
+import { AdminErrorAlert } from '../components/admin/AdminErrorAlert';
 import { AdminCinemaForm } from '../components/admin/AdminCinemaForm';
 import { PaperTexture } from '../components/brand/PaperTexture';
 import { Button } from '../components/ui/Button';
@@ -150,16 +151,12 @@ function AdminCinemaEditContent({ cinemaId }: { cinemaId: string }) {
       ) : null}
 
       {!isLoading && loadError ? (
-        <div role="alert" className="max-w-2xl rounded-2xl border-2 border-[#202020] bg-[#FFF43B]/45 p-5 space-y-4">
-          <div className="flex items-start gap-2.5 text-sm text-[#202020]">
-            <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
-            <p>{loadError}</p>
-          </div>
-          <Button type="button" variant="primary" size="sm" onClick={() => void loadCinema()}>
-            <RefreshCw className="w-4 h-4" aria-hidden="true" />
-            Retry
-          </Button>
-        </div>
+        <AdminErrorAlert
+          className="max-w-2xl"
+          title="Could not load cinema"
+          message={loadError}
+          onRetry={() => void loadCinema()}
+        />
       ) : null}
 
       {!isLoading && cinema && initialValues ? (

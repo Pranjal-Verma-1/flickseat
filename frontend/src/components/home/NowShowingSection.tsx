@@ -45,7 +45,7 @@ export function NowShowingSection({
             </span>
             <Link
               to="/movies"
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--color-ink-black)] underline underline-offset-4 hover:opacity-75 transition-opacity"
+              className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-[var(--color-ink-black)] underline underline-offset-4 hover:opacity-75 transition-opacity"
             >
               <span>All movies</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />

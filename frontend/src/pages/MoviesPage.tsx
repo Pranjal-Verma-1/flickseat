@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Container } from '../components/ui/Container';
 import { PaperTexture } from '../components/brand/PaperTexture';
@@ -9,6 +9,7 @@ import { MoviesEmptyState } from '../components/movies/MoviesEmptyState';
 import { DiscoveryErrorCard } from '../components/discovery/DiscoveryStatusCard';
 import { MovieGridSkeleton } from '../components/discovery/DiscoverySkeletons';
 import { useDiscoveryQuery } from '../hooks/useDiscovery';
+import { deriveTabCatalogFromFullList } from '../lib/discoveryAdapters';
 import { discoveryClient } from '../lib/discoveryClient';
 import { usePageTitle } from '../lib/usePageTitle';
 import type { MovieSortOption, ReleaseStatus } from '../types/discovery';
@@ -79,20 +80,24 @@ export function MoviesPage() {
   const effectiveQuery = urlSearchQuery.trim();
   const effectiveGenre = selectedGenre !== 'all' ? selectedGenre : undefined;
   const effectiveLang = selectedLanguage !== 'all' ? selectedLanguage : undefined;
+  const hasFacetOrSearchFilters =
+    effectiveQuery.length > 0 || Boolean(effectiveGenre) || Boolean(effectiveLang);
+  const needsFilteredFetch = hasFacetOrSearchFilters || sortBy !== 'title-asc';
 
   const {
     data: allCatalogData,
     isLoading: isAllCatalogLoading,
+    isRefreshing: isAllCatalogRefreshing,
     error: allCatalogError,
     retry: retryAllCatalog,
   } = useDiscoveryQuery((signal) => discoveryClient.listMovies({}, signal), []);
 
   const {
-    data: catalogData,
-    isLoading,
-    isRefreshing,
-    error,
-    retry,
+    data: filteredCatalogData,
+    isLoading: isFilteredLoading,
+    isRefreshing: isFilteredRefreshing,
+    error: filteredError,
+    retry: retryFiltered,
   } = useDiscoveryQuery(
     (signal) =>
       discoveryClient.listMovies(
@@ -106,23 +111,34 @@ export function MoviesPage() {
         signal,
       ),
     [activeTab, effectiveQuery, effectiveGenre, effectiveLang, sortBy],
+    { enabled: needsFilteredFetch },
   );
+
+  const derivedTabData = useMemo(
+    () =>
+      !needsFilteredFetch && allCatalogData
+        ? deriveTabCatalogFromFullList(allCatalogData, activeTab)
+        : null,
+    [needsFilteredFetch, allCatalogData, activeTab],
+  );
+
+  const catalogData = needsFilteredFetch ? filteredCatalogData : derivedTabData;
+  const isLoading = needsFilteredFetch ? isFilteredLoading : isAllCatalogLoading;
+  const isRefreshing = needsFilteredFetch ? isFilteredRefreshing : isAllCatalogRefreshing;
+  const error = needsFilteredFetch ? filteredError : allCatalogError;
 
   const [tabTotals, setTabTotals] = useState<{
     'now-showing': number | null;
     'coming-soon': number | null;
   }>({ 'now-showing': null, 'coming-soon': null });
 
-  const hasFacetOrSearchFilters =
-    effectiveQuery.length > 0 || Boolean(effectiveGenre) || Boolean(effectiveLang);
-
   // Track unfiltered tab total whenever loaded without resetting on filtered views
   useEffect(() => {
     if (catalogData && !hasFacetOrSearchFilters) {
-      setTabTotals((prev) => ({
-        ...prev,
-        [activeTab]: catalogData.count,
-      }));
+      const nextCount = catalogData.count;
+      setTabTotals((prev) =>
+        prev[activeTab] === nextCount ? prev : { ...prev, [activeTab]: nextCount },
+      );
     }
   }, [catalogData, activeTab, hasFacetOrSearchFilters]);
 
@@ -209,8 +225,10 @@ export function MoviesPage() {
     : null;
 
   const handleRetry = () => {
-    retry();
-    if (allCatalogError) {
+    if (needsFilteredFetch) {
+      retryFiltered();
+    }
+    if (!needsFilteredFetch || allCatalogError) {
       retryAllCatalog();
     }
   };

@@ -9,9 +9,15 @@ import { EDITORIAL_EASE } from '../../lib/motion';
 interface MovieCatalogCardProps {
   movie: MovieSummary;
   eagerImage?: boolean;
+  headingLevel?: 'h2' | 'h3';
 }
 
-export function MovieCatalogCard({ movie, eagerImage = false }: MovieCatalogCardProps) {
+export function MovieCatalogCard({
+  movie,
+  eagerImage = false,
+  headingLevel = 'h2',
+}: MovieCatalogCardProps) {
+  const Heading = headingLevel;
   const isNowShowing = movie.releaseStatus === 'now-showing';
   const hasBookableShowtime =
     isNowShowing &&
@@ -60,11 +66,11 @@ export function MovieCatalogCard({ movie, eagerImage = false }: MovieCatalogCard
             )}
           </div>
 
-          <h2 className="mt-2.5 text-base sm:text-lg font-extrabold leading-tight tracking-[-0.02em] text-[var(--color-ink-black)] truncate">
+          <Heading className="mt-2.5 text-base sm:text-lg font-extrabold leading-tight tracking-[-0.02em] text-[var(--color-ink-black)] truncate">
             <Link to={`/movies/${movie.slug}`} className="hover:underline underline-offset-4">
               {movie.title}
             </Link>
-          </h2>
+          </Heading>
 
           <p className="mt-1 font-serif text-xs sm:text-sm text-[var(--text-secondary)] truncate">
             {movie.genre}
@@ -130,7 +136,7 @@ export function MovieCatalogCard({ movie, eagerImage = false }: MovieCatalogCard
               variant="outline"
               size="sm"
               fullWidth
-              className="min-h-10 text-xs sm:text-sm"
+              className="min-h-11 text-xs sm:text-sm"
             >
               View details
             </Button>

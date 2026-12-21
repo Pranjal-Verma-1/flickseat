@@ -174,7 +174,7 @@ export function LoginPage() {
           <span>New to FlickSeat?</span>
           <Link
             to="/register"
-            className="font-bold text-[#202020] underline underline-offset-4 hover:opacity-75"
+            className="inline-flex min-h-11 items-center font-bold text-[#202020] underline underline-offset-4 hover:opacity-75"
           >
             Create a customer account
           </Link>
@@ -231,7 +231,7 @@ export function LoginPage() {
               aria-invalid={Boolean(fieldErrors.email)}
               aria-describedby={fieldErrors.email ? 'login-email-error' : undefined}
               placeholder="patron@example.com"
-              className={`mt-1.5 w-full rounded-[10px] px-3.5 py-2.5 text-sm text-[#202020] placeholder:text-[var(--text-muted)] transition-colors ${
+              className={`mt-1.5 min-h-11 w-full rounded-[10px] px-3.5 py-2.5 text-sm text-[#202020] placeholder:text-[var(--text-muted)] transition-colors ${
                 fieldErrors.email
                   ? 'border-2 border-[#B91C1C] bg-[#FEF2F2]'
                   : 'border border-[var(--border-strong)] bg-white focus:border-[#202020]'
@@ -271,7 +271,7 @@ export function LoginPage() {
                 aria-invalid={Boolean(fieldErrors.password)}
                 aria-describedby={fieldErrors.password ? 'login-password-error' : undefined}
                 placeholder="Enter your password"
-                className={`w-full rounded-[10px] pl-3.5 pr-12 py-2.5 text-sm text-[#202020] placeholder:text-[var(--text-muted)] transition-colors ${
+                className={`min-h-11 w-full rounded-[10px] pl-3.5 pr-12 py-2.5 text-sm text-[#202020] placeholder:text-[var(--text-muted)] transition-colors ${
                   fieldErrors.password
                     ? 'border-2 border-[#B91C1C] bg-[#FEF2F2]'
                     : 'border border-[var(--border-strong)] bg-white focus:border-[#202020]'
@@ -282,7 +282,7 @@ export function LoginPage() {
                 onClick={() => setShowPassword((prev) => !prev)}
                 aria-pressed={showPassword}
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
-                className="absolute inset-y-0 right-1 my-auto inline-flex h-9 w-9 items-center justify-center rounded-md text-[var(--text-secondary)] hover:text-[#202020] hover:bg-[#F5F1E9] cursor-pointer"
+                className="absolute inset-y-0 right-0 my-auto inline-flex h-11 w-11 items-center justify-center rounded-md text-[var(--text-secondary)] hover:text-[#202020] hover:bg-[#F5F1E9] cursor-pointer"
               >
                 {showPassword ? (
                   <EyeOff className="w-4 h-4" aria-hidden="true" />

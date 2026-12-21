@@ -13,6 +13,7 @@ import {
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PaperTexture } from '../components/brand/PaperTexture';
+import { ColdStartNotice } from '../components/discovery/ColdStartNotice';
 import { MoviePoster } from '../components/movies/MoviePoster';
 import { Button } from '../components/ui/Button';
 import { Container } from '../components/ui/Container';
@@ -266,13 +267,16 @@ export function MyBookingsPage() {
           </header>
 
           {status === 'loading' ? (
-            <div
-              role="status"
-              aria-live="polite"
-              className="max-w-2xl rounded-2xl border border-[#202020]/15 bg-white/85 px-5 py-6 flex items-center gap-3 text-sm font-medium text-[var(--text-secondary)]"
-            >
-              <Loader2 className="w-4 h-4 animate-spin text-[#202020]" aria-hidden="true" />
-              Checking your FlickSeat session…
+            <div className="max-w-2xl space-y-4">
+              <div
+                role="status"
+                aria-live="polite"
+                className="rounded-2xl border border-[#202020]/15 bg-white/85 px-5 py-6 flex items-center gap-3 text-sm font-medium text-[var(--text-secondary)]"
+              >
+                <Loader2 className="w-4 h-4 animate-spin text-[#202020]" aria-hidden="true" />
+                Checking your FlickSeat session…
+              </div>
+              <ColdStartNotice active />
             </div>
           ) : null}
 

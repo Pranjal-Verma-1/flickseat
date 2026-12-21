@@ -1,7 +1,8 @@
-import { AlertCircle, ArrowLeft, CheckCircle2, ExternalLink, Loader2, Lock, RefreshCw, Save } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, ExternalLink, Loader2, Lock, Save } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { AdminAccessGate } from '../components/admin/AdminAccessGate';
+import { AdminErrorAlert } from '../components/admin/AdminErrorAlert';
 import { PaperTexture } from '../components/brand/PaperTexture';
 import { Button } from '../components/ui/Button';
 import { Container } from '../components/ui/Container';
@@ -98,7 +99,7 @@ function AdminShowtimeEditContent({ showtimeId }: { showtimeId: string }) {
         <div className="space-y-2">
           <Link
             to="/admin/showtimes"
-            className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.1em] text-[var(--text-secondary)] hover:text-[#202020]"
+            className="inline-flex min-h-11 items-center gap-1.5 text-xs font-bold uppercase tracking-[0.1em] text-[var(--text-secondary)] hover:text-[#202020]"
           >
             <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
             Back to Showtimes Management
@@ -112,6 +113,7 @@ function AdminShowtimeEditContent({ showtimeId }: { showtimeId: string }) {
             to={`/booking/${encodeURIComponent(showtime.showtimeId)}`}
             variant="outline"
             size="sm"
+            className="min-h-11"
             rightIcon={<ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />}
           >
             View public screening
@@ -134,22 +136,18 @@ function AdminShowtimeEditContent({ showtimeId }: { showtimeId: string }) {
       ) : null}
 
       {!isLoading && loadError ? (
-        <div role="alert" className="max-w-2xl rounded-2xl border-2 border-[#202020] bg-[#FFF43B]/45 p-5 space-y-3">
-          <p className="text-sm text-[#202020]">{loadError}</p>
-          <Button type="button" variant="primary" size="sm" onClick={() => void loadShowtime()}>
-            <RefreshCw className="w-4 h-4" aria-hidden="true" />
-            Retry
-          </Button>
-        </div>
+        <AdminErrorAlert
+          className="max-w-2xl"
+          title="Could not load showtime"
+          message={loadError}
+          onRetry={() => void loadShowtime()}
+        />
       ) : null}
 
       {!isLoading && showtime ? (
         <form onSubmit={(e) => void handleSave(e)} noValidate className="max-w-3xl space-y-6">
           {serverError ? (
-            <div role="alert" className="rounded-xl border-2 border-[#202020] bg-[#FFF43B]/45 px-4 py-3.5 flex items-start gap-2.5 text-sm text-[#202020]">
-              <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
-              <span>{serverError}</span>
-            </div>
+            <AdminErrorAlert compact title="Could not save showtime" message={serverError} />
           ) : null}
 
           <div className="rounded-2xl border border-[#202020]/15 bg-white p-5 sm:p-6 shadow-[var(--shadow-paper-sm)] space-y-5">
@@ -195,7 +193,7 @@ function AdminShowtimeEditContent({ showtimeId }: { showtimeId: string }) {
                 required
                 value={language}
                 onChange={(e) => setLanguage(e.target.value)}
-                className="w-full rounded-[10px] border border-[#202020]/25 bg-white px-3.5 py-2.5 text-sm text-[#202020] focus:border-[#202020] focus:outline-none focus:ring-2 focus:ring-[#FFF43B]"
+                className="min-h-11 w-full rounded-[10px] border border-[#202020]/25 bg-white px-3.5 py-2.5 text-sm text-[#202020] focus:border-[#202020] focus:outline-none focus:ring-2 focus:ring-[#FFF43B]"
               />
               <p className="mt-1.5 text-[11px] text-[var(--text-secondary)]">
                 Movie, cinema, auditorium, format, schedule, and base price are immutable to protect initialized seat inventory, active holds, and historical booking snapshots.

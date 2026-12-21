@@ -1,7 +1,8 @@
-import { AlertCircle, ArrowLeft, LayoutGrid, Loader2, Pencil, Plus, RefreshCw } from 'lucide-react';
+import { ArrowLeft, LayoutGrid, Loader2, Pencil, Plus } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { AdminAccessGate } from '../components/admin/AdminAccessGate';
+import { AdminErrorAlert } from '../components/admin/AdminErrorAlert';
 import { PaperTexture } from '../components/brand/PaperTexture';
 import { Button } from '../components/ui/Button';
 import { Container } from '../components/ui/Container';
@@ -63,7 +64,7 @@ function AdminAuditoriumsContent({ cinemaId }: { cinemaId: string }) {
         <div className="space-y-2">
           <Link
             to="/admin/cinemas"
-            className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.1em] text-[var(--text-secondary)] hover:text-[#202020]"
+            className="inline-flex min-h-11 items-center gap-1.5 text-xs font-bold uppercase tracking-[0.1em] text-[var(--text-secondary)] hover:text-[#202020]"
           >
             <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
             Back to Cinemas Management
@@ -99,16 +100,11 @@ function AdminAuditoriumsContent({ cinemaId }: { cinemaId: string }) {
       ) : null}
 
       {!isLoading && errorMessage ? (
-        <div role="alert" className="rounded-2xl border-2 border-[#202020] bg-[#FFF43B]/45 p-5 space-y-3">
-          <div className="flex items-start gap-2.5 text-sm text-[#202020]">
-            <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
-            <p>{errorMessage}</p>
-          </div>
-          <Button type="button" variant="primary" size="sm" onClick={() => void loadData()}>
-            <RefreshCw className="w-4 h-4" aria-hidden="true" />
-            Retry
-          </Button>
-        </div>
+        <AdminErrorAlert
+          title="Could not load auditoriums"
+          message={errorMessage}
+          onRetry={() => void loadData()}
+        />
       ) : null}
 
       {!isLoading && !errorMessage && auditoriums.length === 0 ? (
@@ -164,6 +160,7 @@ function AdminAuditoriumsContent({ cinemaId }: { cinemaId: string }) {
                   to={`/admin/cinemas/${encodeURIComponent(cinemaId)}/auditoriums/${encodeURIComponent(audi.code)}/edit`}
                   variant="primary"
                   size="sm"
+                  className="min-h-11"
                   leftIcon={<Pencil className="w-3.5 h-3.5" aria-hidden="true" />}
                 >
                   Edit

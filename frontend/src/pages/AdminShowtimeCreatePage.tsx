@@ -1,7 +1,8 @@
-import { AlertCircle, ArrowLeft, Info, Loader2, Save } from 'lucide-react';
+import { ArrowLeft, Info, Loader2, Save } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { AdminAccessGate } from '../components/admin/AdminAccessGate';
+import { AdminErrorAlert } from '../components/admin/AdminErrorAlert';
 import { PaperTexture } from '../components/brand/PaperTexture';
 import { Button } from '../components/ui/Button';
 import { Container } from '../components/ui/Container';
@@ -22,7 +23,7 @@ import {
 import { usePageTitle } from '../lib/usePageTitle';
 
 const INPUT_CLASS =
-  'w-full rounded-[10px] border border-[#202020]/25 bg-white px-3.5 py-2.5 text-sm text-[#202020] focus:border-[#202020] focus:outline-none focus:ring-2 focus:ring-[#FFF43B] disabled:bg-[#F5F1E9]';
+  'min-h-11 w-full rounded-[10px] border border-[#202020]/25 bg-white px-3.5 py-2.5 text-sm text-[#202020] focus:border-[#202020] focus:outline-none focus:ring-2 focus:ring-[#FFF43B] disabled:bg-[#F5F1E9]';
 const LABEL_CLASS = 'block text-xs font-extrabold uppercase tracking-[0.08em] text-[#202020] mb-1.5';
 
 function defaultFutureDateIst(): string {
@@ -179,10 +180,7 @@ function AdminShowtimeCreateContent() {
       </div>
 
       {serverError ? (
-        <div role="alert" className="rounded-xl border-2 border-[#202020] bg-[#FFF43B]/45 px-4 py-3.5 flex items-start gap-2.5 text-sm text-[#202020]">
-          <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
-          <span>{serverError}</span>
-        </div>
+        <AdminErrorAlert compact title="Could not schedule showtime" message={serverError} />
       ) : null}
 
       <form onSubmit={(e) => void handleSubmit(e)} noValidate className="grid grid-cols-1 lg:grid-cols-12 gap-6">

@@ -5,9 +5,11 @@ import { PageShell } from './components/layout/PageShell';
 import { AuthProvider } from './contexts/AuthContext';
 import { HomePage } from './pages/HomePage';
 
-const DesignSystemPage = lazy(() =>
-  import('./pages/DesignSystemPage').then((m) => ({ default: m.DesignSystemPage })),
-);
+const DesignSystemPage = import.meta.env.DEV
+  ? lazy(() =>
+      import('./pages/DesignSystemPage').then((m) => ({ default: m.DesignSystemPage })),
+    )
+  : null;
 const NotFoundPage = lazy(() =>
   import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })),
 );
@@ -154,9 +156,9 @@ export function App() {
                 <Route path="/admin/showtimes/:showtimeId/edit" element={<AdminShowtimeEditPage />} />
                 <Route path="/admin/bookings" element={<AdminBookingsPage />} />
                 <Route path="/admin/bookings/:bookingId" element={<AdminBookingDetailPage />} />
-                {import.meta.env.DEV && (
+                {import.meta.env.DEV && DesignSystemPage ? (
                   <Route path="/design-system" element={<DesignSystemPage />} />
-                )}
+                ) : null}
                 <Route path="*" element={<NotFoundPage />} />
               </Routes>
             </Suspense>

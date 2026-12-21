@@ -47,7 +47,7 @@ export function Footer() {
               {/* Brand Column */}
               <div className="md:col-span-5 flex flex-col justify-between gap-6">
                 <div>
-                  <Link to="/" aria-label="FlickSeat home" className="inline-block">
+                  <Link to="/" aria-label="FlickSeat home" className="inline-flex min-h-11 items-center">
                     <BrandLogo size="lg" theme="dark" showTagline />
                   </Link>
                   <p className="mt-4 max-w-sm font-serif text-[0.975rem] leading-relaxed text-[var(--text-secondary)]">
@@ -68,12 +68,12 @@ export function Footer() {
                     <h2 className="text-sm font-extrabold uppercase tracking-[0.06em] text-[var(--color-ink-black)]">
                       {group.heading}
                     </h2>
-                    <ul className="mt-3.5 space-y-2.5">
+                    <ul className="mt-2 space-y-0.5">
                       {group.links.map((link) => (
                         <li key={link.to}>
                           <Link
                             to={link.to}
-                            className="text-[0.9375rem] font-medium text-[var(--text-secondary)] hover:text-[var(--color-ink-black)] hover:underline underline-offset-4 transition-colors"
+                            className="inline-flex min-h-11 items-center text-[0.9375rem] font-medium text-[var(--text-secondary)] hover:text-[var(--color-ink-black)] hover:underline underline-offset-4 transition-colors"
                           >
                             {link.label}
                           </Link>

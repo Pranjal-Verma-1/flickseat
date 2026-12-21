@@ -1,7 +1,8 @@
-import { AlertCircle, ArrowLeft, Info, RefreshCw, Ticket } from 'lucide-react';
+import { ArrowLeft, Info, Ticket } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { AdminAccessGate } from '../components/admin/AdminAccessGate';
+import { AdminErrorAlert } from '../components/admin/AdminErrorAlert';
 import { PaperTexture } from '../components/brand/PaperTexture';
 import { Button } from '../components/ui/Button';
 import { Container } from '../components/ui/Container';
@@ -143,19 +144,11 @@ function AdminBookingDetailContent({
       ) : null}
 
       {!isLoading && errorMessage && errorStatus !== 404 ? (
-        <div
-          role="alert"
-          className="rounded-2xl border-2 border-[#202020] bg-[#FFF43B]/45 p-5 space-y-3"
-        >
-          <div className="flex items-start gap-2.5 text-sm text-[#202020]">
-            <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
-            <p>{errorMessage}</p>
-          </div>
-          <Button type="button" variant="primary" size="sm" onClick={() => void fetchDetail()}>
-            <RefreshCw className="w-4 h-4" aria-hidden="true" />
-            Retry
-          </Button>
-        </div>
+        <AdminErrorAlert
+          title="Could not load booking details"
+          message={errorMessage}
+          onRetry={() => void fetchDetail()}
+        />
       ) : null}
 
       {!isLoading && !errorMessage && visible ? (

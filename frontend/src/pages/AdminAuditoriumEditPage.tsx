@@ -1,7 +1,8 @@
-import { AlertCircle, ArrowLeft, CheckCircle2, Loader2, Lock, RefreshCw, Save } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, Loader2, Lock, Save } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { AdminAccessGate } from '../components/admin/AdminAccessGate';
+import { AdminErrorAlert } from '../components/admin/AdminErrorAlert';
 import { PaperTexture } from '../components/brand/PaperTexture';
 import { Button } from '../components/ui/Button';
 import { Container } from '../components/ui/Container';
@@ -155,22 +156,18 @@ function AdminAuditoriumEditContent({
       ) : null}
 
       {!isLoading && loadError ? (
-        <div role="alert" className="max-w-2xl rounded-2xl border-2 border-[#202020] bg-[#FFF43B]/45 p-5 space-y-3">
-          <p className="text-sm text-[#202020]">{loadError}</p>
-          <Button type="button" variant="primary" size="sm" onClick={() => void loadAudi()}>
-            <RefreshCw className="w-4 h-4" aria-hidden="true" />
-            Retry
-          </Button>
-        </div>
+        <AdminErrorAlert
+          className="max-w-2xl"
+          title="Could not load auditorium"
+          message={loadError}
+          onRetry={() => void loadAudi()}
+        />
       ) : null}
 
       {!isLoading && audi ? (
         <form onSubmit={(e) => void handleSave(e)} noValidate className="max-w-3xl space-y-6">
           {serverError ? (
-            <div role="alert" className="rounded-xl border-2 border-[#202020] bg-[#FFF43B]/45 px-4 py-3.5 flex items-start gap-2.5 text-sm text-[#202020]">
-              <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
-              <span>{serverError}</span>
-            </div>
+            <AdminErrorAlert compact title="Could not save auditorium" message={serverError} />
           ) : null}
 
           <div className="rounded-2xl border border-[#202020]/15 bg-white p-5 sm:p-6 shadow-[var(--shadow-paper-sm)] space-y-5">
@@ -215,7 +212,7 @@ function AdminAuditoriumEditContent({
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full rounded-[10px] border border-[#202020]/25 bg-white px-3.5 py-2.5 text-sm text-[#202020] focus:border-[#202020] focus:outline-none focus:ring-2 focus:ring-[#FFF43B]"
+                className="min-h-11 w-full rounded-[10px] border border-[#202020]/25 bg-white px-3.5 py-2.5 text-sm text-[#202020] focus:border-[#202020] focus:outline-none focus:ring-2 focus:ring-[#FFF43B]"
               />
             </div>
 
@@ -229,7 +226,7 @@ function AdminAuditoriumEditContent({
                   return (
                     <label
                       key={fmt}
-                      className={`inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-xs font-bold cursor-pointer ${
+                      className={`inline-flex min-h-11 items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-bold cursor-pointer ${
                         checked
                           ? 'bg-[#FFF43B] border-[#202020] text-[#202020]'
                           : 'bg-white border-[#202020]/25 text-[var(--text-secondary)]'

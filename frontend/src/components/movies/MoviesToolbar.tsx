@@ -82,7 +82,7 @@ export function MoviesToolbar({
             onClick={() => onTabChange('now-showing')}
             onKeyDown={(e) => handleTabKeyDown(e, 'now-showing')}
             className={cn(
-              'relative min-h-10 px-3.5 sm:px-4 py-2 rounded-[8px] text-sm font-bold tracking-[-0.01em] transition-colors cursor-pointer whitespace-nowrap',
+              'relative min-h-11 px-3.5 sm:px-4 py-2 rounded-[8px] text-sm font-bold tracking-[-0.01em] transition-colors cursor-pointer whitespace-nowrap',
               activeTab === 'now-showing'
                 ? 'bg-[var(--color-ink-black)] text-white after:absolute after:inset-x-3 after:bottom-1 after:border-b-2 after:border-[var(--color-cinema-yellow)]'
                 : 'text-[var(--text-secondary)] hover:text-[var(--color-ink-black)] hover:bg-white/70',
@@ -100,7 +100,7 @@ export function MoviesToolbar({
             onClick={() => onTabChange('coming-soon')}
             onKeyDown={(e) => handleTabKeyDown(e, 'coming-soon')}
             className={cn(
-              'relative min-h-10 px-3.5 sm:px-4 py-2 rounded-[8px] text-sm font-bold tracking-[-0.01em] transition-colors cursor-pointer whitespace-nowrap',
+              'relative min-h-11 px-3.5 sm:px-4 py-2 rounded-[8px] text-sm font-bold tracking-[-0.01em] transition-colors cursor-pointer whitespace-nowrap',
               activeTab === 'coming-soon'
                 ? 'bg-[var(--color-ink-black)] text-white after:absolute after:inset-x-3 after:bottom-1 after:border-b-2 after:border-[var(--color-cinema-yellow)]'
                 : 'text-[var(--text-secondary)] hover:text-[var(--color-ink-black)] hover:bg-white/70',
@@ -135,7 +135,7 @@ export function MoviesToolbar({
             <button
               type="button"
               onClick={onClearAll}
-              className="inline-flex min-h-9 items-center gap-1.5 rounded-[8px] border border-[var(--border-strong)] bg-[var(--color-warm-cream)] px-3 py-1.5 text-xs font-bold text-[var(--color-ink-black)] hover:bg-[var(--color-paper-beige)] transition-colors cursor-pointer"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-[8px] border border-[var(--border-strong)] bg-[var(--color-warm-cream)] px-3.5 py-2 text-xs font-bold text-[var(--color-ink-black)] hover:bg-[var(--color-paper-beige)] transition-colors cursor-pointer"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Clear all filters</span>
@@ -169,7 +169,7 @@ export function MoviesToolbar({
                 type="button"
                 onClick={() => onSearchChange('')}
                 aria-label="Clear search query"
-                className="absolute right-2 inline-flex h-7 w-7 items-center justify-center rounded-md text-[var(--text-muted)] hover:bg-[var(--color-paper-beige)] hover:text-[var(--color-ink-black)] cursor-pointer"
+                className="absolute right-0.5 inline-flex h-10 w-10 items-center justify-center rounded-md text-[var(--text-muted)] hover:bg-[var(--color-paper-beige)] hover:text-[var(--color-ink-black)] cursor-pointer"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>

@@ -121,7 +121,7 @@ export function ComingSoonSection({
               onRetry={onRetry}
             />
           ) : isLoading ? (
-            <MovieGridSkeleton count={4} />
+            <MovieGridSkeleton count={4} showColdStartNotice={false} />
           ) : (
             <div
               ref={trackRef}

@@ -36,7 +36,7 @@ export function RelatedMoviesSection({ currentMovie }: RelatedMoviesSectionProps
 
         <Link
           to="/movies"
-          className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--color-ink-black)] underline underline-offset-4 hover:opacity-75 transition-opacity shrink-0"
+          className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-[var(--color-ink-black)] underline underline-offset-4 hover:opacity-75 transition-opacity shrink-0"
         >
           <span>Full programme</span>
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -51,11 +51,11 @@ export function RelatedMoviesSection({ currentMovie }: RelatedMoviesSectionProps
             onRetry={retry}
           />
         ) : isLoading && !data ? (
-          <MovieGridSkeleton count={4} />
+          <MovieGridSkeleton count={4} showColdStartNotice={false} />
         ) : related.length > 0 ? (
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-6 items-stretch">
             {related.map((movie) => (
-              <MovieCatalogCard key={movie.id} movie={movie} />
+              <MovieCatalogCard key={movie.id} movie={movie} headingLevel="h3" />
             ))}
           </div>
         ) : null}

@@ -1,5 +1,4 @@
 import {
-  AlertCircle,
   ArrowLeft,
   ChevronLeft,
   ChevronRight,
@@ -7,12 +6,12 @@ import {
   Film,
   Pencil,
   Plus,
-  RefreshCw,
   Search,
 } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { AdminAccessGate } from '../components/admin/AdminAccessGate';
+import { AdminErrorAlert } from '../components/admin/AdminErrorAlert';
 import { PaperTexture } from '../components/brand/PaperTexture';
 import { MoviePoster } from '../components/movies/MoviePoster';
 import { Button } from '../components/ui/Button';
@@ -167,7 +166,7 @@ function AdminMoviesContent({ adminUserId }: AdminMoviesContentProps) {
         <div className="space-y-2">
           <Link
             to="/admin"
-            className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.1em] text-[var(--text-secondary)] hover:text-[#202020]"
+            className="inline-flex min-h-11 items-center gap-1.5 text-xs font-bold uppercase tracking-[0.1em] text-[var(--text-secondary)] hover:text-[#202020]"
           >
             <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
             Back to Admin Overview
@@ -211,7 +210,7 @@ function AdminMoviesContent({ adminUserId }: AdminMoviesContentProps) {
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
               placeholder="Search movies…"
-              className="w-full rounded-[10px] border border-[#202020]/25 bg-white pl-9 pr-3.5 py-2 text-sm text-[#202020] placeholder:text-[#202020]/40 focus:border-[#202020] focus:outline-none focus:ring-2 focus:ring-[#FFF43B]"
+              className="min-h-11 w-full rounded-[10px] border border-[#202020]/25 bg-white pl-9 pr-3.5 py-2.5 text-sm text-[#202020] placeholder:text-[#202020]/40 focus:border-[#202020] focus:outline-none focus:ring-2 focus:ring-[#FFF43B]"
             />
           </div>
         </div>
@@ -227,7 +226,7 @@ function AdminMoviesContent({ adminUserId }: AdminMoviesContentProps) {
             id="admin-movies-status"
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="w-full rounded-[10px] border border-[#202020]/25 bg-white px-3 py-2 text-sm text-[#202020] focus:border-[#202020] focus:outline-none focus:ring-2 focus:ring-[#FFF43B]"
+            className="min-h-11 w-full rounded-[10px] border border-[#202020]/25 bg-white px-3 py-2.5 text-sm text-[#202020] focus:border-[#202020] focus:outline-none focus:ring-2 focus:ring-[#FFF43B]"
           >
             <option value="">All statuses</option>
             <option value="NOW_SHOWING">Now Showing</option>
@@ -259,22 +258,11 @@ function AdminMoviesContent({ adminUserId }: AdminMoviesContentProps) {
       ) : null}
 
       {!isLoading && errorMessage ? (
-        <div
-          role="alert"
-          className="rounded-2xl border-2 border-[#202020] bg-[#FFF43B]/45 p-5 space-y-3"
-        >
-          <div className="flex items-start gap-2.5 text-sm text-[#202020]">
-            <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
-            <div>
-              <p className="font-bold">Could not load movies</p>
-              <p>{errorMessage}</p>
-            </div>
-          </div>
-          <Button type="button" variant="primary" size="sm" onClick={() => void fetchMovies()}>
-            <RefreshCw className="w-4 h-4" aria-hidden="true" />
-            Retry
-          </Button>
-        </div>
+        <AdminErrorAlert
+          title="Could not load movies"
+          message={errorMessage}
+          onRetry={() => void fetchMovies()}
+        />
       ) : null}
 
       {!isLoading && !errorMessage && visibleMovies.length === 0 ? (
@@ -291,6 +279,7 @@ function AdminMoviesContent({ adminUserId }: AdminMoviesContentProps) {
               type="button"
               variant="outline"
               size="sm"
+              className="min-h-11"
               onClick={() => {
                 setSearchInput('');
                 setSearchParams(new URLSearchParams());
@@ -361,6 +350,7 @@ function AdminMoviesContent({ adminUserId }: AdminMoviesContentProps) {
                     to={`/movies/${movie.slug}`}
                     variant="outline"
                     size="sm"
+                    className="min-h-11"
                     rightIcon={<ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />}
                   >
                     Public
@@ -369,6 +359,7 @@ function AdminMoviesContent({ adminUserId }: AdminMoviesContentProps) {
                     to={`/admin/movies/${movie.movieId}/edit`}
                     variant="primary"
                     size="sm"
+                    className="min-h-11"
                     leftIcon={<Pencil className="w-3.5 h-3.5" aria-hidden="true" />}
                   >
                     Edit
@@ -392,6 +383,7 @@ function AdminMoviesContent({ adminUserId }: AdminMoviesContentProps) {
                   type="button"
                   variant="outline"
                   size="sm"
+                  className="min-h-11"
                   disabled={!hasPrevious}
                   onClick={() => goToPage(currentPage - 1)}
                   leftIcon={<ChevronLeft className="w-4 h-4" aria-hidden="true" />}
@@ -402,6 +394,7 @@ function AdminMoviesContent({ adminUserId }: AdminMoviesContentProps) {
                   type="button"
                   variant="outline"
                   size="sm"
+                  className="min-h-11"
                   disabled={!hasNext}
                   onClick={() => goToPage(currentPage + 1)}
                   rightIcon={<ChevronRight className="w-4 h-4" aria-hidden="true" />}

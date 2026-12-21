@@ -1,7 +1,8 @@
-import { AlertCircle, ArrowLeft, CheckCircle2, ExternalLink, Loader2, RefreshCw } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, ExternalLink, Loader2 } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { AdminAccessGate } from '../components/admin/AdminAccessGate';
+import { AdminErrorAlert } from '../components/admin/AdminErrorAlert';
 import { AdminMovieForm } from '../components/admin/AdminMovieForm';
 import { PaperTexture } from '../components/brand/PaperTexture';
 import { Button } from '../components/ui/Button';
@@ -166,26 +167,15 @@ function AdminMovieEditContent({ movieId }: { movieId: string }) {
       ) : null}
 
       {!isLoading && loadError ? (
-        <div
-          role="alert"
-          className="max-w-2xl rounded-2xl border-2 border-[#202020] bg-[#FFF43B]/45 p-5 space-y-4"
-        >
-          <div className="flex items-start gap-2.5 text-sm text-[#202020]">
-            <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
-            <div>
-              <p className="font-bold">Could not load movie</p>
-              <p>{loadError}</p>
-            </div>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <Button type="button" variant="primary" size="sm" onClick={() => void loadMovie()}>
-              <RefreshCw className="w-4 h-4" aria-hidden="true" />
-              Retry
-            </Button>
-            <Button to="/admin/movies" variant="outline" size="sm">
-              Return to list
-            </Button>
-          </div>
+        <div className="max-w-2xl space-y-3">
+          <AdminErrorAlert
+            title="Could not load movie"
+            message={loadError}
+            onRetry={() => void loadMovie()}
+          />
+          <Button to="/admin/movies" variant="outline" size="sm" className="min-h-11">
+            Return to list
+          </Button>
         </div>
       ) : null}
 

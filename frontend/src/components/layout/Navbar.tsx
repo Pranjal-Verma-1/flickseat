@@ -32,7 +32,7 @@ export function Navbar() {
             <Link
               to="/"
               aria-label="FlickSeat home"
-              className="shrink-0 rounded-md py-0.5"
+              className="shrink-0 rounded-md py-0.5 inline-flex min-h-11 items-center"
             >
               <BrandLogo size="md" theme="dark" />
             </Link>
@@ -45,7 +45,7 @@ export function Navbar() {
                       to={item.to}
                       className={({ isActive }) =>
                         cn(
-                          'relative inline-flex items-center px-3 py-2 rounded-[8px] text-[0.9375rem] font-semibold tracking-[-0.01em] transition-colors whitespace-nowrap',
+                          'relative inline-flex min-h-11 items-center px-3 py-2 rounded-[8px] text-[0.9375rem] font-semibold tracking-[-0.01em] transition-colors whitespace-nowrap',
                           isActive
                             ? 'bg-[var(--color-warm-cream)] text-[var(--color-ink-black)] underline decoration-2 decoration-[var(--color-ink-black)] underline-offset-4'
                             : 'text-[var(--text-secondary)] hover:text-[var(--color-ink-black)] hover:bg-[var(--color-warm-cream)]/65',
@@ -62,7 +62,7 @@ export function Navbar() {
                       to="/admin"
                       className={({ isActive }) =>
                         cn(
-                          'relative inline-flex items-center px-3 py-2 rounded-[8px] text-[0.9375rem] font-semibold tracking-[-0.01em] transition-colors whitespace-nowrap',
+                          'relative inline-flex min-h-11 items-center px-3 py-2 rounded-[8px] text-[0.9375rem] font-semibold tracking-[-0.01em] transition-colors whitespace-nowrap',
                           isActive
                             ? 'bg-[#202020] text-[#FFF43B]'
                             : 'text-[var(--color-ink-black)] hover:bg-[var(--color-warm-cream)]',
@@ -103,24 +103,24 @@ export function Navbar() {
                     onClick={() => void logout()}
                     disabled={isLoggingOut}
                     leftIcon={<LogOut className="h-3.5 w-3.5" aria-hidden="true" />}
-                    className="px-3.5 whitespace-nowrap"
+                    className="min-h-11 px-3.5 whitespace-nowrap"
                   >
                     {isLoggingOut ? 'Signing out…' : 'Sign out'}
                   </Button>
                 </>
               ) : (
-                <Button to="/login" variant="outline" size="sm" className="px-4">
+                <Button to="/login" variant="outline" size="sm" className="min-h-11 px-4">
                   Login
                 </Button>
               )}
-              <Button to="/movies" variant="yellow" size="sm" className="px-4 font-bold">
+              <Button to="/movies" variant="yellow" size="sm" className="min-h-11 px-4 font-bold">
                 Book now
               </Button>
             </div>
 
             {/* Compact CTA + Menu Trigger for mobile & tablet */}
             <div className="flex lg:hidden items-center gap-2">
-              <Button to="/movies" variant="yellow" size="sm" className="px-3.5 font-bold">
+              <Button to="/movies" variant="yellow" size="sm" className="min-h-11 px-3.5 font-bold">
                 Book now
               </Button>
               <button
@@ -129,7 +129,7 @@ export function Navbar() {
                 aria-expanded={mobileOpen}
                 aria-controls="mobile-nav-drawer"
                 aria-label="Open navigation menu"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-[8px] border border-[var(--border-subtle)] bg-white text-[var(--color-ink-black)] hover:bg-[var(--color-warm-cream)] transition-colors cursor-pointer"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-[8px] border border-[var(--border-subtle)] bg-white text-[var(--color-ink-black)] hover:bg-[var(--color-warm-cream)] transition-colors cursor-pointer"
               >
                 <Menu className="h-5 w-5" aria-hidden="true" />
               </button>
