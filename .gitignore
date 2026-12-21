@@ -1,0 +1,50 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build outputs
+dist/
+**/dist/
+target/
+**/target/
+*.jar
+*.war
+*.class
+
+# Environment & secrets
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+
+# Logs & caches
+*.log
+npm-debug.log*
+.cache/
+.vite/
+.eslintcache
+tmp/
+
+# OS & IDE files
+.DS_Store
+**/.DS_Store
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+Thumbs.db
+
+# Local databases & backups
+*.sql.gz
+*.dump
+*.bak
+pgdata/
+**/pgdata/

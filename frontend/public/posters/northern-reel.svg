@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 840" fill="none">
+  <rect width="600" height="840" fill="#F5F1E9"/>
+  <rect x="44" y="44" width="512" height="490" fill="#B6A2F5"/>
+  <rect x="110" y="110" width="380" height="360" fill="#202020"/>
+  <path d="M160 400L300 170L440 400H160Z" fill="#FFF43B"/>
+  <circle cx="300" cy="316" r="36" fill="#202020"/>
+  <text x="300" y="618" text-anchor="middle" fill="#202020" font-family="system-ui, sans-serif" font-size="44" font-weight="800" letter-spacing="-1.2">NORTHERN REEL</text>
+  <text x="300" y="662" text-anchor="middle" fill="#3D3B37" font-family="Georgia, serif" font-style="italic" font-size="22">A winter road trip in 35mm</text>
+  <text x="300" y="760" text-anchor="middle" fill="#202020" font-family="system-ui, sans-serif" font-size="14" font-weight="800" letter-spacing="4">COMING SOON · DEMO</text>
+</svg>

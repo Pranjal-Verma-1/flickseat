@@ -1,0 +1,335 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+
+@theme {
+  --color-cinema-yellow: #FFF43B;
+  --color-ink-black: #202020;
+  --color-warm-cream: #F5F1E9;
+  --color-paper-beige: #E5DDCF;
+  --color-lavender: #B6A2F5;
+  --color-lime-green: #C5F34B;
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
+}
+
+@layer base {
+  html {
+    background-color: var(--surface-page);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--surface-page);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    line-height: 1.55;
+    letter-spacing: var(--tracking-body);
+    overflow-x: clip;
+  }
+
+  /* Editorial browser surface styling */
+  ::selection {
+    background-color: var(--color-cinema-yellow);
+    color: var(--color-ink-black);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-sans);
+    letter-spacing: var(--tracking-heading);
+    color: var(--text-primary);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* High-contrast accessible focus ring */
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2.5px solid var(--focus-ring-color);
+    outline-offset: var(--focus-ring-offset);
+    border-radius: 4px;
+  }
+}
+
+/* ==========================================================================
+   Skip Link Utility
+   ========================================================================== */
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 1rem;
+  z-index: 100;
+  background-color: var(--color-cinema-yellow);
+  color: var(--color-ink-black);
+  font-weight: 700;
+  font-size: var(--text-sm);
+  padding: 0.625rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--color-ink-black);
+  text-decoration: none;
+  transition: top var(--duration-fast) var(--ease-editorial);
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+/* ==========================================================================
+   Ticket & Perforated Surface Masks (Authentic Concave Cutouts)
+   ========================================================================== */
+.ticket-shadow-wrap {
+  filter: drop-shadow(0 12px 28px rgba(32, 32, 32, 0.08));
+}
+
+.ticket-shadow-wrap--elevated {
+  filter: drop-shadow(0 18px 42px rgba(32, 32, 32, 0.11));
+}
+
+/* Four concave quarter-circle corner bites */
+.ticket-mask-corners {
+  --notch: var(--ticket-notch-md);
+  -webkit-mask-image:
+    radial-gradient(circle at 0 0, transparent var(--notch), #000 calc(var(--notch) + 0.75px)),
+    radial-gradient(circle at 100% 0, transparent var(--notch), #000 calc(var(--notch) + 0.75px)),
+    radial-gradient(circle at 0 100%, transparent var(--notch), #000 calc(var(--notch) + 0.75px)),
+    radial-gradient(circle at 100% 100%, transparent var(--notch), #000 calc(var(--notch) + 0.75px));
+  mask-image:
+    radial-gradient(circle at 0 0, transparent var(--notch), #000 calc(var(--notch) + 0.75px)),
+    radial-gradient(circle at 100% 0, transparent var(--notch), #000 calc(var(--notch) + 0.75px)),
+    radial-gradient(circle at 0 100%, transparent var(--notch), #000 calc(var(--notch) + 0.75px)),
+    radial-gradient(circle at 100% 100%, transparent var(--notch), #000 calc(var(--notch) + 0.75px));
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+.ticket-mask-corners-sm {
+  --notch: var(--ticket-notch-sm);
+}
+
+.ticket-mask-corners-lg {
+  --notch: var(--ticket-notch-lg);
+}
+
+/* Side-notch cinema ticket stub mask (concaves at mid-height left & right) */
+.ticket-mask-sides {
+  --notch: 16px;
+  --cut-y: 66%;
+  -webkit-mask-image:
+    radial-gradient(circle at 0 var(--cut-y), transparent var(--notch), #000 calc(var(--notch) + 0.75px)),
+    radial-gradient(circle at 100% var(--cut-y), transparent var(--notch), #000 calc(var(--notch) + 0.75px));
+  mask-image:
+    radial-gradient(circle at 0 var(--cut-y), transparent var(--notch), #000 calc(var(--notch) + 0.75px)),
+    radial-gradient(circle at 100% var(--cut-y), transparent var(--notch), #000 calc(var(--notch) + 0.75px));
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+/* Arch-top ticket mask (concave top corners + crisp base) */
+.ticket-mask-arch-top {
+  --notch: 22px;
+  -webkit-mask-image:
+    radial-gradient(circle at 0 0, transparent var(--notch), #000 calc(var(--notch) + 0.75px)),
+    radial-gradient(circle at 100% 0, transparent var(--notch), #000 calc(var(--notch) + 0.75px));
+  mask-image:
+    radial-gradient(circle at 0 0, transparent var(--notch), #000 calc(var(--notch) + 0.75px)),
+    radial-gradient(circle at 100% 0, transparent var(--notch), #000 calc(var(--notch) + 0.75px));
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+/* Postage-stamp / serrated perforated top & bottom edge */
+.perforated-mask-vertical {
+  --tooth: 6px;
+  -webkit-mask-image:
+    radial-gradient(circle at 50% 0, transparent var(--tooth), #000 calc(var(--tooth) + 0.75px)),
+    radial-gradient(circle at 50% 100%, transparent var(--tooth), #000 calc(var(--tooth) + 0.75px));
+  mask-image:
+    radial-gradient(circle at 50% 0, transparent var(--tooth), #000 calc(var(--tooth) + 0.75px)),
+    radial-gradient(circle at 50% 100%, transparent var(--tooth), #000 calc(var(--tooth) + 0.75px));
+  -webkit-mask-size: 18px 51%;
+  mask-size: 18px 51%;
+  -webkit-mask-position: top left, bottom left;
+  mask-position: top left, bottom left;
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
+}
+
+/* Scalloped edge on left & right (for vertical ticket strips & split layouts) */
+.perforated-mask-horizontal {
+  --tooth: 6px;
+  -webkit-mask-image:
+    radial-gradient(circle at 0 50%, transparent var(--tooth), #000 calc(var(--tooth) + 0.75px)),
+    radial-gradient(circle at 100% 50%, transparent var(--tooth), #000 calc(var(--tooth) + 0.75px));
+  mask-image:
+    radial-gradient(circle at 0 50%, transparent var(--tooth), #000 calc(var(--tooth) + 0.75px)),
+    radial-gradient(circle at 100% 50%, transparent var(--tooth), #000 calc(var(--tooth) + 0.75px));
+  -webkit-mask-size: 51% 18px;
+  mask-size: 51% 18px;
+  -webkit-mask-position: top left, top right;
+  mask-position: top left, top right;
+  -webkit-mask-repeat: repeat-y;
+  mask-repeat: repeat-y;
+}
+
+/* Lightweight tactile paper surface subtle dot-grain */
+.paper-surface-texture {
+  background-image:
+    radial-gradient(rgba(32, 32, 32, 0.035) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+/* ==========================================================================
+   Native Modal (<dialog>) Styling & Scroll Containment
+   ========================================================================== */
+dialog.flickseat-dialog {
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-width: min(34rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow: visible;
+  color: var(--text-primary);
+}
+
+dialog.flickseat-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.flickseat-dialog::backdrop {
+  background-color: rgba(32, 32, 32, 0.48);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.flickseat-dialog[open] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    transition:
+      opacity 0.22s var(--ease-editorial),
+      transform 0.22s var(--ease-editorial),
+      display 0.22s,
+      overlay 0.22s;
+    transition-behavior: allow-discrete;
+  }
+
+  @starting-style {
+    dialog.flickseat-dialog[open] {
+      opacity: 0;
+      transform: translateY(10px) scale(0.98);
+    }
+  }
+
+  dialog.flickseat-dialog::backdrop {
+    transition:
+      background-color 0.22s var(--ease-editorial),
+      display 0.22s,
+      overlay 0.22s;
+    transition-behavior: allow-discrete;
+  }
+
+  @starting-style {
+    dialog.flickseat-dialog[open]::backdrop {
+      background-color: rgba(32, 32, 32, 0);
+    }
+  }
+}
+
+/* ==========================================================================
+   Accessible Native <details> Accordion & Carousel Helpers
+   ========================================================================== */
+.faq-details summary {
+  list-style: none;
+}
+
+.faq-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.faq-details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .faq-details::details-content {
+    transition: block-size 0.28s var(--ease-editorial), content-visibility 0.28s, display 0.28s;
+    transition-behavior: allow-discrete;
+  }
+
+  .carousel-smooth {
+    scroll-behavior: smooth;
+  }
+}
+
+/* ==========================================================================
+   Accessible Breadcrumb Separator (hidden from screen readers)
+   ========================================================================== */
+.breadcrumb-list > li + li::before {
+  content: "/" / "";
+  margin-inline-end: 0.5rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   Reduced Motion Safeguards
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  dialog.flickseat-dialog[open],
+  dialog.flickseat-dialog::backdrop {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Print Ticket Layout
+   ========================================================================== */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #202020 !important;
+  }
+
+  .skip-link,
+  header,
+  footer,
+  .print-hidden {
+    display: none !important;
+  }
+
+  .paper-surface-texture {
+    background: #ffffff !important;
+    background-image: none !important;
+  }
+
+  .printable-demo-ticket {
+    max-width: 100% !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

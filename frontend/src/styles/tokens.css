@@ -1,0 +1,85 @@
+/* ==========================================================================
+   FlickSeat Centralized Design Tokens
+   Brand: "FlickSeat" — "Your seat. Your story."
+   ========================================================================== */
+
+:root {
+  /* Core Brand Palette */
+  --color-cinema-yellow: #FFF43B;
+  --color-cinema-yellow-hover: #F5E81D;
+  --color-ink-black: #202020;
+  --color-ink-soft: #3D3B37;
+  --color-ink-muted: #5C5852;
+  --color-warm-cream: #F5F1E9;
+  --color-paper-beige: #E5DDCF;
+  --color-paper-beige-deep: #D8CEBC;
+  --color-lavender: #B6A2F5;
+  --color-lime-green: #C5F34B;
+  --color-white: #FFFFFF;
+
+  /* Semantic Surface & Text Tokens */
+  --surface-page: var(--color-warm-cream);
+  --surface-elevated: var(--color-white);
+  --surface-secondary: var(--color-paper-beige);
+  --surface-inverse: var(--color-ink-black);
+  --surface-accent: var(--color-cinema-yellow);
+
+  --text-primary: var(--color-ink-black);
+  --text-secondary: var(--color-ink-soft);
+  --text-muted: var(--color-ink-muted);
+  --text-inverse: var(--color-white);
+
+  --border-subtle: rgba(32, 32, 32, 0.12);
+  --border-strong: rgba(32, 32, 32, 0.24);
+  --border-ink: var(--color-ink-black);
+
+  /* Typography */
+  --font-sans: 'Manrope', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+
+  /* Fluid Type Scale */
+  --text-display: clamp(2.5rem, 5.2vw, 4.75rem);
+  --text-h1: clamp(2.125rem, 4.2vw, 3.75rem);
+  --text-h2: clamp(1.75rem, 3vw, 2.75rem);
+  --text-h3: clamp(1.375rem, 2vw, 1.875rem);
+  --text-h4: clamp(1.125rem, 1.4vw, 1.375rem);
+  --text-lead: clamp(1.0625rem, 1.35vw, 1.25rem);
+  --text-body: 1rem;
+  --text-sm: 0.875rem;
+  --text-xs: 0.75rem;
+
+  /* Tracking */
+  --tracking-display: -0.03em;
+  --tracking-heading: -0.025em;
+  --tracking-body: -0.005em;
+
+  /* Spacing & Layout */
+  --container-max: 1280px;
+  --section-space-sm: clamp(2.5rem, 5vw, 4rem);
+  --section-space-md: clamp(3.5rem, 7vw, 6rem);
+  --section-space-lg: clamp(4.5rem, 9vw, 8rem);
+
+  /* Radii & Cutouts */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+  --ticket-notch-sm: 14px;
+  --ticket-notch-md: 20px;
+  --ticket-notch-lg: 26px;
+
+  /* Restrained Paper Shadows */
+  --shadow-paper-sm: 0 4px 14px rgba(32, 32, 32, 0.05);
+  --shadow-paper-md: 0 12px 32px rgba(32, 32, 32, 0.08);
+  --shadow-paper-lg: 0 20px 48px rgba(32, 32, 32, 0.11);
+
+  /* Focus Ring */
+  --focus-ring-color: var(--color-ink-black);
+  --focus-ring-offset: 3px;
+
+  /* Motion Curves */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-normal: 260ms;
+  --duration-slow: 420ms;
+}

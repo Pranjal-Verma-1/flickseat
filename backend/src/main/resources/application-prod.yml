@@ -1,0 +1,37 @@
+# Production HTTPS profile for FlickSeat Backend.
+# All secrets and origins must be supplied via external environment variables.
+spring:
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+  web:
+    resources:
+      add-mappings: true
+
+server:
+  port: ${PORT:${SERVER_PORT:8080}}
+  shutdown: graceful
+  # Trust forwarded proto/host headers ONLY from a configured reverse proxy in front of the JVM.
+  forward-headers-strategy: native
+  servlet:
+    session:
+      cookie:
+        http-only: true
+        secure: true
+        same-site: ${SESSION_COOKIE_SAME_SITE:lax}
+        path: /
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: never
+      show-components: never
+
+flickseat:
+  cors:
+    allowed-origins: ${FLICKSEAT_CORS_ALLOWED_ORIGINS}

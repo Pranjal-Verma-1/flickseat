@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 840" fill="none">
+  <rect width="600" height="840" fill="#F5F1E9"/>
+  <rect x="36" y="36" width="528" height="768" fill="#E5DDCF"/>
+  <!-- Architectural spiral / night train motif -->
+  <circle cx="300" cy="330" r="200" fill="#202020"/>
+  <circle cx="300" cy="330" r="142" fill="#B6A2F5"/>
+  <circle cx="300" cy="330" r="88" fill="#FFF43B"/>
+  <rect x="36" y="324" width="528" height="12" fill="#202020"/>
+  <rect x="294" y="100" width="12" height="460" fill="#202020"/>
+  <circle cx="300" cy="330" r="24" fill="#202020"/>
+  <text x="300" y="88" text-anchor="middle" fill="#202020" font-family="system-ui, sans-serif" font-size="16" font-weight="800" letter-spacing="5">SCREENING IN PARIS &amp; TOKYO</text>
+  <text x="300" y="646" text-anchor="middle" fill="#202020" font-family="system-ui, sans-serif" font-size="46" font-weight="800" letter-spacing="-1.5">NIGHT TRAIN 09</text>
+  <text x="300" y="688" text-anchor="middle" fill="#3D3B37" font-family="Georgia, serif" font-style="italic" font-size="22">Two strangers, four stations before dawn</text>
+  <rect x="190" y="728" width="220" height="34" rx="17" fill="#202020"/>
+  <text x="300" y="750" text-anchor="middle" fill="#FFF43B" font-family="system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="3">DEMO LISTING</text>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 840" fill="none">
+  <rect width="600" height="840" fill="#E5DDCF"/>
+  <rect x="44" y="44" width="512" height="500" fill="#FFF43B"/>
+  <circle cx="215" cy="240" r="105" fill="#202020"/>
+  <circle cx="385" cy="340" r="105" fill="#C5F34B"/>
+  <circle cx="300" cy="290" r="46" fill="#FFFFFF"/>
+  <text x="300" y="622" text-anchor="middle" fill="#202020" font-family="system-ui, sans-serif" font-size="40" font-weight="800" letter-spacing="-1">CITRUS BOULEVARD</text>
+  <text x="300" y="666" text-anchor="middle" fill="#3D3B37" font-family="Georgia, serif" font-style="italic" font-size="22">Summer letters from Lisbon</text>
+  <text x="300" y="762" text-anchor="middle" fill="#202020" font-family="system-ui, sans-serif" font-size="14" font-weight="800" letter-spacing="4">UPCOMING SLATE · DEMO</text>
+</svg>

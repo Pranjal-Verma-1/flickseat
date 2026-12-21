@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 840" fill="none">
+  <rect width="600" height="840" fill="#B6A2F5"/>
+  <!-- Mid-century wave & horizon geometry -->
+  <rect x="44" y="44" width="512" height="530" fill="#202020"/>
+  <path d="M44 430C140 350 220 480 320 390C420 300 490 380 556 320V574H44V430Z" fill="#C5F34B"/>
+  <path d="M44 490C160 430 250 540 360 470C450 412 510 470 556 440V574H44V490Z" fill="#FFF43B"/>
+  <circle cx="430" cy="180" r="64" fill="#F5F1E9"/>
+  <circle cx="452" cy="180" r="54" fill="#202020"/>
+  <text x="300" y="656" text-anchor="middle" fill="#202020" font-family="system-ui, sans-serif" font-size="44" font-weight="800" letter-spacing="-1.5">PAPER HARBOR</text>
+  <text x="300" y="698" text-anchor="middle" fill="#202020" font-family="Georgia, serif" font-style="italic" font-size="22">Animation for grown-up dreamers</text>
+  <line x1="80" y1="736" x2="520" y2="736" stroke="#202020" stroke-width="2" stroke-dasharray="8 8"/>
+  <text x="300" y="776" text-anchor="middle" fill="#202020" font-family="system-ui, sans-serif" font-size="14" font-weight="800" letter-spacing="4">FESTIVAL SELECTION · DEMO</text>
+</svg>

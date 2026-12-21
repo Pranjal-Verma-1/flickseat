@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 840" fill="none">
+  <rect width="600" height="840" fill="#FFF43B"/>
+  <!-- Bold stage curtain & spotlight silhouette -->
+  <rect x="40" y="40" width="520" height="760" stroke="#202020" stroke-width="4"/>
+  <path d="M120 140H480V520C480 520 390 460 300 460C210 460 120 520 120 520V140Z" fill="#202020"/>
+  <circle cx="300" cy="310" r="84" fill="#F5F1E9"/>
+  <rect x="268" y="278" width="64" height="64" rx="8" fill="#C5F34B"/>
+  <circle cx="300" cy="310" r="14" fill="#202020"/>
+  <text x="300" y="102" text-anchor="middle" fill="#202020" font-family="system-ui, sans-serif" font-size="18" font-weight="800" letter-spacing="5">COMEDY · 104 MIN</text>
+  <text x="300" y="618" text-anchor="middle" fill="#202020" font-family="system-ui, sans-serif" font-size="44" font-weight="800" letter-spacing="-1.5">SUNDAY ENCORE</text>
+  <text x="300" y="662" text-anchor="middle" fill="#202020" font-family="Georgia, serif" font-style="italic" font-size="22">One small theater. One impossible opening night.</text>
+  <text x="300" y="758" text-anchor="middle" fill="#202020" font-family="system-ui, sans-serif" font-size="14" font-weight="800" letter-spacing="4">FLICKSEAT DEMO FEATURE</text>
+</svg>

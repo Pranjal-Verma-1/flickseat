@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 840" fill="none">
+  <rect width="600" height="840" fill="#C5F34B"/>
+  <rect x="44" y="44" width="512" height="480" fill="#202020"/>
+  <!-- Architectural grid & prism -->
+  <polygon points="300,110 470,450 130,450" fill="#F5F1E9"/>
+  <polygon points="300,190 390,450 210,450" fill="#B6A2F5"/>
+  <circle cx="300" cy="350" r="46" fill="#FFF43B"/>
+  <text x="300" y="610" text-anchor="middle" fill="#202020" font-family="system-ui, sans-serif" font-size="44" font-weight="800" letter-spacing="-1.5">GLASS ECHOES</text>
+  <text x="300" y="654" text-anchor="middle" fill="#202020" font-family="Georgia, serif" font-style="italic" font-size="22">A mystery told across three rehearsals</text>
+  <rect x="160" y="710" width="280" height="44" rx="22" fill="#202020"/>
+  <text x="300" y="738" text-anchor="middle" fill="#C5F34B" font-family="system-ui, sans-serif" font-size="15" font-weight="800" letter-spacing="3">COMING SOON · DEMO</text>
+</svg>

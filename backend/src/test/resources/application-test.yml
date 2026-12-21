@@ -1,0 +1,11 @@
+# Test profile (HTTP MockMvc / Testcontainers). Production uses Secure cookies & explicit origins.
+server:
+  servlet:
+    session:
+      cookie:
+        secure: false
+        same-site: lax
+
+flickseat:
+  cors:
+    allowed-origins: ${FLICKSEAT_CORS_ALLOWED_ORIGINS:http://localhost:5173}

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#F5F1E9"/>
+  <!-- Warm cream & beige architectural backdrop -->
+  <rect x="40" y="36" width="720" height="428" rx="16" fill="#E5DDCF"/>
+  <!-- Art deco stepped facade -->
+  <path d="M160 464V150L260 95H540L640 150V464H160Z" fill="#202020"/>
+  <path d="M210 464V175L290 130H510L590 175V464H210Z" fill="#FFF43B"/>
+  <!-- Triple Art Deco arches -->
+  <path d="M248 464V265C248 231.863 274.863 205 308 205C341.137 205 368 231.863 368 265V464H248Z" fill="#202020"/>
+  <path d="M432 464V265C432 231.863 458.863 205 492 205C525.137 205 552 231.863 552 265V464H432Z" fill="#202020"/>
+  <!-- Center grand doorway arch -->
+  <path d="M342 464V242C342 209.967 367.967 184 400 184C432.033 184 458 209.967 458 242V464H342Z" fill="#F5F1E9" stroke="#202020" stroke-width="6"/>
+  <!-- Marquee sign & sunbeams -->
+  <rect x="275" y="145" width="250" height="30" rx="6" fill="#202020"/>
+  <text x="400" y="165" text-anchor="middle" fill="#FFF43B" font-family="system-ui, sans-serif" font-size="14" font-weight="800" letter-spacing="4">GRAND LUMIERE</text>
+  <!-- Ticket booth window -->
+  <circle cx="400" cy="272" r="24" fill="#FFF43B" stroke="#202020" stroke-width="4"/>
+  <path d="M393 261L413 272L393 283V261Z" fill="#202020"/>
+  <!-- Art deco vertical fins -->
+  <line x1="205" y1="190" x2="205" y2="440" stroke="#F5F1E9" stroke-width="4" stroke-opacity="0.35"/>
+  <line x1="595" y1="190" x2="595" y2="440" stroke="#F5F1E9" stroke-width="4" stroke-opacity="0.35"/>
+</svg>

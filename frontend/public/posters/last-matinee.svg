@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 840" fill="none">
+  <rect width="600" height="840" fill="#202020"/>
+  <rect x="28" y="28" width="544" height="784" stroke="#F5F1E9" stroke-opacity="0.22" stroke-width="2"/>
+  <!-- Sunburst / projector beam -->
+  <path d="M300 130L520 560H80L300 130Z" fill="#FFF43B"/>
+  <circle cx="300" cy="390" r="118" fill="#202020"/>
+  <circle cx="300" cy="390" r="76" fill="#B6A2F5"/>
+  <path d="M276 352L344 390L276 428V352Z" fill="#202020"/>
+  <!-- Perforated reel strip -->
+  <rect x="64" y="620" width="472" height="4" fill="#F5F1E9" fill-opacity="0.35"/>
+  <text x="300" y="96" text-anchor="middle" fill="#F5F1E9" font-family="system-ui, sans-serif" font-size="18" font-weight="700" letter-spacing="6">70MM ARCHIVE EDITION</text>
+  <text x="300" y="692" text-anchor="middle" fill="#FFF43B" font-family="system-ui, sans-serif" font-size="48" font-weight="800" letter-spacing="-1.5">LAST MATINEE</text>
+  <text x="300" y="732" text-anchor="middle" fill="#F5F1E9" font-family="Georgia, serif" font-style="italic" font-size="22">A film by Nadia Vance</text>
+  <text x="300" y="782" text-anchor="middle" fill="#E5DDCF" font-family="system-ui, sans-serif" font-size="14" font-weight="600" letter-spacing="4">FLICKSEAT DEMO REEL</text>
+</svg>

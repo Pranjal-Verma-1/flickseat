@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#E5DDCF"/>
+  <rect x="44" y="40" width="712" height="420" rx="16" fill="#C5F34B"/>
+  <!-- Intimate independent cinema storefront -->
+  <rect x="140" y="106" width="520" height="354" fill="#202020"/>
+  <!-- Hanging lime marquee -->
+  <rect x="210" y="76" width="380" height="56" rx="10" fill="#F5F1E9" stroke="#202020" stroke-width="5"/>
+  <text x="400" y="110" text-anchor="middle" fill="#202020" font-family="system-ui, sans-serif" font-size="15" font-weight="800" letter-spacing="4">ARCADE SCREENING ROOM</text>
+  <!-- Left & right indie poster display cases -->
+  <rect x="184" y="176" width="112" height="164" rx="8" fill="#C5F34B"/>
+  <circle cx="240" cy="240" r="30" fill="#202020"/>
+  <rect x="504" y="176" width="112" height="164" rx="8" fill="#FFF43B"/>
+  <polygon points="560,206 594,274 526,274" fill="#202020"/>
+  <!-- Center glass & timber entry doors -->
+  <rect x="332" y="176" width="136" height="284" fill="#F5F1E9"/>
+  <line x1="400" y1="176" x2="400" y2="460" stroke="#202020" stroke-width="5"/>
+  <rect x="352" y="210" width="28" height="90" rx="4" fill="#C5F34B" stroke="#202020" stroke-width="3"/>
+  <rect x="420" y="210" width="28" height="90" rx="4" fill="#C5F34B" stroke="#202020" stroke-width="3"/>
+  <!-- Steps -->
+  <rect x="296" y="434" width="208" height="26" fill="#202020"/>
+</svg>

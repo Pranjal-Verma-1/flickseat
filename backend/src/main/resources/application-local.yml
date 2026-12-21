@@ -1,0 +1,22 @@
+# Development-only profile. Never reuse these local credentials outside local Docker development.
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/flickseat}
+    username: ${SPRING_DATASOURCE_USERNAME:flickseat_dev}
+    password: ${SPRING_DATASOURCE_PASSWORD:flickseat_dev_local}
+  flyway:
+    # Optional development demo catalog seed stays separate from production migrations
+    locations:
+      - classpath:db/migration
+      - classpath:db/devdata
+
+server:
+  servlet:
+    session:
+      cookie:
+        secure: ${SESSION_COOKIE_SECURE:false}
+        same-site: ${SESSION_COOKIE_SAME_SITE:lax}
+
+flickseat:
+  cors:
+    allowed-origins: ${FLICKSEAT_CORS_ALLOWED_ORIGINS:http://localhost:5173}

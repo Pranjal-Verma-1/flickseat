@@ -1,0 +1,18 @@
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    locations:
+      - classpath:db/migration
+
+flickseat:
+  holds:
+    duration: PT5M
+    cleanup-interval-ms: 30000
+    cleanup-batch-size: 50
+    lock-timeout-ms: 3000
+    cleanup-enabled: false
+  cors:
+    allowed-origins:
+      - http://localhost:5173

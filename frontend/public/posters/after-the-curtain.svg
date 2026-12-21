@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 840" fill="none">
+  <rect width="600" height="840" fill="#202020"/>
+  <rect x="48" y="48" width="504" height="490" fill="#E5DDCF"/>
+  <rect x="96" y="96" width="180" height="394" fill="#202020"/>
+  <rect x="324" y="96" width="180" height="394" fill="#B6A2F5"/>
+  <circle cx="300" cy="293" r="64" fill="#FFF43B"/>
+  <text x="300" y="624" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="38" font-weight="800" letter-spacing="-1">AFTER THE CURTAIN</text>
+  <text x="300" y="668" text-anchor="middle" fill="#E5DDCF" font-family="Georgia, serif" font-style="italic" font-size="22">Backstage stories from an old repertory house</text>
+  <text x="300" y="762" text-anchor="middle" fill="#C5F34B" font-family="system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="4">FESTIVAL PREVIEW · DEMO</text>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 840" fill="none">
+  <rect width="600" height="840" fill="#202020"/>
+  <circle cx="300" cy="300" r="190" fill="#F5F1E9"/>
+  <circle cx="300" cy="300" r="126" fill="#202020"/>
+  <circle cx="300" cy="300" r="56" fill="#FFF43B"/>
+  <rect x="110" y="510" width="380" height="8" fill="#B6A2F5"/>
+  <text x="300" y="600" text-anchor="middle" fill="#F5F1E9" font-family="system-ui, sans-serif" font-size="40" font-weight="800" letter-spacing="-1">VELVET PROJECTION</text>
+  <text x="300" y="644" text-anchor="middle" fill="#E5DDCF" font-family="Georgia, serif" font-style="italic" font-size="22">Documentary on cinema projectionists</text>
+  <text x="300" y="756" text-anchor="middle" fill="#FFF43B" font-family="system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="4">COMING SOON · DEMO</text>
+</svg>

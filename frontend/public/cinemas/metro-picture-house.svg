@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#B6A2F5"/>
+  <!-- Screening room frame -->
+  <rect x="44" y="40" width="712" height="420" rx="16" fill="#202020"/>
+  <!-- Curved IMAX screen & projection cone -->
+  <path d="M160 118C280 76 520 76 640 118V250C520 218 280 218 160 250V118Z" fill="#F5F1E9"/>
+  <path d="M220 142C310 118 490 118 580 142L515 215C445 202 355 202 285 215L220 142Z" fill="#FFF43B"/>
+  <!-- Projection beam triangle -->
+  <polygon points="400,420 275,212 525,212" fill="#B6A2F5" fill-opacity="0.22"/>
+  <!-- Stepped auditorium seating rows -->
+  <rect x="190" y="286" width="420" height="16" rx="8" fill="#E5DDCF"/>
+  <rect x="155" y="324" width="490" height="18" rx="9" fill="#B6A2F5"/>
+  <rect x="120" y="364" width="560" height="20" rx="10" fill="#F5F1E9"/>
+  <!-- Balcony projector booth aperture -->
+  <rect x="352" y="404" width="96" height="32" rx="6" fill="#B6A2F5"/>
+  <circle cx="400" cy="420" r="9" fill="#202020"/>
+  <text x="400" y="180" text-anchor="middle" fill="#202020" font-family="system-ui, sans-serif" font-size="14" font-weight="800" letter-spacing="4">METRO PICTURE HOUSE</text>
+</svg>
