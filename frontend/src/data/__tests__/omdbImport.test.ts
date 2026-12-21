@@ -6,7 +6,9 @@ import {
   assertSafeApplyTarget,
   capCastMembers,
   mapOmdbToMoviePayload,
+  normalizeSessionCookie,
   parseRuntimeMinutes,
+  runAdminPreflight,
   selectNewMovies,
   validateOmdbPayload,
 } from '../../../../backend/scripts/import_omdb_movies.mjs';
@@ -87,4 +89,52 @@ test('preserves Laapataa Ladies display title, allows null poster, rejects inval
   assert.doesNotThrow(() => assertSafeApplyTarget('http://localhost:8080', []));
   assert.throws(() => assertSafeApplyTarget('https://flickseat.onrender.com', []), /--allow-remote/);
   assert.doesNotThrow(() => assertSafeApplyTarget('https://flickseat.onrender.com', ['--allow-remote']));
+});
+
+test('runAdminPreflight catches 401, CUSTOMER role, session mismatch, and accepts bound ADMIN session', async () => {
+  assert.equal(normalizeSessionCookie('abc123'), 'FLICKSEAT_SESSION=abc123');
+  assert.equal(normalizeSessionCookie('"FLICKSEAT_SESSION=abc123"'), 'FLICKSEAT_SESSION=abc123');
+
+  // 401 expired/invalid cookie
+  await assert.rejects(
+    () =>
+      runAdminPreflight('https://flickseat.onrender.com', 'FLICKSEAT_SESSION=expired', async () =>
+        new Response(JSON.stringify({ errorCode: 'AUTHENTICATION_REQUIRED' }), { status: 401 }),
+      ),
+    /HTTP 401/,
+  );
+
+  // 200 CUSTOMER role denied
+  await assert.rejects(
+    () =>
+      runAdminPreflight('https://flickseat.onrender.com', 'FLICKSEAT_SESSION=cust1', async () =>
+        new Response(JSON.stringify({ role: 'CUSTOMER' }), { status: 200 }),
+      ),
+    /ADMIN is required/,
+  );
+
+  // /csrf returned different session cookie -> stops before POST
+  await assert.rejects(
+    () =>
+      runAdminPreflight('https://flickseat.onrender.com', 'FLICKSEAT_SESSION=admin1', async (url) => {
+        if (String(url).includes('/auth/me')) {
+          return new Response(JSON.stringify({ role: 'ADMIN' }), { status: 200 });
+        }
+        return new Response(JSON.stringify({ token: 't1', headerName: 'X-CSRF-TOKEN' }), {
+          status: 200,
+          headers: { 'set-cookie': 'FLICKSEAT_SESSION=other; Path=/; Secure; HttpOnly' },
+        });
+      }),
+    /different session cookie/,
+  );
+
+  // Valid bound ADMIN session passes
+  const ok = await runAdminPreflight('https://flickseat.onrender.com', 'FLICKSEAT_SESSION=admin1', async (url) => {
+    if (String(url).includes('/auth/me')) {
+      return new Response(JSON.stringify({ role: 'ADMIN' }), { status: 200 });
+    }
+    return new Response(JSON.stringify({ token: 'csrf-ok', headerName: 'X-CSRF-TOKEN' }), { status: 200 });
+  });
+  assert.equal(ok.role, 'ADMIN');
+  assert.equal(ok.csrfHeaderName, 'X-CSRF-TOKEN');
 });

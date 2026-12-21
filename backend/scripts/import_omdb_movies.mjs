@@ -172,9 +172,109 @@ async function fetchOmdbByImdbId(imdbId, apiKey, maxRetries = 2) {
   throw new Error(`OMDb API rate limit exceeded for ${imdbId}`);
 }
 
+export function normalizeSessionCookie(rawCookie) {
+  if (typeof rawCookie !== 'string') return null;
+  const trimmed = rawCookie.trim().replace(/^['"]|['"]$/g, '');
+  if (!trimmed) return null;
+  if (!trimmed.includes('=')) {
+    return `FLICKSEAT_SESSION=${trimmed}`;
+  }
+  return trimmed;
+}
+
+export function extractSessionCookieValue(cookieHeader) {
+  if (typeof cookieHeader !== 'string') return null;
+  const match = cookieHeader.match(/(?:^|;\s*)FLICKSEAT_SESSION=([^;\s]+)/);
+  return match ? match[1] : null;
+}
+
+export async function formatProblemMessage(res, fallback) {
+  try {
+    const text = await res.text();
+    if (text.trim()) {
+      const json = JSON.parse(text);
+      const code = typeof json?.errorCode === 'string' ? json.errorCode : '';
+      const detail = typeof json?.detail === 'string' ? json.detail : '';
+      if (code || detail) {
+        return `${fallback}: HTTP ${res.status}${code ? ` [${code}]` : ''}${detail ? ` — ${detail}` : ''}`;
+      }
+    }
+  } catch {
+    // non-JSON response body
+  }
+  return `${fallback}: HTTP ${res.status}`;
+}
+
+export async function runAdminPreflight(baseUrl, rawCookie, fetchFn = fetch) {
+  const cookie = normalizeSessionCookie(rawCookie);
+  if (!cookie) {
+    throw new Error('ADMIN_SESSION_COOKIE is missing or empty.');
+  }
+  const inputSessionVal = extractSessionCookieValue(cookie);
+  if (!inputSessionVal) {
+    throw new Error('ADMIN_SESSION_COOKIE does not contain a FLICKSEAT_SESSION value.');
+  }
+
+  // 1. Verify authenticated ADMIN session via read-only /api/v1/auth/me
+  const meRes = await fetchFn(`${baseUrl}/api/v1/auth/me`, {
+    method: 'GET',
+    headers: { Accept: 'application/json', Cookie: cookie },
+  });
+  if (meRes.status === 401) {
+    throw new Error(
+      'Preflight failed: HTTP 401 from /api/v1/auth/me — ADMIN_SESSION_COOKIE is invalid or expired. Sign in again in the browser and copy a fresh FLICKSEAT_SESSION value.',
+    );
+  }
+  if (!meRes.ok) {
+    throw new Error(await formatProblemMessage(meRes, 'Preflight failed at /api/v1/auth/me'));
+  }
+  const me = await meRes.json();
+  if (me?.role !== 'ADMIN') {
+    throw new Error(
+      `Preflight failed: authenticated account has role "${me?.role ?? 'UNKNOWN'}", but ADMIN is required.`,
+    );
+  }
+
+  // 2. Verify CSRF token bound to the SAME authenticated session
+  const csrfRes = await fetchFn(`${baseUrl}/api/v1/auth/csrf`, {
+    method: 'GET',
+    headers: { Accept: 'application/json', Cookie: cookie },
+  });
+  if (!csrfRes.ok) {
+    throw new Error(await formatProblemMessage(csrfRes, 'Preflight failed at /api/v1/auth/csrf'));
+  }
+  const setCookie = csrfRes.headers?.get?.('set-cookie') || '';
+  const rotatedVal = extractSessionCookieValue(setCookie);
+  if (rotatedVal && rotatedVal !== inputSessionVal) {
+    throw new Error(
+      'Preflight failed: /api/v1/auth/csrf issued a different session cookie than ADMIN_SESSION_COOKIE. Refusing to proceed because POST would fail CSRF validation.',
+    );
+  }
+  const csrf = await csrfRes.json();
+  if (!csrf?.token || !csrf?.headerName) {
+    throw new Error('Preflight failed: /api/v1/auth/csrf did not return token and headerName.');
+  }
+
+  return { cookie, csrfHeaderName: csrf.headerName, csrfToken: csrf.token, role: me.role };
+}
+
 async function run() {
-  const apiKey = process.env.OMDB_API_KEY?.trim();
+  const preflightOnly = process.argv.includes('--preflight');
   const apply = process.argv.includes('--apply');
+  const baseUrl = (process.env.FLICKSEAT_API_BASE_URL || '').trim().replace(/\/+$/, '');
+  const rawCookie = process.env.ADMIN_SESSION_COOKIE?.trim();
+
+  if (preflightOnly) {
+    if (!baseUrl) {
+      console.error('--preflight requires FLICKSEAT_API_BASE_URL.');
+      process.exit(1);
+    }
+    const result = await runAdminPreflight(baseUrl, rawCookie);
+    console.log(`[PREFLIGHT OK] Authenticated role=${result.role}, CSRF header=${result.csrfHeaderName}, session bound. Zero writes performed.`);
+    return;
+  }
+
+  const apiKey = process.env.OMDB_API_KEY?.trim();
 
   if (!apiKey) {
     console.error('OMDB_API_KEY is not set. Live OMDb dry-run is pending.');
@@ -204,17 +304,9 @@ async function run() {
     return;
   }
 
-  const baseUrl = (process.env.FLICKSEAT_API_BASE_URL || '').trim().replace(/\/+$/, '');
-  const cookie = process.env.ADMIN_SESSION_COOKIE?.trim();
   assertSafeApplyTarget(baseUrl, process.argv);
-  if (!cookie) {
-    console.error('--apply requires ADMIN_SESSION_COOKIE.');
-    process.exit(1);
-  }
-
-  const csrfRes = await fetch(`${baseUrl}/api/v1/auth/csrf`, { headers: { Cookie: cookie } });
-  if (!csrfRes.ok) throw new Error(`CSRF fetch failed: HTTP ${csrfRes.status}`);
-  const csrf = await csrfRes.json();
+  const auth = await runAdminPreflight(baseUrl, rawCookie);
+  console.log(`[PREFLIGHT OK] Authenticated role=${auth.role}, CSRF header=${auth.csrfHeaderName}, session bound.`);
 
   const existingRes = await fetch(`${baseUrl}/api/v1/movies`);
   const existingList = existingRes.ok ? await existingRes.json() : [];
@@ -228,8 +320,9 @@ async function run() {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        Cookie: cookie,
-        [csrf.headerName]: csrf.token,
+        Accept: 'application/json',
+        Cookie: auth.cookie,
+        [auth.csrfHeaderName]: auth.csrfToken,
       },
       body: JSON.stringify(movie),
     });
@@ -238,7 +331,7 @@ async function run() {
       console.log(`[SKIP] ${movie.slug} (already exists)`);
       continue;
     }
-    if (!res.ok) throw new Error(`Failed creating ${movie.slug}: HTTP ${res.status}`);
+    if (!res.ok) throw new Error(await formatProblemMessage(res, `Failed creating ${movie.slug}`));
     createdCount += 1;
     console.log(`[CREATED] ${movie.slug}`);
   }
