@@ -677,7 +677,7 @@ export function BookingPage() {
             {holdError ? (
               <div
                 role="alert"
-                className="mb-5 flex items-start gap-3 rounded-xl border-2 border-[#202020] bg-[#FFE8E6] px-4 py-3 text-xs sm:text-sm font-semibold text-[#202020] shadow-[3px_3px_0px_#202020]"
+                className="scroll-mt-28 mb-5 flex items-start gap-3 rounded-xl border-2 border-[#202020] bg-[#FFE8E6] px-4 py-3 text-xs sm:text-sm font-semibold text-[#202020] shadow-[3px_3px_0px_#202020]"
               >
                 <AlertCircle className="w-5 h-5 shrink-0 mt-0.5 text-[#8A1C1C]" aria-hidden="true" />
                 <p>{holdError}</p>
@@ -687,7 +687,7 @@ export function BookingPage() {
             {conflictNotice ? (
               <div
                 role="alert"
-                className="mb-5 flex items-start gap-3 rounded-xl border-2 border-[#202020] bg-[#FFF43B] px-4 py-3 text-xs sm:text-sm font-semibold text-[#202020] shadow-[3px_3px_0px_#202020]"
+                className="scroll-mt-28 mb-5 flex items-start gap-3 rounded-xl border-2 border-[#202020] bg-[#FFF43B] px-4 py-3 text-xs sm:text-sm font-semibold text-[#202020] shadow-[3px_3px_0px_#202020]"
               >
                 <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
                 <p>{conflictNotice}</p>
@@ -708,7 +708,7 @@ export function BookingPage() {
                       {pendingPriceChanges
                         .map((p) => `${p.seatLabel} (₹${p.previousPriceInr} → ₹${p.currentPriceInr})`)
                         .join(', ')}
-                      . Revised illustrative total: <strong>₹{totals.totalInr}</strong>.
+                      . Revised ticket subtotal: <strong>₹{totals.ticketSubtotalInr}</strong>.
                     </p>
                   </div>
                 </div>
@@ -732,7 +732,7 @@ export function BookingPage() {
                     />
                   </span>
                   <span className="text-xs font-bold text-[#202020]">
-                    I acknowledge the updated seat pricing (total ₹{totals.totalInr})
+                    I acknowledge the updated ticket subtotal (₹{totals.ticketSubtotalInr})
                   </span>
                 </label>
               </div>

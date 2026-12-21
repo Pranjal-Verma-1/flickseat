@@ -46,7 +46,9 @@ export function CinemaDetailHero({ cinema }: CinemaDetailHeroProps) {
       <div className="md:col-span-7 space-y-5">
         <div className="flex flex-wrap items-center gap-2">
           <span className="inline-flex items-center gap-1 rounded border border-[var(--color-ink-black)]/20 bg-[var(--color-lavender)]/45 px-2.5 py-1 text-xs font-extrabold uppercase tracking-[0.06em] text-[var(--color-ink-black)]">
-            <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+            Independent Venue
+          </span>
+          <span className="sm:hidden inline-flex items-center gap-1 rounded border border-[var(--color-ink-black)]/20 bg-[#FFF43B] px-2.5 py-1 text-xs font-extrabold uppercase tracking-[0.06em] text-[var(--color-ink-black)]">
             {cinema.area}
           </span>
 
@@ -90,8 +92,7 @@ export function CinemaDetailHero({ cinema }: CinemaDetailHeroProps) {
                   <li key={auditorium.code} className="leading-snug">
                     <span className="font-bold">{auditorium.name}</span>{' '}
                     <span className="text-[var(--text-secondary)]">
-                      · {auditorium.totalRows}×{auditorium.seatsPerRow} grid (~
-                      {auditorium.estimatedSeats} seats est.) ·{' '}
+                      · {auditorium.estimatedSeats} seats ({auditorium.totalRows}×{auditorium.seatsPerRow}) ·{' '}
                       {auditorium.supportedFormats.join(', ')}
                     </span>
                   </li>

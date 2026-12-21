@@ -66,21 +66,26 @@ export function ShowtimeSlotButton({ show, contextLabel }: ShowtimeSlotButtonPro
         <span className="text-sm font-extrabold text-[var(--color-ink-black)]">
           {show.timeLabel}
         </span>
-        <Ticket
-          className="h-3.5 w-3.5 text-[var(--color-ink-black)]/65 group-hover:text-[var(--color-ink-black)]"
-          aria-hidden="true"
-        />
+        <div className="flex items-center gap-1.5 shrink-0">
+          {fillingFast ? (
+            <span className="rounded bg-[#FFF43B] border border-[#202020]/30 px-1.5 py-0.5 text-[10px] font-extrabold text-[#202020]">
+              Filling fast
+            </span>
+          ) : null}
+          <Ticket
+            className="h-3.5 w-3.5 text-[var(--color-ink-black)]/65 group-hover:text-[var(--color-ink-black)]"
+            aria-hidden="true"
+          />
+        </div>
       </div>
 
       <div className="mt-0.5 flex items-center justify-between gap-2 text-[0.6875rem] font-bold">
         <span className="text-[var(--text-secondary)]">
           {displayPriceInr !== null ? `${show.format} · ₹${displayPriceInr}` : show.format}
         </span>
-        {fillingFast ? (
-          <span className="text-[#8A4B08] font-extrabold">Filling fast</span>
-        ) : (
-          <span className="text-[var(--text-muted)]">{show.auditorium}</span>
-        )}
+        <span className="text-[var(--text-muted)] truncate max-w-[140px]">
+          {show.auditorium}
+        </span>
       </div>
     </Link>
   );

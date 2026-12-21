@@ -30,7 +30,7 @@ import {
   type ActiveHoldPointer,
 } from '../data/activeHoldStorage';
 import { clearBookingDraft } from '../data/bookingDraft';
-import { DEMO_FEE_PER_TICKET_INR, getCategoryLabel, type SeatCategory } from '../data/seats';
+import { getCategoryLabel, type SeatCategory } from '../data/seats';
 import {
   CheckoutApiError,
   checkoutClient,
@@ -589,7 +589,6 @@ export function BookingReviewPage() {
     );
   }
 
-  const illustrativeDemoFee = hold.seatCount * DEMO_FEE_PER_TICKET_INR;
   const dateDisplay = dateMeta
     ? `${dateMeta.relativeLabel ? `${dateMeta.relativeLabel}, ` : ''}${dateMeta.fullLabel}`
     : hold.screeningDateIst;
@@ -640,7 +639,7 @@ export function BookingReviewPage() {
               <Clock className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>
                 {isExpired
-                  ? 'Hold expired'
+                  ? 'Hold expired — seats returned'
                   : `Hold expires in ${formatCountdown(remainingSeconds)}`}
               </span>
             </div>
@@ -656,7 +655,7 @@ export function BookingReviewPage() {
             ref={errorAlertRef}
             tabIndex={-1}
             role="alert"
-            className="mb-5 flex items-start gap-3 rounded-xl border-2 border-[#202020] bg-[#FFE8E6] px-4 py-3 text-xs sm:text-sm font-semibold text-[#202020] shadow-[3px_3px_0px_#202020] outline-none"
+            className="scroll-mt-28 mb-5 flex items-start gap-3 rounded-xl border-2 border-[#202020] bg-[#FFE8E6] px-4 py-3 text-xs sm:text-sm font-semibold text-[#202020] shadow-[3px_3px_0px_#202020] outline-none"
           >
             <AlertCircle className="w-5 h-5 shrink-0 mt-0.5 text-[#8A1C1C]" aria-hidden="true" />
             <div className="space-y-2">
@@ -903,19 +902,13 @@ export function BookingReviewPage() {
                     ))}
 
                     <div className="flex items-center justify-between gap-2 pt-2 border-t border-dashed border-[#202020]/15">
-                      <span className="font-bold text-[#202020]">Persisted ticket subtotal</span>
+                      <span className="font-bold text-[#202020]">Ticket subtotal</span>
                       <span className="font-extrabold text-[#202020]">₹{hold.ticketSubtotalInr}</span>
                     </div>
 
-                    <div className="rounded-lg bg-[#F5F1E9] border border-[#202020]/10 px-3 py-2 text-[11px] text-[var(--text-secondary)]">
-                      <div className="flex items-center justify-between gap-2">
-                        <span>Illustrative convenience fee (₹{DEMO_FEE_PER_TICKET_INR}/seat)</span>
-                        <span className="font-semibold">₹{illustrativeDemoFee}</span>
-                      </div>
-                      <p className="mt-1 font-medium text-[#202020]/80">
-                        Illustrative only — not charged or saved to the booking record.
-                      </p>
-                    </div>
+                    <p className="text-[11px] leading-relaxed text-[var(--text-secondary)] pt-0.5">
+                      DEMO checkout — no payment collected. Only the authoritative ticket subtotal is persisted.
+                    </p>
                   </div>
                 </div>
               </TicketCard>
@@ -940,7 +933,7 @@ export function BookingReviewPage() {
           <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
             <div className="min-w-0">
               <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--text-secondary)] truncate">
-                {formatCountdown(remainingSeconds)} left · demo
+                {formatCountdown(remainingSeconds)} left · DEMO (no payment)
               </p>
               <p className="text-lg font-extrabold tracking-tight text-[#202020]">
                 ₹{hold.ticketSubtotalInr}

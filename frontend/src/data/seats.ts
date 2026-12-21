@@ -3,6 +3,7 @@ import type { DemoShowtime } from './showtimes.ts';
 
 export type SeatCategory = 'classic' | 'premium' | 'royal';
 export type SeatAvailability = 'available' | 'unavailable' | 'accessible';
+export type SeatInventoryStatus = 'available' | 'held' | 'booked' | 'blocked';
 
 export interface Seat {
   id: string;
@@ -14,6 +15,7 @@ export interface Seat {
   category: SeatCategory;
   priceInr: number;
   availability: SeatAvailability;
+  inventoryStatus?: SeatInventoryStatus;
 }
 
 export interface SeatRow {
@@ -40,6 +42,9 @@ export interface AuditoriumLayout {
   totalSeats: number;
   availableSeats: number;
   accessibleSeats: number;
+  heldSeats?: number;
+  bookedSeats?: number;
+  blockedSeats?: number;
   categories: CategoryPricing[];
   rows: SeatRow[];
   seatById: Record<string, Seat>;
@@ -90,7 +95,8 @@ export interface SeatToggleResult {
 }
 
 export const MAX_BOOKING_SEATS = 6;
-export const DEMO_FEE_PER_TICKET_INR = 25;
+// DEMO checkout persists only the authoritative ticket subtotal (₹0 illustrative fee).
+export const DEMO_FEE_PER_TICKET_INR = 0;
 
 const ROW_LABELS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J'] as const;
 

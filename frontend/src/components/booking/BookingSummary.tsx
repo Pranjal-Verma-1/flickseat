@@ -4,7 +4,6 @@ import { TicketCard } from '../ui/TicketCard';
 import type { DemoCinema } from '../../data/cinemas';
 import type { MovieListing } from '../../data/movies';
 import {
-  DEMO_FEE_PER_TICKET_INR,
   MAX_BOOKING_SEATS,
   type BookingTotals,
   type SelectedSeat,
@@ -51,7 +50,7 @@ export function BookingSummary({
     : showtime.dateKey;
 
   return (
-    <aside aria-label="Booking summary" className="lg:sticky lg:top-28">
+    <aside aria-label="Booking summary" className="scroll-mt-28 lg:sticky lg:top-28">
       <TicketCard
         variant="sides"
         notchSize="md"
@@ -61,12 +60,12 @@ export function BookingSummary({
         stub={
           <div className="space-y-3">
             <div className="flex items-center justify-between text-sm">
-              <span className="font-semibold text-[var(--text-secondary)]">Estimated total</span>
+              <span className="font-semibold text-[var(--text-secondary)]">Ticket subtotal</span>
               <span
                 data-testid="booking-total"
                 className="text-2xl font-extrabold tracking-tight text-[#202020]"
               >
-                ₹{totals.totalInr}
+                ₹{totals.ticketSubtotalInr}
               </span>
             </div>
 
@@ -86,7 +85,7 @@ export function BookingSummary({
             </Button>
 
             <p className="text-[11px] leading-relaxed text-[var(--text-secondary)] text-center">
-              Seats are only reserved once confirmed by the server. Demo checkout — no payment collected.
+              DEMO checkout — no payment collected. Seats are reserved only after server hold confirmation.
             </p>
           </div>
         }
@@ -137,7 +136,7 @@ export function BookingSummary({
                     type="button"
                     onClick={() => onRemoveSeat(seat.id)}
                     aria-label={`Remove seat ${seat.label} (${seat.category}, ₹${seat.priceInr})`}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[34px] rounded-md bg-[#FFF43B] border border-[#202020] text-xs font-extrabold text-[#202020] hover:bg-[#f6ea2b] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-10 rounded-md bg-[#FFF43B] border border-[#202020] text-xs font-extrabold text-[#202020] hover:bg-[#f6ea2b] transition-colors cursor-pointer"
                   >
                     <span>{seat.label}</span>
                     <X className="w-3 h-3" aria-hidden="true" />
@@ -161,19 +160,16 @@ export function BookingSummary({
               </div>
             ))}
 
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-[var(--text-secondary)]">Ticket subtotal</span>
-              <span className="font-semibold text-[#202020]" data-testid="ticket-subtotal">
+            <div className="flex items-center justify-between gap-2 pt-1">
+              <span className="font-bold text-[#202020]">Ticket subtotal</span>
+              <span className="font-extrabold text-[#202020]" data-testid="ticket-subtotal">
                 ₹{totals.ticketSubtotalInr}
               </span>
             </div>
 
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-[var(--text-secondary)]">
-                Illustrative demo fee ({totals.seatCount > 0 ? `₹${DEMO_FEE_PER_TICKET_INR}/seat` : '₹0'})
-              </span>
-              <span className="font-semibold text-[#202020]">₹{totals.demoFeeInr}</span>
-            </div>
+            <p className="text-[11px] font-medium text-[var(--text-secondary)]">
+              DEMO checkout — no payment collected. Only the ticket subtotal is persisted.
+            </p>
           </div>
         </div>
       </TicketCard>
@@ -226,10 +222,10 @@ export function MobileBookingBar({
             data-testid="mobile-booking-total"
           >
             <span className="text-lg font-extrabold tracking-tight text-[#202020]">
-              ₹{totals.totalInr}
+              ₹{totals.ticketSubtotalInr}
             </span>
             <span className="text-[11px] font-medium text-[var(--text-secondary)]">
-              demo
+              DEMO · no payment
             </span>
           </p>
         </div>

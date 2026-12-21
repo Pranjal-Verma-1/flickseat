@@ -472,10 +472,10 @@ test('authoritative persisted per-seat prices compute mixed-category subtotal of
   assert.equal(rec.status, 'ok');
   if (rec.status !== 'ok') return;
 
-  // Classic ₹340 + Premium ₹410 + Royal ₹490 = ₹1,240 ticket subtotal; + ₹75 demo fee = ₹1,315
+  // Classic ₹340 + Premium ₹410 + Royal ₹490 = ₹1,240 authoritative ticket subtotal (₹0 DEMO fee)
   assert.equal(rec.totals.ticketSubtotalInr, 1240);
-  assert.equal(rec.totals.demoFeeInr, 75);
-  assert.equal(rec.totals.totalInr, 1315);
+  assert.equal(rec.totals.demoFeeInr, 0);
+  assert.equal(rec.totals.totalInr, 1240);
 
   // 6-seat cap & duplicate seat prevention
   const sixOpen = map.seats.filter((s) => s.selectable).slice(0, 7).map((s) => s.id);

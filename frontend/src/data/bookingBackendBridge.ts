@@ -26,6 +26,7 @@ import {
   type CategoryPricing,
   type Seat,
   type SeatCategory,
+  type SeatInventoryStatus,
   type SeatRow,
   type SelectedSeat,
 } from './seats.ts';
@@ -231,15 +232,26 @@ export function buildAuditoriumLayoutFromSeatMap(seatMap: ShowtimeSeatMap): Audi
   const seatById: Record<string, Seat> = {};
 
   for (const record of seatMap.seats) {
-    const availability =
+    const isUnavailable =
       !record.selectable ||
       record.status === 'blocked' ||
       record.status === 'held' ||
-      record.status === 'booked'
-        ? 'unavailable'
-        : record.accessible
-          ? 'accessible'
-          : 'available';
+      record.status === 'booked';
+
+    const availability = isUnavailable
+      ? 'unavailable'
+      : record.accessible
+        ? 'accessible'
+        : 'available';
+
+    const inventoryStatus: SeatInventoryStatus =
+      record.status === 'held'
+        ? 'held'
+        : record.status === 'booked'
+          ? 'booked'
+          : record.status === 'blocked' || !record.selectable
+            ? 'blocked'
+            : 'available';
 
     const seat: Seat = {
       id: record.id,
@@ -252,6 +264,7 @@ export function buildAuditoriumLayoutFromSeatMap(seatMap: ShowtimeSeatMap): Audi
       // Use persisted per-seat backend price directly (never add surcharge on frontend)
       priceInr: record.priceInr,
       availability,
+      inventoryStatus,
     };
 
     seatById[seat.id] = seat;
@@ -306,6 +319,9 @@ export function buildAuditoriumLayoutFromSeatMap(seatMap: ShowtimeSeatMap): Audi
     totalSeats: seatMap.totalSeats,
     availableSeats: seatMap.availableSeats,
     accessibleSeats,
+    heldSeats: seatMap.heldSeats,
+    bookedSeats: seatMap.bookedSeats,
+    blockedSeats: seatMap.blockedSeats,
     categories,
     rows,
     seatById,
@@ -487,7 +503,7 @@ export function reconcileSeatSelectionWithMap(
       selectedSeats: remainingSeats,
       totals,
       priceChanges,
-      message: `Database pricing updated for ${summaryList}. Acknowledge the revised total of ₹${totals.totalInr} before proceeding.`,
+      message: `Database pricing updated for ${summaryList}. Acknowledge the revised ticket subtotal of ₹${totals.ticketSubtotalInr} before proceeding.`,
     };
   }
 
