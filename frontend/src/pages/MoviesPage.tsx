@@ -80,6 +80,13 @@ export function MoviesPage() {
   const effectiveLang = selectedLanguage !== 'all' ? selectedLanguage : undefined;
 
   const {
+    data: allCatalogData,
+    isLoading: isAllCatalogLoading,
+    error: allCatalogError,
+    retry: retryAllCatalog,
+  } = useDiscoveryQuery((signal) => discoveryClient.listMovies({}, signal), []);
+
+  const {
     data: catalogData,
     isLoading,
     isRefreshing,
@@ -193,12 +200,23 @@ export function MoviesPage() {
     selectedLanguage !== 'all' ||
     sortBy !== 'title-asc';
 
+  const handleRetry = () => {
+    retry();
+    if (allCatalogError) {
+      retryAllCatalog();
+    }
+  };
+
   return (
     <div className="relative pb-16 sm:pb-20 overflow-hidden">
       <PaperTexture variant="cream" />
 
       <div className="relative z-10">
-        <MoviesHero />
+        <MoviesHero
+          totalCount={allCatalogData?.count ?? null}
+          isLoading={isAllCatalogLoading}
+          hasError={Boolean(allCatalogError)}
+        />
 
         <Container className="space-y-8">
           <MoviesToolbar
@@ -234,7 +252,7 @@ export function MoviesPage() {
               <DiscoveryErrorCard
                 error={error}
                 contextLabel="Movie Catalog API"
-                onRetry={retry}
+                onRetry={handleRetry}
                 secondaryAction={{ label: 'Return home', to: '/' }}
               />
             ) : isLoading && !catalogData ? (
