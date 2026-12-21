@@ -91,30 +91,42 @@ export function SeatMap({
         </p>
       </div>
 
-      {/* Screen indicator */}
-      <div className="mb-6 px-2" aria-hidden="true">
+      {/* Curved Screen Indicator with subtle projection depth */}
+      <div className="mb-7 px-2" aria-hidden="true">
         <div className="max-w-lg mx-auto text-center">
-          <svg
-            viewBox="0 0 400 22"
-            className="w-full h-5 overflow-visible"
-            fill="none"
-          >
-            <path
-              d="M12 18 Q200 2 388 18"
-              stroke="#202020"
-              strokeWidth="3"
-              strokeLinecap="round"
-            />
-            <path
-              d="M28 20 Q200 7 372 20"
-              stroke="#B6A2F5"
-              strokeWidth="2"
-              strokeLinecap="round"
-              opacity="0.7"
-            />
-          </svg>
-          <p className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-[#202020]/65 mt-1">
-            Screen This Way
+          <div className="relative pt-2">
+            <svg
+              viewBox="0 0 400 32"
+              className="w-full h-7 overflow-visible"
+              fill="none"
+            >
+              <defs>
+                <linearGradient id="fs-screen-glow" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#B6A2F5" stopOpacity="0.28" />
+                  <stop offset="100%" stopColor="#B6A2F5" stopOpacity="0" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M18 16 Q200 2 382 16 L362 31 Q200 19 38 31 Z"
+                fill="url(#fs-screen-glow)"
+              />
+              <path
+                d="M12 16 Q200 0 388 16"
+                stroke="#202020"
+                strokeWidth="3.5"
+                strokeLinecap="round"
+              />
+              <path
+                d="M28 19 Q200 6 372 19"
+                stroke="#FFF43B"
+                strokeWidth="2"
+                strokeLinecap="round"
+                opacity="0.9"
+              />
+            </svg>
+          </div>
+          <p className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-[#202020]/70 mt-1">
+            All Eyes This Way · Screen
           </p>
         </div>
       </div>

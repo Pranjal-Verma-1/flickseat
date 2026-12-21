@@ -2,6 +2,7 @@ import { Calendar, Clock, Film, Globe, ArrowDown, ArrowRight } from 'lucide-reac
 import { motion } from 'motion/react';
 import { Button } from '../ui/Button';
 import { Sticker } from '../ui/Sticker';
+import { MoviePoster } from '../movies/MoviePoster';
 import type { MovieDetail } from '../../types/discovery';
 import { EDITORIAL_EASE } from '../../lib/motion';
 
@@ -24,13 +25,11 @@ export function MovieDetailHero({ movie }: MovieDetailHeroProps) {
       <div className="md:col-span-4 max-w-[300px] sm:max-w-[320px] md:max-w-none mx-auto md:mx-0 w-full">
         <div className="relative">
           <div className="ticket-shadow-wrap--elevated overflow-hidden rounded-[16px] border-2 border-[var(--color-ink-black)] bg-[var(--color-ink-black)]">
-            <img
+            <MoviePoster
               src={movie.posterUrl}
               alt={movie.posterAlt}
-              width={600}
-              height={840}
-              loading="eager"
-              className="block w-full aspect-[5/7] object-cover"
+              title={movie.title}
+              eager
             />
           </div>
 

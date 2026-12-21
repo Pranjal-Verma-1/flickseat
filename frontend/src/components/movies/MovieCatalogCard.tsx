@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { Clock } from 'lucide-react';
 import { motion } from 'motion/react';
 import { Button } from '../ui/Button';
+import { MoviePoster } from './MoviePoster';
 import type { MovieSummary } from '../../types/discovery';
 import { EDITORIAL_EASE } from '../../lib/motion';
 
@@ -29,13 +30,12 @@ export function MovieCatalogCard({ movie, eagerImage = false }: MovieCatalogCard
           to={`/movies/${movie.slug}`}
           className="relative block overflow-hidden rounded-[10px] bg-[var(--color-ink-black)]"
         >
-          <img
+          <MoviePoster
             src={movie.posterUrl}
             alt={movie.posterAlt}
-            width={600}
-            height={840}
-            loading={eagerImage ? 'eager' : 'lazy'}
-            className="block w-full aspect-[5/7] object-cover transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.025]"
+            title={movie.title}
+            eager={eagerImage}
+            className="transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.025]"
           />
         </Link>
 

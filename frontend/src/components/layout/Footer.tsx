@@ -86,8 +86,25 @@ export function Footer() {
             </div>
 
             <div className="mt-10 pt-6 border-t border-dashed border-[var(--border-strong)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-sm text-[var(--text-muted)]">
-              <span>© {new Date().getFullYear()} FlickSeat. Fictional demo catalog &amp; seat preview.</span>
+              <span>© {new Date().getFullYear()} FlickSeat. Demo cinema catalog &amp; seat preview.</span>
               <span className="font-serif italic">Your seat. Your story.</span>
+            </div>
+
+            {/* Official TMDB Attribution (non-commercial portfolio requirement) */}
+            <div className="mt-4 pt-3 border-t border-[var(--border-subtle)] flex flex-col sm:flex-row items-start sm:items-center gap-3 text-xs text-[var(--text-muted)]">
+              <a
+                href="https://www.themoviedb.org/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="The Movie Database (TMDB)"
+                className="inline-flex shrink-0 items-center rounded bg-[#0D253F] px-2.5 py-1 text-[10px] font-extrabold tracking-[0.12em] text-[#90CEA1] hover:opacity-90 transition-opacity"
+              >
+                TMDB
+              </a>
+              <p className="leading-relaxed">
+                This website uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise
+                approved by TMDB.
+              </p>
             </div>
 
             {DEV_ONLY_LINKS.length > 0 ? (
