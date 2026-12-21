@@ -24,7 +24,7 @@ const CinemaDetailPage = lazy(() =>
   import('./pages/CinemaDetailPage').then((m) => ({ default: m.CinemaDetailPage })),
 );
 const HowItWorksPage = lazy(() =>
-  import('./pages/PlaceholderPages').then((m) => ({ default: m.HowItWorksPage })),
+  import('./pages/HowItWorksPage').then((m) => ({ default: m.HowItWorksPage })),
 );
 const BookingPage = lazy(() =>
   import('./pages/BookingPage').then((m) => ({ default: m.BookingPage })),

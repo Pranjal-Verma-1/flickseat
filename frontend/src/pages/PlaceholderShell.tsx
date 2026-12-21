@@ -91,8 +91,8 @@ export function PlaceholderShell({
 
           <p className="mt-6 text-center text-sm text-[var(--text-muted)]">
             Need to explore the programme?{' '}
-            <Link to="/movies/last-matinee" className="font-semibold text-[var(--color-ink-black)] underline underline-offset-4">
-              Browse film details
+            <Link to="/movies" className="font-semibold text-[var(--color-ink-black)] underline underline-offset-4">
+              Browse movies
             </Link>{' '}
             ·{' '}
             <Link to="/cinemas/grand-lumiere" className="font-semibold text-[var(--color-ink-black)] underline underline-offset-4">

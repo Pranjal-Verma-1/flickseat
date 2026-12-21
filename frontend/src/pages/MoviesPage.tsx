@@ -24,8 +24,9 @@ export function MoviesPage() {
   usePageTitle('Movies — The FlickSeat Programme');
   const [searchParams, setSearchParams] = useSearchParams();
 
+  const rawTab = searchParams.get('tab') ?? searchParams.get('status');
   const activeTab: ReleaseStatus =
-    searchParams.get('tab') === 'coming-soon' ? 'coming-soon' : 'now-showing';
+    rawTab === 'coming-soon' ? 'coming-soon' : 'now-showing';
   const urlSearchQuery = searchParams.get('q') ?? '';
   const selectedGenre = searchParams.get('genre') ?? 'all';
   const selectedLanguage = searchParams.get('lang') ?? 'all';

@@ -13,11 +13,9 @@ interface MobileMenuProps {
   onClose: () => void;
 }
 
-const BASE_SECONDARY_LINKS = [
-  { label: 'My Bookings', to: '/my-bookings' },
-  { label: 'How it works', to: '/how-it-works' },
+const BASE_SECONDARY_LINKS: ReadonlyArray<{ label: string; to: string }> = [
   ...(import.meta.env.DEV ? [{ label: 'Design System', to: '/design-system' }] : []),
-] as const;
+];
 
 export function MobileMenu({ open, onClose }: MobileMenuProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -138,21 +136,23 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
             </ul>
           </nav>
 
-          <div className="mt-5 pt-4 border-t border-dashed border-[var(--border-strong)]">
-            <ul className="grid grid-cols-2 gap-2">
-              {secondaryLinks.map((item) => (
-                <li key={item.to}>
-                  <Link
-                    to={item.to}
-                    onClick={onClose}
-                    className="block rounded-[8px] px-3 py-2 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--color-warm-cream)] hover:text-[var(--color-ink-black)] transition-colors"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {secondaryLinks.length > 0 && (
+            <div className="mt-5 pt-4 border-t border-dashed border-[var(--border-strong)]">
+              <ul className="grid grid-cols-2 gap-2">
+                {secondaryLinks.map((item) => (
+                  <li key={item.to}>
+                    <Link
+                      to={item.to}
+                      onClick={onClose}
+                      className="block rounded-[8px] px-3 py-2 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--color-warm-cream)] hover:text-[var(--color-ink-black)] transition-colors"
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           <div className="mt-5 pt-4 border-t border-dashed border-[var(--border-strong)] space-y-3">
             {isSignedIn ? (

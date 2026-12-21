@@ -23,8 +23,8 @@ const FOOTER_GROUPS = [
     heading: 'Explore',
     links: [
       { label: 'Home', to: '/' },
-      { label: 'Now Showing', to: '/movies?status=now-showing' },
-      { label: 'Coming Soon', to: '/movies?status=coming-soon' },
+      { label: 'Now Showing', to: '/movies?tab=now-showing' },
+      { label: 'Coming Soon', to: '/movies?tab=coming-soon' },
     ],
   },
 ] as const;

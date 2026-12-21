@@ -1,11 +1,14 @@
 package com.flickseat.config;
 
+import org.springframework.http.MediaType;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 
 /**
- * Forwards React Router deep-link requests to the bundled SPA shell ({@code index.html})
- * in single-origin deployments. Never intercepts {@code /api/**} or {@code /actuator/**}.
+ * Forwards React Router deep-link requests (including unknown SPA paths so React renders
+ * {@code NotFoundPage}) to the bundled SPA shell ({@code index.html}) in single-origin
+ * deployments. Never intercepts {@code /api/**}, {@code /actuator/**}, {@code /error},
+ * static assets, or non-HTML API requests.
  */
 @Controller
 public class SpaForwardController {
@@ -40,6 +43,19 @@ public class SpaForwardController {
         "/admin/bookings/{bookingId:[^\\.]+}"
     })
     public String forwardToSpaIndex() {
+        return "forward:/index.html";
+    }
+
+    @GetMapping(
+        value = {
+            "/{p1:^(?!api$|actuator$|assets$|posters$|error$)[^\\.]+}",
+            "/{p1:^(?!api$|actuator$|assets$|posters$|error$)[^\\.]+}/{p2:[^\\.]+}",
+            "/{p1:^(?!api$|actuator$|assets$|posters$|error$)[^\\.]+}/{p2:[^\\.]+}/{p3:[^\\.]+}",
+            "/{p1:^(?!api$|actuator$|assets$|posters$|error$)[^\\.]+}/{p2:[^\\.]+}/{p3:[^\\.]+}/{p4:[^\\.]+}"
+        },
+        produces = MediaType.TEXT_HTML_VALUE
+    )
+    public String forwardUnknownSpaRouteToIndex() {
         return "forward:/index.html";
     }
 }

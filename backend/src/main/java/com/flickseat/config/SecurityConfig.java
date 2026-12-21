@@ -5,8 +5,10 @@ import com.flickseat.common.error.ProblemDetailFactory;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.List;
+import java.util.Locale;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -32,6 +34,7 @@ import org.springframework.security.web.csrf.CsrfException;
 import org.springframework.security.web.csrf.CsrfTokenRepository;
 import org.springframework.security.web.csrf.HttpSessionCsrfTokenRepository;
 import org.springframework.security.web.csrf.XorCsrfTokenRequestAttributeHandler;
+import org.springframework.security.web.util.matcher.RequestMatcher;
 
 @Configuration
 @EnableWebSecurity
@@ -174,11 +177,46 @@ public class SecurityConfig {
                     "/api/v1/auth/logout"
                 ).permitAll()
                 .requestMatchers("/api/v1/health", "/api/v1/version").permitAll()
-                // Fail-closed default: unmatched routes (including future GET /api/v1/** and non-health /actuator/*) require authentication.
+                // Allow unknown extensionless HTML browser navigations to reach React Router 404 without permitting API/actuator/file probes.
+                .requestMatchers(spaHtmlNavigationMatcher()).permitAll()
+                // Fail-closed default: unmatched routes (including future GET /api/v1/**, non-HTML requests, and non-health /actuator/*) require authentication.
                 .anyRequest().authenticated()
             );
 
         return http.build();
+    }
+
+    private static RequestMatcher spaHtmlNavigationMatcher() {
+        return request -> {
+            if (!HttpMethod.GET.matches(request.getMethod())) {
+                return false;
+            }
+            String accept = request.getHeader(HttpHeaders.ACCEPT);
+            if (accept == null || !accept.toLowerCase(Locale.ROOT).contains("text/html")) {
+                return false;
+            }
+            String uri = request.getRequestURI();
+            String contextPath = request.getContextPath();
+            if (contextPath != null && !contextPath.isEmpty() && uri.startsWith(contextPath)) {
+                uri = uri.substring(contextPath.length());
+            }
+            String normalized = uri.toLowerCase(Locale.ROOT);
+            if (normalized.isEmpty() || "/".equals(normalized) || normalized.contains("//") || normalized.contains(";")) {
+                return false;
+            }
+            if (normalized.equals("/api") || normalized.startsWith("/api/")
+                || normalized.equals("/actuator") || normalized.startsWith("/actuator/")
+                || normalized.equals("/error") || normalized.startsWith("/error/")
+                || normalized.startsWith("/assets/") || normalized.startsWith("/posters/")) {
+                return false;
+            }
+            String trimmed = normalized.endsWith("/") && normalized.length() > 1
+                ? normalized.substring(0, normalized.length() - 1)
+                : normalized;
+            int lastSlash = trimmed.lastIndexOf('/');
+            String lastSegment = lastSlash >= 0 ? trimmed.substring(lastSlash + 1) : trimmed;
+            return !lastSegment.isEmpty() && !lastSegment.contains(".");
+        };
     }
 
     private void writeProblemResponse(

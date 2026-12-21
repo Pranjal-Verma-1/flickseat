@@ -1,9 +1,14 @@
 package com.flickseat.config;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.options;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.forwardedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import java.util.Properties;
@@ -14,6 +19,7 @@ import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMock
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
 import org.springframework.core.io.ClassPathResource;
+import org.springframework.http.MediaType;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.testcontainers.containers.PostgreSQLContainer;
@@ -34,15 +40,92 @@ class Phase66SecurityHardeningIntegrationTest {
     private MockMvc mockMvc;
 
     @Test
-    void unmatchedApiGetRouteFailsClosedWith401() throws Exception {
+    void unmatchedApiGetRouteFailsClosedWith401EvenWithHtmlAccept() throws Exception {
         mockMvc.perform(get("/api/v1/unmatched-private-probe"))
+            .andExpect(status().isUnauthorized())
+            .andExpect(jsonPath("$.errorCode").value("AUTHENTICATION_REQUIRED"));
+
+        mockMvc.perform(get("/api/v1/unmatched-private-probe").accept(MediaType.TEXT_HTML))
+            .andExpect(status().isUnauthorized())
+            .andExpect(jsonPath("$.errorCode").value("AUTHENTICATION_REQUIRED"));
+
+        mockMvc.perform(get("/api/v1/bookings").accept(MediaType.TEXT_HTML))
+            .andExpect(status().isUnauthorized())
+            .andExpect(jsonPath("$.errorCode").value("AUTHENTICATION_REQUIRED"));
+
+        mockMvc.perform(get("/api/v1/auth/me").accept(MediaType.TEXT_HTML))
             .andExpect(status().isUnauthorized());
     }
 
     @Test
-    void nonHealthActuatorEndpointsAreNotPublic() throws Exception {
+    void adminEndpointsRemainProtectedEvenWithHtmlAccept() throws Exception {
+        mockMvc.perform(get("/api/v1/admin/overview").accept(MediaType.TEXT_HTML))
+            .andExpect(status().isUnauthorized());
+
+        mockMvc.perform(
+                get("/api/v1/admin/overview")
+                    .accept(MediaType.TEXT_HTML)
+                    .with(user("customer@example.com").roles("CUSTOMER"))
+            )
+            .andExpect(status().isForbidden())
+            .andExpect(jsonPath("$.errorCode").value("ACCESS_DENIED"));
+    }
+
+    @Test
+    void nonHealthActuatorEndpointsAreNotPublicEvenWithHtmlAccept() throws Exception {
         mockMvc.perform(get("/actuator/env")).andExpect(status().isUnauthorized());
-        mockMvc.perform(get("/actuator/beans")).andExpect(status().isUnauthorized());
+        mockMvc.perform(get("/actuator/env").accept(MediaType.TEXT_HTML)).andExpect(status().isUnauthorized());
+        mockMvc.perform(get("/actuator/beans").accept(MediaType.TEXT_HTML)).andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void htmlBrowserGetForUnknownAndKnownSpaRoutesForwardsToIndexHtml() throws Exception {
+        mockMvc.perform(get("/does-not-exist").accept(MediaType.TEXT_HTML))
+            .andExpect(status().isOk())
+            .andExpect(forwardedUrl("/index.html"));
+
+        mockMvc.perform(get("/unknown/nested/path").accept(MediaType.TEXT_HTML))
+            .andExpect(status().isOk())
+            .andExpect(forwardedUrl("/index.html"));
+
+        mockMvc.perform(get("/").accept(MediaType.TEXT_HTML))
+            .andExpect(status().isOk())
+            .andExpect(forwardedUrl("/index.html"));
+
+        mockMvc.perform(get("/movies").accept(MediaType.TEXT_HTML))
+            .andExpect(status().isOk())
+            .andExpect(forwardedUrl("/index.html"));
+
+        mockMvc.perform(get("/cinemas").accept(MediaType.TEXT_HTML))
+            .andExpect(status().isOk())
+            .andExpect(forwardedUrl("/index.html"));
+
+        mockMvc.perform(get("/how-it-works").accept(MediaType.TEXT_HTML))
+            .andExpect(status().isOk())
+            .andExpect(forwardedUrl("/index.html"));
+
+        mockMvc.perform(get("/my-bookings").accept(MediaType.TEXT_HTML))
+            .andExpect(status().isOk())
+            .andExpect(forwardedUrl("/index.html"));
+    }
+
+    @Test
+    void unknownRoutesFailClosedForNonGetNonHtmlOrFileExtensionRequests() throws Exception {
+        mockMvc.perform(get("/does-not-exist").accept(MediaType.APPLICATION_JSON))
+            .andExpect(status().isUnauthorized())
+            .andExpect(jsonPath("$.errorCode").value("AUTHENTICATION_REQUIRED"));
+
+        mockMvc.perform(get("/does-not-exist"))
+            .andExpect(status().isUnauthorized())
+            .andExpect(jsonPath("$.errorCode").value("AUTHENTICATION_REQUIRED"));
+
+        mockMvc.perform(get("/secret.env").accept(MediaType.TEXT_HTML))
+            .andExpect(status().isUnauthorized())
+            .andExpect(jsonPath("$.errorCode").value("AUTHENTICATION_REQUIRED"));
+
+        mockMvc.perform(post("/does-not-exist").accept(MediaType.TEXT_HTML).with(csrf()))
+            .andExpect(status().isUnauthorized())
+            .andExpect(jsonPath("$.errorCode").value("AUTHENTICATION_REQUIRED"));
     }
 
     @Test

@@ -12,6 +12,7 @@ import { MobileMenu } from './MobileMenu';
 export const PRIMARY_NAV_LINKS = [
   { label: 'Movies', to: '/movies' },
   { label: 'Cinemas', to: '/cinemas' },
+  { label: 'My Bookings', to: '/my-bookings' },
   { label: 'How it works', to: '/how-it-works' },
 ] as const;
 
@@ -27,7 +28,7 @@ export function Navbar() {
       <Container className="pointer-events-auto">
         <div className="flex items-center justify-between gap-4 rounded-[14px] bg-white px-4 py-2.5 sm:px-6 sm:py-3 shadow-[var(--shadow-paper-md)] border border-[var(--border-subtle)]">
           {/* Left: Brand Logo + Inline Navigation */}
-          <div className="flex items-center gap-7 lg:gap-9 min-w-0">
+          <div className="flex items-center gap-4 xl:gap-8 min-w-0">
             <Link
               to="/"
               aria-label="FlickSeat home"
@@ -88,7 +89,7 @@ export function Navbar() {
                   >
                     <UserCheck className="h-3.5 w-3.5 shrink-0 text-[#3F6212]" aria-hidden="true" />
                     <span className="sr-only">Signed in as </span>
-                    <span className="max-w-[155px] xl:max-w-[205px] truncate">{user.email}</span>
+                    <span className="max-w-[120px] xl:max-w-[195px] truncate">{user.email}</span>
                     {user.role === 'ADMIN' && (
                       <span className="rounded bg-[#202020] px-1.5 py-0.5 text-[10px] font-bold tracking-[0.06em] uppercase text-[#FFF43B]">
                         Admin
