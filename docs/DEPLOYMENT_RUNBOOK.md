@@ -51,7 +51,7 @@
 6. Register/sign in as a test customer, verify `FLICKSEAT_SESSION` cookie has `HttpOnly` + `Secure`, acquire hold, confirm DEMO booking, verify `/my-bookings`, sign out.
 7. Provision a test `ADMIN` operator account securely (outside code), verify `/admin` & `/admin/bookings` show zero customer PII, and confirm a `CUSTOMER` account sees `403`.
 
-## Step 6 — Rollback Procedure
-- **Frontend:** Revert to the previous immutable Vercel deployment.
-- **Backend:** Redeploy the previous known-good container image compatible with the current Flyway schema.
-- **Database:** Never run destructive down-migrations. Restore from pre-release snapshot only if data corruption occurred, or apply a forward-fix Flyway migration.
+## Step 6 — Rollback & Ongoing Maintenance
+- **Rollback — Frontend / Single-Origin App:** Redeploy the previous known-good immutable container/deployment compatible with the current Flyway schema (`V1`–`V8`).
+- **Rollback — Database:** Never run destructive down-migrations. Restore from pre-release snapshot only if data corruption occurred, or apply a forward-fix Flyway migration.
+- **Ongoing Maintenance — Showtime Schedule Expiry:** Production seeded demo showtimes are generated across a rolling future window in `Asia/Kolkata`. Once seeded showtimes pass (`GET /api/v1/showtimes?date=YYYY-MM-DD`), run a dry run first and then an explicitly authorized run of `backend/scripts/seed_demo_catalog.mjs --apply --allow-remote` with an `ADMIN` session cookie (`ADMIN_SESSION_COOKIE`) to schedule fresh upcoming screenings while leaving historical showtimes and confirmed bookings untouched.

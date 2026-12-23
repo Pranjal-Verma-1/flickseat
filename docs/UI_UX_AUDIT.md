@@ -193,3 +193,22 @@ All existing checks passed with **zero failures** (no regressions detected in cu
 ### Phase E — Final Responsive & Regression Verification
 1. Re-run `npm test`, `npm run typecheck`, `npm run build`, and `./mvnw clean test`.
 2. Add DOM/React rendering smoke tests (or local Playwright) covering `/movies`, `/does-not-exist` 404, `<MoviePoster />` usage, Footer links, and the controlled end-to-end `CUSTOMER` booking journey across `360×800`, `390×844`, `768×1024`, `1024×768`, and `1440×900`.
+
+---
+
+## 9. Resolution & Release Verification Update (Phases 7.3H.1–7.3H.5)
+
+**Verified As Of:** 2026-12-23 (`Asia/Kolkata`)  
+**Release Tag Candidate:** `v1.0.0` (following verified commit `e702e84`)
+
+### Resolved Findings (Phases H.1–H.4)
+- **Routing & Navigation (H.1 — `NAV-01..06`):** `SecurityConfig` and `SpaForwardController` forward browser HTML `GET` navigations (excluding `/api/**` and `/actuator/**`) cleanly to the SPA so unknown URLs render React `NotFoundPage` (`200 text/html`), while `/api/**` and `/actuator/env` stay fail-closed (`401`). Replaced placeholder `/how-it-works`, fixed footer `?tab=` links, deduplicated `MobileMenu`, added `My Bookings` desktop nav link, and aligned footer/404 copy.
+- **Original Posters & Fallback Safety (H.2 — `PUB-01`, `PUB-02`, `BKG-02`):** Created 16 original 2:3 SVG posters (`frontend/public/posters/original/*.svg`) and unified poster rendering through `<MoviePoster />` across homepage, catalog, detail, booking, and confirmation views (`16/16` live `200` responses).
+- **Booking & Seat-Map Clarity (H.3 — `BKG-01`, `PUB-05`, `PUB-06`, `SM-02`):** Unified headline totals on Ticket Subtotal (`DEMO checkout — no payment collected`), visually separated `Held`, `Booked`, and `Blocked` seats with distinct icons/styles, kept auditorium names visible alongside `Filling fast`, and clarified cinema venue/capacity labels.
+- **Accessibility, Admin & Performance (H.4 — `PUB-04`, `BKG-04`, `ADM-01`, `ADM-02`, `PERF-01..03`):** Added `headingLevel` parameterization (`h3` inside `RelatedMoviesSection`), raised header/drawer/tab/auth/footer-nav/admin touch targets to `>=44px` (`min-h-11` / `h-11 w-11`), introduced crimson `AdminErrorAlert` distinct from yellow `DEMO` notes, excluded `DesignSystemPage` from production `dist`, split `vendor-motion` + `vendor-icons` (reducing entry JS from `515.12 kB` to `374.79 kB` locally / `374.78 kB` live), deduplicated initial `/movies` unfiltered fetches with `useMemo` + idempotent tab counters, and added a 4.5s delayed cold-start notice.
+
+### Phase 7.3H.5 Final QA & Known Remaining Notes
+- **Automated Checks:** Frontend `npm test` (`101 passed`), `tsc -b --noEmit` (`0 errors`), `vite build` (`passed`), Backend `./mvnw test` (`75 passed, 0 failures, 0 skipped` with Postgres 16 Testcontainers), and single-origin multi-stage `Dockerfile` build (`PASSED`).
+- **E2E & Security Checks:** Verified full Customer E2E booking lifecycle (`hold` -> `confirm` -> reload persistence -> `/my-bookings` -> logout/re-login `Booked` seat state & duplicate confirmation guard) and full Admin E2E (`Overview`, `Movies`, `Cinemas`/`Auditoriums`, `Showtimes`, privacy-safe `Bookings` with zero customer PII) against local PostgreSQL 16 + `http://localhost:5173`.
+- **Responsive (`360×800`, `390×844`, `768×1024`, `1024×768`, `1440×900`):** `0` horizontal page overflow and `0` broken images across public, booking, auth, and admin screens; mobile seat grid scrolls internally without clipping; sticky `MobileBookingBar` clears footer links; `:focus-visible` outlines confirmed.
+- **Accepted Minor Observations:** At narrow mobile (`360×800`), individual grid seat buttons measure `40×40px` to preserve multi-seat row readability inside the horizontal scroll frame, and inline text links inside footer legal attribution (`OMDb` `21px`, `CC BY-NC 4.0` `36px`) stay inline per prose layout conventions. Live production (`2026-12-23 11:29 IST`) retains `30` upcoming demo showtimes across Dec 23–24 IST and requires manual approved reseeding (`backend/scripts/seed_demo_catalog.mjs --apply --allow-remote`) once Dec 24 slots elapse.
