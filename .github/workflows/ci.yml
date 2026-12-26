@@ -1,0 +1,44 @@
+name: FlickSeat CI
+
+on:
+  push:
+    branches:
+      - main
+      - portfolio/interview-ready
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  frontend:
+    name: Frontend Test, Typecheck & Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run typecheck
+      - run: npm run build
+
+  backend:
+    name: Backend Testcontainers Suite
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "21"
+          cache: "maven"
+      - run: chmod +x mvnw && ./mvnw -B test
