@@ -7,12 +7,12 @@
  *
  * Usage (dry run — default, zero writes):
  *   FLICKSEAT_API_BASE_URL=https://flickseat.onrender.com \
- *   node backend/scripts/seed_demo_catalog.mjs
+ *   node backend/scripts/seed_demo_catalog.mjs --days=7
  *
  * Usage (apply to an approved target environment):
  *   FLICKSEAT_API_BASE_URL=https://flickseat.onrender.com \
  *   ADMIN_SESSION_COOKIE="FLICKSEAT_SESSION=..." \
- *   node backend/scripts/seed_demo_catalog.mjs --apply --allow-remote
+ *   node backend/scripts/seed_demo_catalog.mjs --days=7 --apply --allow-remote
  */
 
 import {
@@ -179,10 +179,28 @@ function pickCompatibleFormat(movieFormats, audiFormats, preferPremium) {
 }
 
 /**
- * Builds a deterministic, strictly non-overlapping future DEMO showtime schedule across
- * 3 upcoming IST days using actual NOW_SHOWING movies and their real runtimes.
+ * Parses `--days=N` CLI flag (bounded 1..14, defaults to 3).
  */
-export function buildDemoShowtimeSchedule(movies, cinemas = DEMO_CINEMAS, nowMs = Date.now()) {
+export function parseDaysArg(argv = process.argv) {
+  const flag = argv.find((arg) => arg.startsWith('--days='));
+  if (!flag) return 3;
+  const parsed = Number.parseInt(flag.slice('--days='.length), 10);
+  if (!Number.isInteger(parsed) || parsed < 1 || parsed > 14) {
+    throw new Error(`Invalid --days value "${flag}". Expected an integer between 1 and 14.`);
+  }
+  return parsed;
+}
+
+/**
+ * Builds a deterministic, strictly non-overlapping future DEMO showtime schedule across
+ * upcoming IST days (`dayOffset` 0..days) using actual NOW_SHOWING movies and their real runtimes.
+ */
+export function buildDemoShowtimeSchedule(
+  movies,
+  cinemas = DEMO_CINEMAS,
+  nowMs = Date.now(),
+  days = 3,
+) {
   const bookableMovies = (movies || []).filter(
     (m) =>
       String(m?.releaseStatus || '').toUpperCase() === 'NOW_SHOWING' &&
@@ -207,8 +225,9 @@ export function buildDemoShowtimeSchedule(movies, cinemas = DEMO_CINEMAS, nowMs 
   const planned = [];
   let movieIdx = 0;
 
-  // Cycle across Day 0 (if slot > now+30m), Day +1, Day +2, Day +3 so every movie appears repeatedly
-  for (const dayOffset of [0, 1, 2, 3]) {
+  // Cycle across Day 0 (if slot > now+30m) through Day +days
+  const dayOffsets = Array.from({ length: days + 1 }, (_, i) => i);
+  for (const dayOffset of dayOffsets) {
     for (const slotMin of SLOT_START_MINUTES_IST) {
       const startMs = istDayMinuteToUtcMs(nowMs, dayOffset, slotMin);
       if (startMs <= minStartMs) continue;
@@ -269,8 +288,53 @@ export function buildDemoShowtimeSchedule(movies, cinemas = DEMO_CINEMAS, nowMs 
   return planned;
 }
 
+/**
+ * Checks a planned schedule against existing backend showtimes (30-min turnaround enforced)
+ * and partitions into net-new non-conflicting slots and conflicting/existing slots.
+ */
+export function partitionShowtimesWithConflicts(plannedSchedule, existingShowtimes) {
+  const existingByAudi = new Map();
+  for (const ex of existingShowtimes || []) {
+    const cinemaSlug = ex?.cinema?.slug;
+    const audiCode = ex?.auditorium?.code;
+    const startMs = Date.parse(ex?.startsAt);
+    const endMs = Date.parse(ex?.endsAt);
+    if (!cinemaSlug || !audiCode || Number.isNaN(startMs) || Number.isNaN(endMs)) {
+      continue;
+    }
+    const key = `${cinemaSlug}::${audiCode}`;
+    const list = existingByAudi.get(key) || [];
+    list.push({
+      id: ex.id,
+      movieTitle: ex?.movie?.title || 'existing screening',
+      startMs,
+      endWithBufferMs: endMs + TURNAROUND_MINUTES * 60_000,
+    });
+    existingByAudi.set(key, list);
+  }
+
+  const netNew = [];
+  const conflicts = [];
+  for (const s of plannedSchedule) {
+    const key = `${s.cinemaSlug}::${s.auditoriumCode}`;
+    const existingList = existingByAudi.get(key) || [];
+    const startMs = Date.parse(s.startsAt);
+    const endWithBufferMs = Date.parse(s.endsAt) + TURNAROUND_MINUTES * 60_000;
+    const match = existingList.find(
+      (ex) => startMs < ex.endWithBufferMs && endWithBufferMs > ex.startMs,
+    );
+    if (match) {
+      conflicts.push({ planned: s, conflictWith: match.id });
+    } else {
+      netNew.push(s);
+    }
+  }
+  return { netNew, conflicts };
+}
+
 async function run() {
   const apply = process.argv.includes('--apply');
+  const days = parseDaysArg(process.argv);
   const baseUrl = (process.env.FLICKSEAT_API_BASE_URL || 'http://localhost:8080').trim().replace(/\/+$/, '');
 
   const moviesRes = await fetch(`${baseUrl}/api/v1/movies`);
@@ -280,21 +344,44 @@ async function run() {
   const moviesPayload = await moviesRes.json();
   const movies = Array.isArray(moviesPayload) ? moviesPayload : moviesPayload?.movies ?? [];
 
-  const schedule = buildDemoShowtimeSchedule(movies, DEMO_CINEMAS);
+  const schedule = buildDemoShowtimeSchedule(movies, DEMO_CINEMAS, Date.now(), days);
+  const plannedDates = Array.from(new Set(schedule.map((s) => s.istDate))).sort();
+
+  // Read-only conflict check against existing live showtimes per planned IST date
+  const existingShowtimes = [];
+  const existingCountByDate = new Map();
+  for (const d of plannedDates) {
+    const stRes = await fetch(`${baseUrl}/api/v1/showtimes?date=${encodeURIComponent(d)}`);
+    if (!stRes.ok) {
+      throw new Error(`Failed checking existing showtimes for ${d} on ${baseUrl}: HTTP ${stRes.status}`);
+    }
+    const stPayload = await stRes.json();
+    const list = Array.isArray(stPayload?.showtimes) ? stPayload.showtimes : [];
+    existingCountByDate.set(d, list.length);
+    existingShowtimes.push(...list);
+  }
+
+  const { netNew, conflicts } = partitionShowtimesWithConflicts(schedule, existingShowtimes);
   const totalSeats = DEMO_CINEMAS.reduce(
     (sum, c) => sum + c.auditoriums.reduce((aSum, a) => aSum + a.totalRows * a.seatsPerRow, 0),
     0,
   );
 
-  console.log(`Catalog check (${baseUrl}): ${movies.length} movies fetched.`);
+  console.log(`Catalog check (${baseUrl}): ${movies.length} movies fetched (window: --days=${days}).`);
   console.log(`Planned demo venues: ${DEMO_CINEMAS.length} Indore cinemas, 6 auditoriums, ${totalSeats} physical seats.`);
-  console.log(`Planned DEMO showtimes: ${schedule.length} upcoming non-overlapping IST screenings.`);
-
-  for (const s of schedule.slice(0, 12)) {
-    console.log(`  [SLOT] ${s.istDate} ${s.istTime} IST | ${s.cinemaSlug}/${s.auditoriumCode} | ${s.movieSlug} (${s.format}, ₹${s.basePriceInr})`);
+  console.log(`Planned candidate slots: ${schedule.length} | Net-new (no conflicts): ${netNew.length} | Pre-existing conflicts: ${conflicts.length}`);
+  for (const d of plannedDates) {
+    const exCount = existingCountByDate.get(d) || 0;
+    const newForDate = netNew.filter((s) => s.istDate === d).length;
+    const confForDate = conflicts.filter((c) => c.planned.istDate === d).length;
+    console.log(`  [DATE] ${d} IST | existing=${exCount} | netNew=${newForDate} | skippedConflict=${confForDate}`);
   }
-  if (schedule.length > 12) {
-    console.log(`  ... plus ${schedule.length - 12} more upcoming DEMO screenings.`);
+
+  for (const s of netNew.slice(0, 12)) {
+    console.log(`  [NEW SLOT] ${s.istDate} ${s.istTime} IST | ${s.cinemaSlug}/${s.auditoriumCode} | ${s.movieSlug} (${s.format}, ₹${s.basePriceInr})`);
+  }
+  if (netNew.length > 12) {
+    console.log(`  ... plus ${netNew.length - 12} more net-new upcoming DEMO screenings.`);
   }
 
   if (!apply) {
@@ -379,10 +466,10 @@ async function run() {
     }
   }
 
-  // Step 2: Create upcoming DEMO showtimes (409 overlap-safe)
+  // Step 2: Create upcoming net-new DEMO showtimes (409 overlap-safe)
   let createdSt = 0;
-  let skippedSt = 0;
-  for (const s of schedule) {
+  let skippedSt = conflicts.length;
+  for (const s of netNew) {
     const cinemaId = cinemaIdBySlug.get(s.cinemaSlug);
     const stRes = await fetch(`${baseUrl}/api/v1/admin/showtimes`, {
       method: 'POST',

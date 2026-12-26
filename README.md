@@ -117,23 +117,23 @@ Never commit `.env` files, database passwords, session cookies, or third-party A
 
 ## Ongoing Showtime Schedule Maintenance
 
-Demo showtimes in production cover a finite window (`December 21–24, 2026 IST`). Once upcoming slots pass (`GET /api/v1/showtimes?date=YYYY-MM-DD` returns `0` upcoming screenings), the public catalog will display movies and cinemas with no upcoming bookable slots until new screenings are scheduled.
+Demo showtimes in production use a rolling `Asia/Kolkata` schedule window (currently refreshed through **January 1, 2027 IST**). Once upcoming slots pass (`GET /api/v1/showtimes?date=YYYY-MM-DD` returns `0` upcoming screenings), the public catalog will display movies and cinemas with no upcoming bookable slots until new screenings are scheduled.
 
 To reseed fresh future slots **safely and idempotently without deleting historical showtimes or existing customer bookings**:
 
-1. **Dry run first (zero database writes):**
+1. **Dry run first with live conflict detection (zero database writes):**
    ```bash
    FLICKSEAT_API_BASE_URL=https://flickseat.onrender.com \
-     node backend/scripts/seed_demo_catalog.mjs
+     node backend/scripts/seed_demo_catalog.mjs --days=7
    ```
-   Review the planned 3 upcoming IST days of non-overlapping screenings across the 3 demo cinemas and 6 auditoriums.
+   Review the per-date conflict summary (`existing`, `netNew`, `skippedConflict`) across the 3 demo cinemas and 6 auditoriums.
 2. **Apply only with explicit approval and an active `ADMIN` browser session cookie:**
    ```bash
    FLICKSEAT_API_BASE_URL=https://flickseat.onrender.com \
      ADMIN_SESSION_COOKIE="FLICKSEAT_SESSION=<your-admin-cookie>" \
-     node backend/scripts/seed_demo_catalog.mjs --apply --allow-remote
+     node backend/scripts/seed_demo_catalog.mjs --days=7 --apply --allow-remote
    ```
-   `seed_demo_catalog.mjs` skips existing cinemas and auditoriums (`409`), creates only future overlap-free showtimes (`>= now + 30 min`), and preserves all existing historical showtimes, bookings, and seat inventory rows cleanly.
+   `seed_demo_catalog.mjs` skips existing cinemas and auditoriums (`409`), filters out pre-existing overlapping slots, creates only future overlap-free showtimes (`>= now + 30 min`), and preserves all existing historical showtimes, bookings, and seat inventory rows cleanly.
 
 ---
 

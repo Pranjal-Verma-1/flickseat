@@ -4,6 +4,8 @@ import {
   DEMO_CINEMAS,
   buildDemoShowtimeSchedule,
   getIstDateParts,
+  parseDaysArg,
+  partitionShowtimesWithConflicts,
 } from '../../../../backend/scripts/seed_demo_catalog.mjs';
 import { assertSafeApplyTarget } from '../../../../backend/scripts/import_omdb_movies.mjs';
 
@@ -77,4 +79,33 @@ test('remote apply guard still enforces --allow-remote', () => {
   assert.doesNotThrow(() =>
     assertSafeApplyTarget('https://flickseat.onrender.com', ['--allow-remote']),
   );
+});
+
+test('parseDaysArg and partitionShowtimesWithConflicts support 7-day idempotent refreshes', () => {
+  assert.equal(parseDaysArg(['node', 'script.mjs']), 3);
+  assert.equal(parseDaysArg(['node', 'script.mjs', '--days=7']), 7);
+  assert.throws(() => parseDaysArg(['node', 'script.mjs', '--days=0']), /Invalid --days/);
+
+  const fixedNowMs = Date.parse('2026-12-23T06:50:00Z'); // 12:20 PM IST
+  const schedule = buildDemoShowtimeSchedule(MOCK_MOVIES, DEMO_CINEMAS, fixedNowMs, 7);
+  const dates = Array.from(new Set(schedule.map((s) => s.istDate))).sort();
+  assert.equal(dates[0], '2026-12-23');
+  assert.equal(dates[dates.length - 1], '2026-12-30');
+  assert.equal(dates.length, 8);
+
+  const first = schedule[0];
+  const { netNew, conflicts } = partitionShowtimesWithConflicts(schedule, [
+    {
+      id: 'existing-slot-1',
+      cinema: { slug: first.cinemaSlug },
+      auditorium: { code: first.auditoriumCode },
+      startsAt: first.startsAt,
+      endsAt: first.endsAt,
+      movie: { title: first.movieTitle },
+    },
+  ]);
+
+  assert.equal(conflicts.length, 1);
+  assert.equal(conflicts[0].conflictWith, 'existing-slot-1');
+  assert.equal(netNew.length, schedule.length - 1);
 });
