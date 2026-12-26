@@ -8,7 +8,7 @@ Use these structured talking tracks depending on how much time the interviewer g
 
 > "FlickSeat is a full-stack Movie Reservation System I built with **Java 21, Spring Boot 3.4.5, PostgreSQL 16, React 19, and TypeScript**, deployed on **Render Free + Neon Free PostgreSQL** via a single-origin multi-stage Docker build.
 >
-> Rather than building a generic CRUD template, I focused on two engineering priorities: **transactional concurrency safety** and **security hygiene**. Two customers cannot reserve the same seat—the backend uses PostgreSQL row-level `FOR UPDATE` locking in a strict global lock order (`users -> seat_holds -> showtime_seat_inventory`), 5-minute temporary seat holds with lazy plus scheduled expiration, and `Idempotency-Key` SHA-256 verification to prevent duplicate bookings. Authentication uses Postgres-backed `HttpOnly` sessions (`FLICKSEAT_SESSION`), CSRF tokens, BCrypt hashing, and strict `CUSTOMER` vs `ADMIN` role separation, tested by 75 Spring Boot/Testcontainers integration tests and 101 frontend tests."
+> Rather than building a generic CRUD template, I focused on two engineering priorities: **transactional concurrency safety** and **security hygiene**. Two customers cannot reserve the same seat—the backend uses PostgreSQL row-level `FOR UPDATE` locking in a strict global lock order (`users -> seat_holds -> showtime_seat_inventory`), 5-minute temporary seat holds with lazy plus scheduled expiration, and `Idempotency-Key` SHA-256 verification to prevent duplicate bookings. Authentication uses Postgres-backed `HttpOnly` sessions (`FLICKSEAT_SESSION`), CSRF tokens, BCrypt hashing, and strict `CUSTOMER` vs `ADMIN` role separation, tested by 75 Spring Boot/Testcontainers integration tests and 102 frontend tests."
 
 ---
 
@@ -48,7 +48,7 @@ Use these structured talking tracks depending on how much time the interviewer g
 - Walk through the 9 aggregate KPI cards (explicitly distinguishing `DEMO ticket subtotal` from real revenue), show Movies / Showtimes overlap validation (`409`), and open **`/admin/bookings`** to demonstrate zero customer PII exposure.
 
 ### `4:30 – 5:00` · Engineering Highlight & Wrap-Up
-- Summarize the **Level 1 -> 2 -> 3 pessimistic lock ordering** + **lazy hold expiration** + **Testcontainers concurrent integration tests (`75` backend + `101` frontend)** and invite deep-dive questions.
+- Summarize the **Level 1 -> 2 -> 3 pessimistic lock ordering** + **lazy hold expiration** + **Testcontainers concurrent integration tests (`75` backend + `102` frontend)** and invite deep-dive questions.
 
 ---
 

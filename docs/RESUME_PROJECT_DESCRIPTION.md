@@ -11,7 +11,7 @@ Live: `https://flickseat.onrender.com` · GitHub: `https://github.com/Pranjal-Ve
 
 - Architected a modular monolith reservation platform with Spring Boot 3.4.5 and PostgreSQL 16 (Flyway `V1`–`V8`), preventing double-booking across concurrent seat holds and `DEMO` confirmations using deterministic `FOR UPDATE` row locking, `lock_timeout` bounds, and SHA-256 `Idempotency-Key` replay protection.
 - Implemented stateful session authentication (`spring-session-jdbc`), BCrypt password hashing, `HttpOnly`/`Secure` cookies, CSRF token rotation, `CUSTOMER`/`ADMIN` role boundaries, and privacy-safe admin management endpoints returning RFC 9457 `ProblemDetail` responses.
-- Built a responsive React 19 + TypeScript UI (`AbortController` query cancellation, vendor chunk splitting, accessible seat charts) and verified the system with 75 Testcontainers PostgreSQL integration tests, 101 frontend unit tests, and single-origin Docker deployment on Render Free + Neon Free.
+- Built a responsive React 19 + TypeScript UI (`AbortController` query cancellation, vendor chunk splitting, accessible seat charts) and verified the system with 75 Testcontainers PostgreSQL integration tests, 102 frontend unit tests, and single-origin Docker deployment on Render Free + Neon Free.
 
 ---
 
@@ -24,7 +24,7 @@ FlickSeat is a full-stack cinema reservation platform engineered around producti
 **Key Engineering Highlights:**
 - **Concurrency & Idempotency:** Per-showtime PostgreSQL seat inventory (`showtime_seat_inventory`), 5-minute exclusive temporary seat holds, strict `users -> seat_holds -> showtime_seat_inventory` (`ORDER BY id`) pessimistic lock ordering to eliminate deadlocks, lazy + `FOR UPDATE SKIP LOCKED` scheduled expiration, and `24h` SHA-256 `Idempotency-Key` verification for hold and confirmation retries.
 - **Security & Privacy:** `HttpSessionCsrfTokenRepository` CSRF protection, session ID rotation on login, `HttpOnly`/`Secure`/`SameSite=Lax` cookies behind reverse-proxy header forwarding, strict `CUSTOMER` vs `ADMIN` isolation, and PII-redacted admin booking audits.
-- **Quality & Testing:** Verified by 75 Spring Boot + Testcontainers PostgreSQL 16 integration tests (including multi-threaded seat-contention tests), 101 frontend tests, TypeScript strict checks, and 5-viewport responsive QA (`360px`–`1440px`).
+- **Quality & Testing:** Verified by 75 Spring Boot + Testcontainers PostgreSQL 16 integration tests (including multi-threaded seat-contention tests), 102 frontend tests, TypeScript strict checks, and 5-viewport responsive QA (`360px`–`1440px`).
 - **Disclaimer:** Uses fictional Indore demo cinemas and `DEMO` checkout mode (`No payment collected`, not valid for real cinema admission).
 
 Live Demo: `https://flickseat.onrender.com`  
